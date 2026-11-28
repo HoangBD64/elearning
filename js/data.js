@@ -1,68 +1,215 @@
 // =====================================================================
-// DỮ LIỆU BÀI HỌC — muốn thêm/sửa bài chỉ cần sửa file này.
+// DỮ LIỆU BÀI HỌC — theo bộ sách Tiếng Anh Global Success (Kết nối tri thức)
+//   Lớp 1: 16 Unit, mỗi Unit một chữ cái / âm.  Lớp 5: 20 Unit.
+// Danh sách Unit và từ vựng lấy theo sách. Câu mẫu, câu ví dụ và câu hỏi
+// ngữ pháp được soạn mới theo chủ đề từng Unit (không chép nguyên văn sách).
 //
-// Mỗi bài (unit):
+// Mỗi Unit:
 //   id        : mã duy nhất, KHÔNG đổi sau khi đã có người học (tiến độ gắn theo id)
-//   title/vi  : tên tiếng Anh / tiếng Việt, icon: emoji đại diện
-//   words     : { en, vi, pic (emoji minh hoạ), ipa (tuỳ chọn), ex (câu ví dụ, tuỳ chọn) }
-//   sentences : { en, vi } — hỏi/đáp ngăn bằng " – " (cả en và vi cùng số phần)
-//   grammar   : (lớp 5) câu trắc nghiệm { q có ___, options, answer (vị trí đúng, từ 0), explain }
+//   title/vi  : tên Unit tiếng Anh / tiếng Việt, icon: emoji đại diện
+//   letter    : (lớp 1) chữ cái / âm của Unit
+//   words     : { en, vi, pic (emoji hoặc chữ/số ngắn), ipa (tuỳ chọn), ex (tuỳ chọn) }
+//               Trong cùng một Unit, mỗi từ phải có hình (pic) khác nhau.
+//   sentences : { en, vi } — hỏi/đáp ngăn bằng " – " (en và vi cùng số phần)
+//   grammar   : (lớp 5) { q có ___, options, answer (vị trí đúng, từ 0), explain }
 // =====================================================================
 window.GRADES = {
   1: {
     name: "Lớp 1",
-    desc: "Làm quen tiếng Anh qua hình ảnh và âm thanh",
+    book: "Tiếng Anh 1 – Global Success",
+    desc: "16 Unit · học chữ cái, từ và câu qua hình ảnh",
     icon: "🐣",
     units: [
-      { id: "g1-hello", title: "Hello!", vi: "Xin chào", icon: "👋",
+      { id: "gs1-u01", title: "In the school playground", vi: "Ở sân chơi của trường", icon: "🤸", letter: "B b",
         words: [
-          { en: "hello", vi: "xin chào", pic: "👋" },
-          { en: "goodbye", vi: "tạm biệt", pic: "🙋‍♂️" },
-          { en: "thank you", vi: "cảm ơn", pic: "🙏" },
-          { en: "yes", vi: "có, vâng", pic: "👍" },
-          { en: "no", vi: "không", pic: "👎" },
-          { en: "sorry", vi: "xin lỗi", pic: "😔" }
+          { en: "ball", vi: "quả bóng", pic: "⚽" },
+          { en: "bike", vi: "xe đạp", pic: "🚲" },
+          { en: "book", vi: "quyển sách", pic: "📕" },
+          { en: "school playground", vi: "sân chơi của trường", pic: "🛝" }
         ],
         sentences: [
-          { en: "Hello. I'm Nam.", vi: "Xin chào. Mình là Nam." },
-          { en: "Goodbye, Mai.", vi: "Tạm biệt Mai." },
-          { en: "How are you? – I'm fine, thank you.", vi: "Bạn khoẻ không? – Mình khoẻ, cảm ơn bạn." }
+          { en: "Hello. I'm Bill.", vi: "Xin chào. Mình là Bill." },
+          { en: "I have a ball.", vi: "Mình có một quả bóng." },
+          { en: "It's a book.", vi: "Đó là một quyển sách." }
         ] },
-      { id: "g1-school", title: "School things", vi: "Đồ dùng học tập", icon: "🎒",
+      { id: "gs1-u02", title: "In the dining room", vi: "Trong phòng ăn", icon: "🍽️", letter: "C c",
         words: [
-          { en: "book", vi: "quyển sách", pic: "📕" },
+          { en: "cake", vi: "bánh ngọt", pic: "🍰" },
+          { en: "car", vi: "ô tô", pic: "🚗" },
+          { en: "cat", vi: "con mèo", pic: "🐱" },
+          { en: "cup", vi: "cái cốc", pic: "☕" },
+          { en: "dining room", vi: "phòng ăn", pic: "🍽️" }
+        ],
+        sentences: [
+          { en: "I have a cat.", vi: "Mình có một con mèo." },
+          { en: "I have a cake.", vi: "Mình có một cái bánh ngọt." }
+        ] },
+      { id: "gs1-u03", title: "At the street market", vi: "Ở chợ phiên", icon: "🛒", letter: "A a",
+        words: [
+          { en: "apple", vi: "quả táo", pic: "🍎" },
+          { en: "bag", vi: "cái túi", pic: "👜" },
+          { en: "can", vi: "cái lon", pic: "🥫" },
+          { en: "hat", vi: "cái mũ", pic: "👒" },
+          { en: "street market", vi: "chợ phiên", pic: "🏪" }
+        ],
+        sentences: [
+          { en: "I have an apple.", vi: "Mình có một quả táo." },
+          { en: "I have a hat.", vi: "Mình có một cái mũ." }
+        ] },
+      { id: "gs1-u04", title: "In the bedroom", vi: "Trong phòng ngủ", icon: "🛏️", letter: "D d",
+        words: [
+          { en: "bedroom", vi: "phòng ngủ", pic: "🛏️" },
+          { en: "desk", vi: "cái bàn học", pic: "🪑" },
+          { en: "dog", vi: "con chó", pic: "🐶" },
+          { en: "door", vi: "cái cửa", pic: "🚪" },
+          { en: "duck", vi: "con vịt", pic: "🦆" }
+        ],
+        sentences: [
+          { en: "The dog is near the door.", vi: "Con chó ở gần cái cửa." },
+          { en: "The duck is near the desk.", vi: "Con vịt ở gần cái bàn." }
+        ] },
+      { id: "gs1-u05", title: "At the fish and chip shop", vi: "Ở cửa hàng cá và khoai tây chiên", icon: "🍟", letter: "I i",
+        words: [
+          { en: "fish", vi: "con cá, món cá", pic: "🐟" },
+          { en: "chips", vi: "khoai tây chiên", pic: "🍟" },
+          { en: "chicken", vi: "thịt gà", pic: "🍗" },
+          { en: "milk", vi: "sữa", pic: "🥛" },
+          { en: "shop", vi: "cửa hàng", pic: "🏬" }
+        ],
+        sentences: [
+          { en: "I like fish.", vi: "Mình thích cá." },
+          { en: "I like chips.", vi: "Mình thích khoai tây chiên." }
+        ] },
+      { id: "gs1-u06", title: "In the classroom", vi: "Trong lớp học", icon: "🏫", letter: "E e",
+        words: [
+          { en: "bell", vi: "cái chuông", pic: "🔔" },
+          { en: "board", vi: "cái bảng", pic: "🧑‍🏫" },
           { en: "pen", vi: "bút mực", pic: "🖊️" },
           { en: "pencil", vi: "bút chì", pic: "✏️" },
-          { en: "bag", vi: "cặp sách", pic: "🎒" },
-          { en: "ruler", vi: "thước kẻ", pic: "📏" },
-          { en: "crayon", vi: "bút sáp màu", pic: "🖍️" }
-        ],
-        sentences: [
-          { en: "What's this? – It's a book.", vi: "Đây là cái gì? – Đó là quyển sách." },
-          { en: "This is my bag.", vi: "Đây là cặp sách của mình." }
-        ] },
-      { id: "g1-colours", title: "Colours", vi: "Màu sắc", icon: "🎨",
-        words: [
           { en: "red", vi: "màu đỏ", pic: "🔴" },
-          { en: "blue", vi: "màu xanh dương", pic: "🔵" },
-          { en: "yellow", vi: "màu vàng", pic: "🟡" },
-          { en: "green", vi: "màu xanh lá", pic: "🟢" },
-          { en: "orange", vi: "màu cam", pic: "🟠" },
-          { en: "purple", vi: "màu tím", pic: "🟣" },
-          { en: "black", vi: "màu đen", pic: "⚫" },
-          { en: "white", vi: "màu trắng", pic: "⚪" }
+          { en: "drawing", vi: "bức vẽ", pic: "🖼️" },
+          { en: "classroom", vi: "lớp học", pic: "🏫" }
         ],
         sentences: [
-          { en: "What colour is it? – It's red.", vi: "Nó màu gì? – Nó màu đỏ." },
-          { en: "I like blue.", vi: "Mình thích màu xanh dương." }
+          { en: "It's a red pen.", vi: "Đó là một cái bút màu đỏ." },
+          { en: "This is my drawing.", vi: "Đây là bức vẽ của mình." }
         ] },
-      { id: "g1-numbers", title: "Numbers", vi: "Số đếm 1–10", icon: "🔢",
+      { id: "gs1-u07", title: "In the garden", vi: "Trong vườn", icon: "🌻", letter: "G g",
         words: [
+          { en: "garden", vi: "khu vườn", pic: "🌻" },
+          { en: "gate", vi: "cái cổng", pic: "⛩️" },
+          { en: "girl", vi: "bạn gái, cô bé", pic: "👧" },
+          { en: "goat", vi: "con dê", pic: "🐐" }
+        ],
+        sentences: [
+          { en: "The goat is in the garden.", vi: "Con dê ở trong vườn." },
+          { en: "The girl is at the gate.", vi: "Cô bé ở chỗ cái cổng." }
+        ] },
+      { id: "gs1-u08", title: "In the park", vi: "Ở công viên", icon: "🏞️", letter: "H h",
+        words: [
+          { en: "hair", vi: "tóc", pic: "💇" },
+          { en: "hand", vi: "bàn tay", pic: "✋" },
+          { en: "head", vi: "cái đầu", pic: "🙆" },
+          { en: "horse", vi: "con ngựa", pic: "🐴" },
+          { en: "park", vi: "công viên", pic: "🏞️" }
+        ],
+        sentences: [
+          { en: "Touch your head.", vi: "Chạm vào đầu của bạn." },
+          { en: "Touch your hair.", vi: "Chạm vào tóc của bạn." }
+        ] },
+      { id: "gs1-u09", title: "In the shop", vi: "Trong cửa hàng", icon: "🏪", letter: "O o",
+        words: [
+          { en: "clock", vi: "đồng hồ", pic: "⏰" },
+          { en: "lock", vi: "cái khoá", pic: "🔒" },
+          { en: "mop", vi: "cây lau nhà", pic: "🧹" },
+          { en: "pot", vi: "cái nồi", pic: "🍲" },
           { en: "one", vi: "số một", pic: "1️⃣" },
           { en: "two", vi: "số hai", pic: "2️⃣" },
           { en: "three", vi: "số ba", pic: "3️⃣" },
           { en: "four", vi: "số bốn", pic: "4️⃣" },
-          { en: "five", vi: "số năm", pic: "5️⃣" },
+          { en: "five", vi: "số năm", pic: "5️⃣" }
+        ],
+        sentences: [
+          { en: "How many clocks? – Two clocks.", vi: "Có bao nhiêu cái đồng hồ? – Hai cái đồng hồ." },
+          { en: "I can see three pots.", vi: "Mình nhìn thấy ba cái nồi." }
+        ] },
+      { id: "gs1-u10", title: "At the zoo", vi: "Ở vườn thú", icon: "🦓", letter: "M m",
+        words: [
+          { en: "monkey", vi: "con khỉ", pic: "🐵" },
+          { en: "mango", vi: "quả xoài", pic: "🥭" },
+          { en: "mother", vi: "mẹ", pic: "👩" },
+          { en: "mouse", vi: "con chuột", pic: "🐭" },
+          { en: "zoo", vi: "vườn thú", pic: "🦓" }
+        ],
+        sentences: [
+          { en: "Look at the monkey!", vi: "Nhìn con khỉ kìa!" },
+          { en: "The mouse has a mango.", vi: "Con chuột có một quả xoài." }
+        ] },
+      { id: "gs1-u11", title: "At the bus stop", vi: "Ở bến xe buýt", icon: "🚏", letter: "U u",
+        words: [
+          { en: "boy", vi: "cậu bé", pic: "👦" },
+          { en: "bus", vi: "xe buýt", pic: "🚌" },
+          { en: "bus stop", vi: "bến xe buýt", pic: "🚏" },
+          { en: "run", vi: "chạy", pic: "🏃" },
+          { en: "sun", vi: "mặt trời", pic: "☀️" },
+          { en: "truck", vi: "xe tải", pic: "🚚" }
+        ],
+        sentences: [
+          { en: "The boy is running.", vi: "Cậu bé đang chạy." },
+          { en: "Look at the bus!", vi: "Nhìn xe buýt kìa!" }
+        ] },
+      { id: "gs1-u12", title: "At the lake", vi: "Ở bên hồ", icon: "🦢", letter: "L l",
+        words: [
+          { en: "lake", vi: "cái hồ", pic: "🦢" },
+          { en: "leaf", vi: "chiếc lá", pic: "🍃" },
+          { en: "lemon", vi: "quả chanh", pic: "🍋" },
+          { en: "fall", vi: "rơi xuống", pic: "🍂" }
+        ],
+        sentences: [
+          { en: "The leaves are falling.", vi: "Lá đang rơi." },
+          { en: "I can see a lemon.", vi: "Mình nhìn thấy một quả chanh." }
+        ] },
+      { id: "gs1-u13", title: "In the school canteen", vi: "Ở căng tin trường", icon: "🍱", letter: "N n",
+        words: [
+          { en: "banana", vi: "quả chuối", pic: "🍌" },
+          { en: "noodles", vi: "mì, bún", pic: "🍜" },
+          { en: "nut", vi: "hạt (lạc, đậu)", pic: "🥜" },
+          { en: "canteen", vi: "căng tin", pic: "🍱" }
+        ],
+        sentences: [
+          { en: "I like noodles.", vi: "Mình thích mì." },
+          { en: "I have bananas today.", vi: "Hôm nay mình có chuối." }
+        ] },
+      { id: "gs1-u14", title: "In the toy shop", vi: "Ở cửa hàng đồ chơi", icon: "🧸", letter: "T t",
+        words: [
+          { en: "teddy bear", vi: "gấu bông", pic: "🧸" },
+          { en: "tiger", vi: "con hổ", pic: "🐯" },
+          { en: "turtle", vi: "con rùa", pic: "🐢" },
+          { en: "toy shop", vi: "cửa hàng đồ chơi", pic: "🛍️" },
+          { en: "shelf", vi: "cái giá, kệ", pic: "🗄️" }
+        ],
+        sentences: [
+          { en: "I can see a teddy bear on the shelf.", vi: "Mình nhìn thấy một chú gấu bông trên kệ." },
+          { en: "Hold the turtle.", vi: "Cầm con rùa lên." }
+        ] },
+      { id: "gs1-u15", title: "At the football match", vi: "Ở trận bóng đá", icon: "⚽", letter: "F f",
+        words: [
+          { en: "face", vi: "khuôn mặt", pic: "😀" },
+          { en: "father", vi: "bố", pic: "👨" },
+          { en: "foot", vi: "bàn chân", pic: "🦶" },
+          { en: "football", vi: "bóng đá", pic: "⚽" },
+          { en: "match", vi: "trận đấu", pic: "🏟️" }
+        ],
+        sentences: [
+          { en: "Point to your face.", vi: "Chỉ vào khuôn mặt của bạn." },
+          { en: "My father is watching football.", vi: "Bố mình đang xem bóng đá." }
+        ] },
+      { id: "gs1-u16", title: "At home", vi: "Ở nhà", icon: "🏠", letter: "W w",
+        words: [
+          { en: "water", vi: "nước", pic: "💧" },
+          { en: "window", vi: "cửa sổ", pic: "🪟" },
+          { en: "wash", vi: "rửa, giặt", pic: "🧼" },
+          { en: "home", vi: "nhà", pic: "🏠" },
           { en: "six", vi: "số sáu", pic: "6️⃣" },
           { en: "seven", vi: "số bảy", pic: "7️⃣" },
           { en: "eight", vi: "số tám", pic: "8️⃣" },
@@ -70,380 +217,444 @@ window.GRADES = {
           { en: "ten", vi: "số mười", pic: "🔟" }
         ],
         sentences: [
-          { en: "How old are you? – I'm six.", vi: "Bạn mấy tuổi? – Mình sáu tuổi." },
-          { en: "How many cats? – Three cats.", vi: "Có bao nhiêu con mèo? – Ba con mèo." }
-        ] },
-      { id: "g1-animals", title: "Animals", vi: "Con vật", icon: "🐾",
-        words: [
-          { en: "cat", vi: "con mèo", pic: "🐱" },
-          { en: "dog", vi: "con chó", pic: "🐶" },
-          { en: "fish", vi: "con cá", pic: "🐟" },
-          { en: "bird", vi: "con chim", pic: "🐦" },
-          { en: "duck", vi: "con vịt", pic: "🦆" },
-          { en: "cow", vi: "con bò", pic: "🐮" },
-          { en: "pig", vi: "con lợn", pic: "🐷" },
-          { en: "monkey", vi: "con khỉ", pic: "🐵" }
-        ],
-        sentences: [
-          { en: "What's this? – It's a cat.", vi: "Đây là con gì? – Đó là con mèo." },
-          { en: "I like dogs.", vi: "Mình thích chó." }
-        ] },
-      { id: "g1-food", title: "Food", vi: "Đồ ăn", icon: "🍎",
-        words: [
-          { en: "apple", vi: "quả táo", pic: "🍎" },
-          { en: "banana", vi: "quả chuối", pic: "🍌" },
-          { en: "cake", vi: "bánh ngọt", pic: "🍰" },
-          { en: "milk", vi: "sữa", pic: "🥛" },
-          { en: "egg", vi: "quả trứng", pic: "🥚" },
-          { en: "bread", vi: "bánh mì", pic: "🍞" },
-          { en: "rice", vi: "cơm", pic: "🍚" },
-          { en: "juice", vi: "nước ép", pic: "🧃" }
-        ],
-        sentences: [
-          { en: "I like apples.", vi: "Mình thích táo." },
-          { en: "Milk, please.", vi: "Cho con xin sữa ạ." }
-        ] },
-      { id: "g1-family", title: "My family", vi: "Gia đình", icon: "👨‍👩‍👧",
-        words: [
-          { en: "mother", vi: "mẹ", pic: "👩" },
-          { en: "father", vi: "bố", pic: "👨" },
-          { en: "sister", vi: "chị gái, em gái", pic: "👧" },
-          { en: "brother", vi: "anh trai, em trai", pic: "👦" },
-          { en: "baby", vi: "em bé", pic: "👶" },
-          { en: "grandma", vi: "bà", pic: "👵" },
-          { en: "grandpa", vi: "ông", pic: "👴" }
-        ],
-        sentences: [
-          { en: "This is my mother.", vi: "Đây là mẹ của mình." },
-          { en: "Who's he? – He's my father.", vi: "Đó là ai? – Đó là bố của mình." }
-        ] },
-      { id: "g1-body", title: "My body", vi: "Cơ thể", icon: "🙆",
-        words: [
-          { en: "hand", vi: "bàn tay", pic: "✋" },
-          { en: "eye", vi: "mắt", pic: "👁️" },
-          { en: "ear", vi: "tai", pic: "👂" },
-          { en: "nose", vi: "mũi", pic: "👃" },
-          { en: "mouth", vi: "miệng", pic: "👄" },
-          { en: "leg", vi: "chân", pic: "🦵" },
-          { en: "foot", vi: "bàn chân", pic: "🦶" }
-        ],
-        sentences: [
-          { en: "Touch your nose.", vi: "Chạm vào mũi của bạn." },
-          { en: "This is my hand.", vi: "Đây là bàn tay của mình." }
-        ] },
-      { id: "g1-toys", title: "Toys", vi: "Đồ chơi", icon: "🧸",
-        words: [
-          { en: "ball", vi: "quả bóng", pic: "⚽" },
-          { en: "teddy bear", vi: "gấu bông", pic: "🧸" },
-          { en: "kite", vi: "con diều", pic: "🪁" },
-          { en: "doll", vi: "búp bê", pic: "🎎" },
-          { en: "robot", vi: "người máy", pic: "🤖" },
-          { en: "puzzle", vi: "trò xếp hình", pic: "🧩" }
-        ],
-        sentences: [
-          { en: "I have a kite.", vi: "Mình có một con diều." },
-          { en: "Do you like robots? – Yes, I do.", vi: "Bạn có thích người máy không? – Có, mình thích." }
-        ] },
-      { id: "g1-clothes", title: "Clothes", vi: "Quần áo", icon: "👕",
-        words: [
-          { en: "hat", vi: "cái mũ", pic: "👒" },
-          { en: "shirt", vi: "áo sơ mi", pic: "👕" },
-          { en: "dress", vi: "váy liền", pic: "👗" },
-          { en: "trousers", vi: "quần dài", pic: "👖" },
-          { en: "shoes", vi: "đôi giày", pic: "👟" },
-          { en: "socks", vi: "đôi tất", pic: "🧦" },
-          { en: "coat", vi: "áo khoác", pic: "🧥" }
-        ],
-        sentences: [
-          { en: "Put on your hat.", vi: "Đội mũ vào nào." },
-          { en: "I like my new shoes.", vi: "Mình thích đôi giày mới." }
-        ] },
-      { id: "g1-transport", title: "Transport", vi: "Phương tiện", icon: "🚌",
-        words: [
-          { en: "bus", vi: "xe buýt", pic: "🚌" },
-          { en: "car", vi: "ô tô", pic: "🚗" },
-          { en: "bike", vi: "xe đạp", pic: "🚲" },
-          { en: "train", vi: "tàu hoả", pic: "🚆" },
-          { en: "plane", vi: "máy bay", pic: "✈️" },
-          { en: "boat", vi: "con thuyền", pic: "⛵" }
-        ],
-        sentences: [
-          { en: "I go to school by bike.", vi: "Mình đi học bằng xe đạp." },
-          { en: "Look! A plane!", vi: "Nhìn kìa! Máy bay!" }
-        ] },
-      { id: "g1-nature", title: "Nature", vi: "Thiên nhiên", icon: "🌳",
-        words: [
-          { en: "sun", vi: "mặt trời", pic: "☀️" },
-          { en: "moon", vi: "mặt trăng", pic: "🌙" },
-          { en: "star", vi: "ngôi sao", pic: "⭐" },
-          { en: "tree", vi: "cái cây", pic: "🌳" },
-          { en: "flower", vi: "bông hoa", pic: "🌸" },
-          { en: "rain", vi: "cơn mưa", pic: "🌧️" },
-          { en: "cloud", vi: "đám mây", pic: "☁️" }
-        ],
-        sentences: [
-          { en: "The sun is hot.", vi: "Mặt trời nóng." },
-          { en: "I can see a star.", vi: "Mình nhìn thấy một ngôi sao." }
+          { en: "Wash your hands.", vi: "Hãy rửa tay." },
+          { en: "How many windows? – Seven windows.", vi: "Có bao nhiêu cửa sổ? – Bảy cái cửa sổ." }
         ] }
     ]
   },
 
   5: {
     name: "Lớp 5",
-    desc: "Từ vựng, mẫu câu và ngữ pháp theo chủ đề",
+    book: "Tiếng Anh 5 – Global Success",
+    desc: "20 Unit · từ vựng, mẫu câu và ngữ pháp",
     icon: "🚀",
     units: [
-      { id: "g5-me", title: "All about me", vi: "Về bản thân & nơi ở", icon: "🏠",
+      { id: "gs5-u01", title: "All about me", vi: "Tất cả về em", icon: "🙋",
         words: [
-          { en: "address", ipa: "/əˈdres/", vi: "địa chỉ", pic: "📮", ex: "What's your address?" },
-          { en: "street", ipa: "/striːt/", vi: "đường phố", pic: "🛣️", ex: "I live in Tran Phu Street." },
-          { en: "city", ipa: "/ˈsɪti/", vi: "thành phố", pic: "🏙️", ex: "Ha Noi is a big city." },
-          { en: "village", ipa: "/ˈvɪlɪdʒ/", vi: "làng", pic: "🏡", ex: "My grandparents live in a village." },
-          { en: "flat", ipa: "/flæt/", vi: "căn hộ", pic: "🏢", ex: "We live in a small flat." },
-          { en: "tower", ipa: "/ˈtaʊər/", vi: "toà tháp, toà nhà cao", pic: "🗼", ex: "Our flat is in a tall tower." },
-          { en: "countryside", ipa: "/ˈkʌntrisaɪd/", vi: "vùng nông thôn", pic: "🌾", ex: "The countryside is quiet." },
-          { en: "hometown", ipa: "/ˈhoʊmtaʊn/", vi: "quê hương", pic: "🏘️", ex: "My hometown is Hue." }
+          { en: "city", ipa: "/ˈsɪti/", vi: "thành phố", pic: "🏙️" },
+          { en: "class", ipa: "/klɑːs/", vi: "lớp học", pic: "🏫" },
+          { en: "countryside", ipa: "/ˈkʌntrisaɪd/", vi: "nông thôn", pic: "🌾" },
+          { en: "dolphin", ipa: "/ˈdɒlfɪn/", vi: "cá heo", pic: "🐬" },
+          { en: "pink", ipa: "/pɪŋk/", vi: "màu hồng", pic: "🎀" },
+          { en: "sandwich", ipa: "/ˈsænwɪtʃ/", vi: "bánh mì kẹp", pic: "🥪" },
+          { en: "table tennis", ipa: "/ˈteɪbl tenɪs/", vi: "bóng bàn", pic: "🏓" }
         ],
         sentences: [
-          { en: "What's your address? – It's 81 Tran Hung Dao Street.", vi: "Địa chỉ của bạn là gì? – Là số 81 đường Trần Hưng Đạo." },
+          { en: "Can you tell me about yourself? – I'm Mai. I'm in class 5A.", vi: "Bạn kể về bản thân được không? – Mình là Mai. Mình học lớp 5A." },
+          { en: "What's your favourite animal? – It's the dolphin.", vi: "Con vật yêu thích của bạn là gì? – Là cá heo." },
+          { en: "Do you live in the city? – No, I live in the countryside.", vi: "Bạn sống ở thành phố à? – Không, mình sống ở nông thôn." }
+        ],
+        grammar: [
+          { q: "___ you tell me about yourself?", options: ["Can", "Do", "Are", "Is"], answer: 0, explain: "Đề nghị ai đó kể về mình: Can you tell me about yourself?" },
+          { q: "I ___ in class 5B.", options: ["am", "is", "are", "be"], answer: 0, explain: "Chủ ngữ 'I' đi với 'am'." },
+          { q: "What's your favourite ___? – It's table tennis.", options: ["colour", "food", "sport", "animal"], answer: 2, explain: "Table tennis (bóng bàn) là một môn thể thao → sport." }
+        ] },
+      { id: "gs5-u02", title: "Our homes", vi: "Nhà của chúng mình", icon: "🏠",
+        words: [
+          { en: "building", ipa: "/ˈbɪldɪŋ/", vi: "toà nhà", pic: "🏢" },
+          { en: "flat", ipa: "/flæt/", vi: "căn hộ", pic: "🛋️" },
+          { en: "house", ipa: "/haʊs/", vi: "ngôi nhà", pic: "🏠" },
+          { en: "tower", ipa: "/ˈtaʊə/", vi: "toà tháp", pic: "🗼" },
+          { en: "twenty-three", ipa: "/ˈtwenti θriː/", vi: "hai mươi ba (23)", pic: "23" },
+          { en: "thirty-eight", ipa: "/ˈθɜːti eɪt/", vi: "ba mươi tám (38)", pic: "38" },
+          { en: "ninety-three", ipa: "/ˈnaɪnti θriː/", vi: "chín mươi ba (93)", pic: "93" },
+          { en: "one hundred and sixteen", ipa: "/wʌn ˈhʌndrəd ənd sɪksˈtiːn/", vi: "một trăm mười sáu (116)", pic: "116" }
+        ],
+        sentences: [
           { en: "Where do you live? – I live in a flat in Ha Noi.", vi: "Bạn sống ở đâu? – Mình sống trong một căn hộ ở Hà Nội." },
-          { en: "What's your village like? – It's small and quiet.", vi: "Làng của bạn như thế nào? – Nó nhỏ và yên tĩnh." }
+          { en: "What's your address? – It's 38 Tran Phu Street.", vi: "Địa chỉ của bạn là gì? – Là số 38 đường Trần Phú." },
+          { en: "Do you live in this building? – Yes, I do.", vi: "Bạn sống ở toà nhà này à? – Đúng vậy." }
         ],
         grammar: [
-          { q: "Where ___ you live?", options: ["do", "does", "are", "is"], answer: 0, explain: "Câu hỏi với 'you' ở hiện tại đơn dùng trợ động từ 'do'." },
-          { q: "She ___ in a big city.", options: ["live", "lives", "living", "is live"], answer: 1, explain: "Chủ ngữ 'she' (ngôi 3 số ít) → động từ thêm -s: lives." },
-          { q: "What ___ your hometown like?", options: ["is", "are", "do", "does"], answer: 0, explain: "'What is ... like?' dùng để hỏi một nơi như thế nào." }
+          { q: "Where ___ you live?", options: ["do", "does", "are", "is"], answer: 0, explain: "Câu hỏi với 'you' ở hiện tại đơn dùng 'do'." },
+          { q: "I live ___ a small house.", options: ["in", "on", "at", "to"], answer: 0, explain: "Sống trong một ngôi nhà/căn hộ: live in a house / in a flat." },
+          { q: "My uncle ___ in a tower in Da Nang.", options: ["live", "lives", "living", "is live"], answer: 1, explain: "'My uncle' là ngôi 3 số ít → lives." }
         ] },
-      { id: "g5-routine", title: "My day", vi: "Một ngày của em", icon: "⏰",
+      { id: "gs5-u03", title: "My foreign friends", vi: "Những người bạn nước ngoài", icon: "🌏",
         words: [
-          { en: "get up", ipa: "/ɡet ʌp/", vi: "thức dậy", pic: "⏰", ex: "I get up at six o'clock." },
-          { en: "brush my teeth", ipa: "/brʌʃ maɪ tiːθ/", vi: "đánh răng", pic: "🦷", ex: "I brush my teeth twice a day." },
-          { en: "have breakfast", ipa: "/hæv ˈbrekfəst/", vi: "ăn sáng", pic: "🍳", ex: "I have breakfast with my family." },
-          { en: "do homework", ipa: "/duː ˈhoʊmwɜːrk/", vi: "làm bài tập về nhà", pic: "📝", ex: "I do homework in the evening." },
-          { en: "always", ipa: "/ˈɔːlweɪz/", vi: "luôn luôn", pic: "💯", ex: "I always get up early." },
-          { en: "usually", ipa: "/ˈjuːʒuəli/", vi: "thường thường", pic: "🔁", ex: "I usually walk to school." },
-          { en: "sometimes", ipa: "/ˈsʌmtaɪmz/", vi: "thỉnh thoảng", pic: "🎲", ex: "I sometimes go to school by bus." },
-          { en: "never", ipa: "/ˈnevər/", vi: "không bao giờ", pic: "🚫", ex: "I never stay up late." }
+          { en: "American", ipa: "/əˈmerɪkən/", vi: "người Mỹ, thuộc nước Mỹ", pic: "🗽" },
+          { en: "Australian", ipa: "/ɒˈstreɪliən/", vi: "người Úc, thuộc nước Úc", pic: "🦘" },
+          { en: "Malaysian", ipa: "/məˈleɪʒn/", vi: "người Ma-lai-xi-a", pic: "🌴" },
+          { en: "Japanese", ipa: "/ˌdʒæpəˈniːz/", vi: "người Nhật, thuộc nước Nhật", pic: "🗾" },
+          { en: "active", ipa: "/ˈæktɪv/", vi: "năng động, nhanh nhẹn", pic: "🏃" },
+          { en: "clever", ipa: "/ˈklevə/", vi: "thông minh, lanh lợi", pic: "🧠" },
+          { en: "friendly", ipa: "/ˈfrendli/", vi: "thân thiện", pic: "😊" },
+          { en: "helpful", ipa: "/ˈhelpfl/", vi: "hay giúp đỡ", pic: "🤝" }
         ],
         sentences: [
-          { en: "What do you do in the morning? – I always get up early.", vi: "Bạn làm gì vào buổi sáng? – Mình luôn dậy sớm." },
-          { en: "How often do you go swimming? – Twice a week.", vi: "Bạn đi bơi bao lâu một lần? – Hai lần một tuần." },
-          { en: "I sometimes go to school by bus.", vi: "Thỉnh thoảng mình đi học bằng xe buýt." }
+          { en: "What nationality is he? – He's Australian.", vi: "Bạn ấy mang quốc tịch gì? – Bạn ấy là người Úc." },
+          { en: "What's she like? – She's friendly and helpful.", vi: "Bạn ấy là người thế nào? – Bạn ấy thân thiện và hay giúp đỡ." },
+          { en: "Akiko is from Japan. She's Japanese.", vi: "Akiko đến từ Nhật Bản. Bạn ấy là người Nhật." }
         ],
         grammar: [
-          { q: "He ___ up at six every day.", options: ["get", "gets", "getting", "got"], answer: 1, explain: "Thói quen hằng ngày → hiện tại đơn; 'he' → gets." },
-          { q: "How ___ do you play football? – Once a week.", options: ["many", "much", "often", "long"], answer: 2, explain: "'How often' dùng để hỏi mức độ thường xuyên." },
-          { q: "I am ___ late for school.", options: ["never", "nevers", "no", "not never"], answer: 0, explain: "Trạng từ tần suất đứng sau động từ 'to be': I am never late." }
+          { q: "What ___ is she? – She's Malaysian.", options: ["country", "nationality", "name", "like"], answer: 1, explain: "Hỏi quốc tịch: What nationality is she?" },
+          { q: "What's he ___? – He's clever.", options: ["like", "likes", "liking", "look"], answer: 0, explain: "Hỏi tính cách: What's he like?" },
+          { q: "Tom is from America. He's ___.", options: ["America", "American", "Americans", "Amerian"], answer: 1, explain: "Người Mỹ / quốc tịch Mỹ là 'American'." }
         ] },
-      { id: "g5-holiday", title: "My holiday", vi: "Kỳ nghỉ của em", icon: "🏖️",
+      { id: "gs5-u04", title: "Our free-time activities", vi: "Hoạt động lúc rảnh rỗi", icon: "🎻",
         words: [
-          { en: "holiday", ipa: "/ˈhɑːlədeɪ/", vi: "kỳ nghỉ", pic: "🏖️", ex: "I had a great holiday." },
-          { en: "island", ipa: "/ˈaɪlənd/", vi: "hòn đảo", pic: "🏝️", ex: "Phu Quoc is a beautiful island." },
-          { en: "bay", ipa: "/beɪ/", vi: "vịnh", pic: "🌊", ex: "We visited Ha Long Bay." },
-          { en: "trip", ipa: "/trɪp/", vi: "chuyến đi", pic: "🧳", ex: "The trip was fun." },
-          { en: "coach", ipa: "/koʊtʃ/", vi: "xe khách", pic: "🚍", ex: "We went there by coach." },
-          { en: "train", ipa: "/treɪn/", vi: "tàu hoả", pic: "🚆", ex: "I went to Hue by train." },
-          { en: "plane", ipa: "/pleɪn/", vi: "máy bay", pic: "✈️", ex: "They went by plane." },
-          { en: "went", ipa: "/went/", vi: "đã đi (quá khứ của go)", pic: "↩️", ex: "I went to the beach last summer." }
+          { en: "go for a walk", ipa: "/ˌɡəʊ fə ə ˈwɔːk/", vi: "đi dạo", pic: "🚶" },
+          { en: "play the violin", ipa: "/pleɪ ðə ˌvaɪəˈlɪn/", vi: "chơi đàn vi-ô-lông", pic: "🎻" },
+          { en: "surf the Internet", ipa: "/sɜːf ði ˈɪntənet/", vi: "lướt mạng In-tơ-nét", pic: "💻" },
+          { en: "water the flowers", ipa: "/ˌwɔːtə ðə ˈflaʊəz/", vi: "tưới hoa", pic: "🌷" },
+          { en: "always", ipa: "/ˈɔːlweɪz/", vi: "luôn luôn", pic: "💯" },
+          { en: "usually", ipa: "/ˈjuːʒuəli/", vi: "thường thường", pic: "🔁" },
+          { en: "often", ipa: "/ˈɒfn/", vi: "hay, thường", pic: "🔂" },
+          { en: "sometimes", ipa: "/ˈsʌmtaɪmz/", vi: "thỉnh thoảng", pic: "🎲" }
         ],
         sentences: [
-          { en: "Where did you go on holiday? – I went to Phu Quoc Island.", vi: "Bạn đã đi đâu vào kỳ nghỉ? – Mình đã đến đảo Phú Quốc." },
-          { en: "How did you get there? – I went by plane.", vi: "Bạn đến đó bằng gì? – Mình đi bằng máy bay." },
-          { en: "Did you have a good time? – Yes, I did.", vi: "Bạn có vui không? – Có, mình rất vui." }
+          { en: "What do you do in your free time? – I play the violin.", vi: "Bạn làm gì lúc rảnh? – Mình chơi đàn vi-ô-lông." },
+          { en: "How often do you water the flowers? – I always water them.", vi: "Bạn có hay tưới hoa không? – Mình luôn tưới hoa." },
+          { en: "My brother sometimes surfs the Internet.", vi: "Anh trai mình thỉnh thoảng lướt mạng." }
         ],
         grammar: [
-          { q: "Where ___ you go last summer?", options: ["do", "did", "does", "are"], answer: 1, explain: "'last summer' là quá khứ → trợ động từ 'did'." },
-          { q: "I ___ to Ha Long Bay last year.", options: ["go", "goes", "went", "going"], answer: 2, explain: "Quá khứ của 'go' là 'went'." },
-          { q: "I went there ___ train.", options: ["on", "in", "by", "with"], answer: 2, explain: "Nói về phương tiện: 'by' + phương tiện (by train, by bus)." }
+          { q: "What ___ she do in her free time?", options: ["do", "does", "is", "are"], answer: 1, explain: "'she' là ngôi 3 số ít → dùng 'does'." },
+          { q: "How ___ do you go for a walk? – Every evening.", options: ["many", "much", "often", "long"], answer: 2, explain: "Hỏi mức độ thường xuyên: How often...?" },
+          { q: "He ___ the flowers every morning.", options: ["water", "waters", "watering", "is water"], answer: 1, explain: "Thói quen hằng ngày, chủ ngữ 'he' → waters." }
         ] },
-      { id: "g5-jobs", title: "Future jobs", vi: "Nghề nghiệp mơ ước", icon: "👩‍🚀",
+      { id: "gs5-u05", title: "My future job", vi: "Nghề nghiệp tương lai", icon: "👩‍🚀",
         words: [
-          { en: "teacher", ipa: "/ˈtiːtʃər/", vi: "giáo viên", pic: "👩‍🏫", ex: "My mother is a teacher." },
-          { en: "doctor", ipa: "/ˈdɑːktər/", vi: "bác sĩ", pic: "👨‍⚕️", ex: "A doctor works in a hospital." },
-          { en: "pilot", ipa: "/ˈpaɪlət/", vi: "phi công", pic: "👨‍✈️", ex: "A pilot flies planes." },
-          { en: "farmer", ipa: "/ˈfɑːrmər/", vi: "nông dân", pic: "👨‍🌾", ex: "The farmer grows rice." },
-          { en: "nurse", ipa: "/nɜːrs/", vi: "y tá", pic: "💉", ex: "The nurse is very kind." },
-          { en: "engineer", ipa: "/ˌendʒɪˈnɪr/", vi: "kỹ sư", pic: "👷", ex: "He'd like to be an engineer." },
-          { en: "firefighter", ipa: "/ˈfaɪərfaɪtər/", vi: "lính cứu hoả", pic: "🚒", ex: "Firefighters are brave." },
-          { en: "singer", ipa: "/ˈsɪŋər/", vi: "ca sĩ", pic: "🎤", ex: "She wants to be a singer." }
+          { en: "firefighter", ipa: "/ˈfaɪəfaɪtə/", vi: "lính cứu hoả", pic: "🚒" },
+          { en: "gardener", ipa: "/ˈɡɑːdnə/", vi: "người làm vườn", pic: "👨‍🌾" },
+          { en: "reporter", ipa: "/rɪˈpɔːtə/", vi: "phóng viên", pic: "🎙️" },
+          { en: "writer", ipa: "/ˈraɪtə/", vi: "nhà văn", pic: "✍️" },
+          { en: "grow flowers", ipa: "/ɡrəʊ ˈflaʊəz/", vi: "trồng hoa", pic: "🌻" },
+          { en: "report the news", ipa: "/rɪˈpɔːt ðə njuːz/", vi: "đưa tin", pic: "📰" },
+          { en: "teach children", ipa: "/tiːtʃ ˈtʃɪldrən/", vi: "dạy trẻ em", pic: "👩‍🏫" },
+          { en: "write stories", ipa: "/raɪt ˈstɔːriz/", vi: "viết truyện", pic: "📝" }
         ],
         sentences: [
-          { en: "What would you like to be in the future? – I'd like to be a pilot.", vi: "Bạn muốn làm nghề gì trong tương lai? – Mình muốn làm phi công." },
-          { en: "Why would you like to be a pilot? – Because I'd like to fly a plane.", vi: "Tại sao bạn muốn làm phi công? – Vì mình muốn lái máy bay." },
-          { en: "Where would you like to work? – In a hospital.", vi: "Bạn muốn làm việc ở đâu? – Ở bệnh viện." }
+          { en: "What would you like to be in the future? – I'd like to be a writer.", vi: "Bạn muốn làm nghề gì trong tương lai? – Mình muốn làm nhà văn." },
+          { en: "Why would you like to be a writer? – Because I'd like to write stories.", vi: "Tại sao bạn muốn làm nhà văn? – Vì mình muốn viết truyện." },
+          { en: "A reporter reports the news.", vi: "Phóng viên đưa tin tức." }
         ],
         grammar: [
-          { q: "I'd like ___ a doctor.", options: ["be", "to be", "being", "am"], answer: 1, explain: "'would like + to V': I'd like to be..." },
-          { q: "Why would you like to be a teacher? – ___ I love children.", options: ["So", "But", "Because", "And"], answer: 2, explain: "Trả lời câu hỏi 'Why' bằng 'Because'." },
-          { q: "She'd like to be ___ engineer.", options: ["a", "an", "the", "two"], answer: 1, explain: "'engineer' bắt đầu bằng nguyên âm → dùng 'an'." }
+          { q: "I'd like ___ a reporter.", options: ["be", "to be", "being", "am"], answer: 1, explain: "would like + to V: I'd like to be..." },
+          { q: "Why would you like to be a teacher? – ___ I'd like to teach children.", options: ["So", "Because", "But", "And"], answer: 1, explain: "Trả lời câu hỏi 'Why' bằng 'Because'." },
+          { q: "A gardener ___ flowers.", options: ["grow", "grows", "growing", "to grow"], answer: 1, explain: "'A gardener' là ngôi 3 số ít → grows." }
         ] },
-      { id: "g5-subjects", title: "School subjects", vi: "Môn học", icon: "📚",
+      { id: "gs5-u06", title: "Our school rooms", vi: "Các phòng trong trường", icon: "🏫",
         words: [
-          { en: "subject", ipa: "/ˈsʌbdʒekt/", vi: "môn học", pic: "📚", ex: "What's your favourite subject?" },
-          { en: "Maths", ipa: "/mæθs/", vi: "môn Toán", pic: "➗", ex: "I have Maths every day." },
-          { en: "Science", ipa: "/ˈsaɪəns/", vi: "môn Khoa học", pic: "🔬", ex: "Science is interesting." },
-          { en: "Vietnamese", ipa: "/ˌviːetnəˈmiːz/", vi: "môn Tiếng Việt", pic: "📖", ex: "We have Vietnamese on Monday." },
-          { en: "Art", ipa: "/ɑːrt/", vi: "môn Mỹ thuật", pic: "🎨", ex: "I like drawing in Art." },
-          { en: "Music", ipa: "/ˈmjuːzɪk/", vi: "môn Âm nhạc", pic: "🎵", ex: "We sing in Music." },
-          { en: "PE", ipa: "/ˌpiː ˈiː/", vi: "môn Thể dục", pic: "🤸", ex: "We play games in PE." },
-          { en: "timetable", ipa: "/ˈtaɪmteɪbl/", vi: "thời khoá biểu", pic: "🗓️", ex: "Look at the timetable." }
+          { en: "ground floor", ipa: "/ɡraʊnd flɔː/", vi: "tầng trệt", pic: "🚪" },
+          { en: "first floor", ipa: "/fɜːst flɔː/", vi: "tầng một", pic: "1️⃣" },
+          { en: "second floor", ipa: "/ˈsekənd flɔː/", vi: "tầng hai", pic: "2️⃣" },
+          { en: "third floor", ipa: "/θɜːd flɔː/", vi: "tầng ba", pic: "3️⃣" },
+          { en: "upstairs", ipa: "/ˌʌpˈsteəz/", vi: "lên gác, ở tầng trên", pic: "⬆️" },
+          { en: "downstairs", ipa: "/ˌdaʊnˈsteəz/", vi: "xuống gác, ở tầng dưới", pic: "⬇️" },
+          { en: "go along", ipa: "/ɡəʊ əˈlɒŋ/", vi: "đi dọc theo", pic: "➡️" },
+          { en: "past", ipa: "/pɑːst/", vi: "đi qua", pic: "↪️" }
         ],
         sentences: [
-          { en: "What's your favourite subject? – It's Science.", vi: "Môn học yêu thích của bạn là gì? – Là môn Khoa học." },
-          { en: "How many lessons do you have today? – I have four.", vi: "Hôm nay bạn có mấy tiết? – Mình có bốn tiết." },
-          { en: "When do you have Music? – I have it on Tuesday.", vi: "Khi nào bạn có môn Âm nhạc? – Mình có vào thứ Ba." }
+          { en: "Where's the computer room? – It's on the second floor.", vi: "Phòng máy tính ở đâu? – Ở tầng hai." },
+          { en: "How can I get to the library? – Go upstairs and go along the corridor.", vi: "Mình đến thư viện bằng cách nào? – Đi lên gác rồi đi dọc hành lang." },
+          { en: "The music room is past the art room.", vi: "Phòng âm nhạc ở qua phòng mỹ thuật." }
         ],
         grammar: [
-          { q: "How many lessons ___ you have today?", options: ["do", "does", "are", "is"], answer: 0, explain: "Câu hỏi với 'you' ở hiện tại đơn → 'do'." },
-          { q: "I have Maths ___ Monday.", options: ["in", "at", "on", "by"], answer: 2, explain: "Dùng 'on' trước thứ trong tuần." },
-          { q: "___ do you learn English? – To talk with foreign friends.", options: ["What", "Why", "Where", "When"], answer: 1, explain: "Hỏi lý do/mục đích → 'Why'." }
+          { q: "The art room is ___ the third floor.", options: ["in", "on", "at", "under"], answer: 1, explain: "Nói về tầng: on the first/second/third floor." },
+          { q: "___ is the gym? – It's on the ground floor.", options: ["What", "Where", "Who", "When"], answer: 1, explain: "Hỏi vị trí → Where." },
+          { q: "Go ___ to the second floor.", options: ["upstairs", "downstair", "under", "along of"], answer: 0, explain: "Đi lên tầng trên: go upstairs." }
         ] },
-      { id: "g5-health", title: "Staying healthy", vi: "Sức khoẻ", icon: "🩺",
+      { id: "gs5-u07", title: "Our favourite school activities", vi: "Hoạt động yêu thích ở trường", icon: "📖",
         words: [
-          { en: "headache", ipa: "/ˈhedeɪk/", vi: "đau đầu", pic: "🤕", ex: "I have a headache." },
-          { en: "toothache", ipa: "/ˈtuːθeɪk/", vi: "đau răng", pic: "🦷", ex: "He has a toothache." },
-          { en: "fever", ipa: "/ˈfiːvər/", vi: "sốt", pic: "🤒", ex: "She has a fever." },
-          { en: "cold", ipa: "/koʊld/", vi: "cảm lạnh", pic: "🤧", ex: "I have a cold." },
-          { en: "cough", ipa: "/kɔːf/", vi: "ho", pic: "😷", ex: "He has a bad cough." },
-          { en: "stomach ache", ipa: "/ˈstʌmək eɪk/", vi: "đau bụng", pic: "🤢", ex: "Don't eat too much or you'll have a stomach ache." },
-          { en: "dentist", ipa: "/ˈdentɪst/", vi: "nha sĩ", pic: "😁", ex: "You should see a dentist." },
-          { en: "rest", ipa: "/rest/", vi: "nghỉ ngơi", pic: "🛌", ex: "You should take a rest." }
+          { en: "do projects", ipa: "/duː ˈprɒdʒekts/", vi: "làm bài tập dự án", pic: "🗂️" },
+          { en: "play games", ipa: "/pleɪ ɡeɪmz/", vi: "chơi trò chơi", pic: "🎮" },
+          { en: "read books", ipa: "/riːd bʊks/", vi: "đọc sách", pic: "📚" },
+          { en: "solve maths problems", ipa: "/sɒlv mæθs ˈprɒbləmz/", vi: "giải toán", pic: "➗" },
+          { en: "fun", ipa: "/fʌn/", vi: "vui", pic: "🥳" },
+          { en: "interesting", ipa: "/ˈɪntrəstɪŋ/", vi: "thú vị", pic: "🤩" },
+          { en: "useful", ipa: "/ˈjuːsfl/", vi: "có ích", pic: "👍" },
+          { en: "good for group work", ipa: "/ɡʊd fə ˈɡruːp wɜːk/", vi: "tốt cho làm việc nhóm", pic: "👥" }
         ],
         sentences: [
-          { en: "What's the matter with you? – I have a headache.", vi: "Bạn bị làm sao vậy? – Mình bị đau đầu." },
-          { en: "You should take a rest.", vi: "Bạn nên nghỉ ngơi." },
-          { en: "You shouldn't eat too many sweets.", vi: "Bạn không nên ăn quá nhiều kẹo." }
+          { en: "What's your favourite school activity? – I like solving maths problems.", vi: "Hoạt động yêu thích ở trường của bạn là gì? – Mình thích giải toán." },
+          { en: "Why do you like doing projects? – Because it's good for group work.", vi: "Tại sao bạn thích làm dự án? – Vì nó tốt cho làm việc nhóm." },
+          { en: "Reading books is interesting and useful.", vi: "Đọc sách thú vị và có ích." }
+        ],
+        grammar: [
+          { q: "I like ___ games with my friends.", options: ["play", "plays", "playing", "played"], answer: 2, explain: "like + V-ing: like playing." },
+          { q: "Why do you like reading books? – Because it's ___.", options: ["interest", "interesting", "interested", "interests"], answer: 1, explain: "Tính từ miêu tả sự việc: interesting (thú vị)." },
+          { q: "___ do you like doing projects? – Because it's fun.", options: ["What", "Why", "Where", "How"], answer: 1, explain: "Hỏi lý do → Why." }
+        ] },
+      { id: "gs5-u08", title: "In our classroom", vi: "Trong lớp học của chúng mình", icon: "✏️",
+        words: [
+          { en: "crayon", ipa: "/ˈkreɪən/", vi: "bút sáp màu", pic: "🖍️" },
+          { en: "glue stick", ipa: "/ɡluː stɪk/", vi: "keo dán dạng thỏi", pic: "🧴" },
+          { en: "pencil sharpener", ipa: "/ˈpensl ʃɑːpnə/", vi: "cái gọt bút chì", pic: "✏️" },
+          { en: "set square", ipa: "/ˈset skweə/", vi: "thước ê-ke", pic: "📐" },
+          { en: "above", ipa: "/əˈbʌv/", vi: "ở phía trên", pic: "🔼" },
+          { en: "under", ipa: "/ˈʌndə/", vi: "ở phía dưới", pic: "🔽" },
+          { en: "beside", ipa: "/bɪˈsaɪd/", vi: "bên cạnh", pic: "↔️" },
+          { en: "in front of", ipa: "/ɪn frʌnt əv/", vi: "ở đằng trước", pic: "⏩" }
+        ],
+        sentences: [
+          { en: "Whose crayons are these? – They're Mai's.", vi: "Những cái bút sáp này của ai? – Của Mai." },
+          { en: "Where's my set square? – It's under the book.", vi: "Thước ê-ke của mình đâu rồi? – Nó ở dưới quyển sách." },
+          { en: "The glue stick is beside the pencil sharpener.", vi: "Thỏi keo ở bên cạnh cái gọt bút chì." }
+        ],
+        grammar: [
+          { q: "___ pencil sharpener is this? – It's Nam's.", options: ["Who", "Whose", "Where", "What"], answer: 1, explain: "Hỏi đồ vật của ai → Whose." },
+          { q: "The clock is ___ the board.", options: ["above", "in", "at", "on of"], answer: 0, explain: "above = ở phía trên." },
+          { q: "My bag is ___ the desk.", options: ["under", "in front", "beside of", "above of"], answer: 0, explain: "under = ở phía dưới. 'in front' phải đi với 'of'." }
+        ] },
+      { id: "gs5-u09", title: "Our outdoor activities", vi: "Hoạt động ngoài trời", icon: "🎡",
+        words: [
+          { en: "aquarium", ipa: "/əˈkweəriəm/", vi: "thuỷ cung", pic: "🐠" },
+          { en: "campsite", ipa: "/ˈkæmpsaɪt/", vi: "khu cắm trại", pic: "⛺" },
+          { en: "funfair", ipa: "/ˈfʌnfeə/", vi: "hội chợ vui chơi", pic: "🎡" },
+          { en: "theatre", ipa: "/ˈθɪətə/", vi: "nhà hát", pic: "🎭" },
+          { en: "dance", ipa: "/dɑːns/", vi: "nhảy, múa", pic: "💃" },
+          { en: "play chess", ipa: "/pleɪ tʃes/", vi: "chơi cờ", pic: "♟️" },
+          { en: "listen to music", ipa: "/ˈlɪsn tə ˈmjuːzɪk/", vi: "nghe nhạc", pic: "🎧" },
+          { en: "watch the fish", ipa: "/wɒtʃ ðə fɪʃ/", vi: "ngắm cá", pic: "🐟" }
+        ],
+        sentences: [
+          { en: "Where were you last weekend? – I was at the funfair.", vi: "Cuối tuần trước bạn ở đâu? – Mình ở hội chợ vui chơi." },
+          { en: "What did you do at the aquarium? – I watched the fish.", vi: "Bạn đã làm gì ở thuỷ cung? – Mình ngắm cá." },
+          { en: "We danced and listened to music at the campsite.", vi: "Chúng mình đã nhảy múa và nghe nhạc ở khu cắm trại." }
+        ],
+        grammar: [
+          { q: "Where ___ you yesterday? – I was at the theatre.", options: ["are", "were", "was", "did"], answer: 1, explain: "Quá khứ của 'are' (đi với you) là 'were'." },
+          { q: "I ___ chess with my grandpa last Sunday.", options: ["play", "played", "playing", "plays"], answer: 1, explain: "'last Sunday' → quá khứ đơn: played." },
+          { q: "What ___ you do at the campsite? – We danced.", options: ["do", "did", "does", "were"], answer: 1, explain: "Câu hỏi ở quá khứ dùng 'did'." }
+        ] },
+      { id: "gs5-u10", title: "Our school trip", vi: "Chuyến đi của trường", icon: "🚌",
+        words: [
+          { en: "Bai Dinh Pagoda", ipa: "/baɪ dɪn pəˈɡəʊdə/", vi: "chùa Bái Đính", pic: "🛕" },
+          { en: "Ba Na Hills", ipa: "/bɑː nɑː hɪlz/", vi: "Bà Nà Hills", pic: "⛰️" },
+          { en: "Hoan Kiem Lake", ipa: "/hwɑːn kiːm leɪk/", vi: "hồ Hoàn Kiếm", pic: "🐢" },
+          { en: "Suoi Tien Theme Park", ipa: "/swɔɪ tiːn θiːm pɑːk/", vi: "công viên Suối Tiên", pic: "🎢" },
+          { en: "plant trees", ipa: "/plɑːnt triːz/", vi: "trồng cây", pic: "🌱" },
+          { en: "play games", ipa: "/pleɪ ɡeɪmz/", vi: "chơi trò chơi", pic: "🎮" },
+          { en: "visit the buildings", ipa: "/ˈvɪzɪt ðə ˈbɪldɪŋz/", vi: "tham quan các toà nhà", pic: "🏛️" },
+          { en: "walk around the lake", ipa: "/wɔːk əˈraʊnd ðə leɪk/", vi: "đi bộ quanh hồ", pic: "🚶" }
+        ],
+        sentences: [
+          { en: "Where did you go on your school trip? – We went to Ba Na Hills.", vi: "Chuyến đi của trường bạn đi đâu? – Chúng mình đã đến Bà Nà Hills." },
+          { en: "What did you do there? – We played games and planted trees.", vi: "Các bạn đã làm gì ở đó? – Chúng mình chơi trò chơi và trồng cây." },
+          { en: "Did you walk around the lake? – Yes, we did.", vi: "Các bạn có đi bộ quanh hồ không? – Có." }
+        ],
+        grammar: [
+          { q: "We ___ to Bai Dinh Pagoda last month.", options: ["go", "went", "goes", "going"], answer: 1, explain: "'last month' → quá khứ của go là went." },
+          { q: "Did you visit the buildings? – Yes, we ___.", options: ["do", "did", "were", "are"], answer: 1, explain: "Trả lời ngắn câu hỏi 'Did...?': Yes, we did." },
+          { q: "We ___ trees at school yesterday.", options: ["plant", "planted", "plants", "planting"], answer: 1, explain: "'yesterday' → quá khứ đơn: planted." }
+        ] },
+      { id: "gs5-u11", title: "Family time", vi: "Thời gian bên gia đình", icon: "👨‍👩‍👧",
+        words: [
+          { en: "buy souvenirs", ipa: "/baɪ ˌsuːvəˈnɪəz/", vi: "mua quà lưu niệm", pic: "🎁" },
+          { en: "collect seashells", ipa: "/kəˈlekt ˈsiːʃelz/", vi: "nhặt vỏ sò", pic: "🐚" },
+          { en: "eat seafood", ipa: "/iːt ˈsiːfuːd/", vi: "ăn hải sản", pic: "🦐" },
+          { en: "see some interesting places", ipa: "/siː sʌm ˈɪntrəstɪŋ ˈpleɪsɪz/", vi: "ngắm những nơi thú vị", pic: "🗺️" },
+          { en: "take a boat trip around the bay", ipa: "/teɪk ə ˈbəʊt trɪp əˈraʊnd ðə beɪ/", vi: "đi thuyền quanh vịnh", pic: "⛵" },
+          { en: "walk on the beach", ipa: "/wɔːk ɒn ðə biːtʃ/", vi: "đi dạo trên bãi biển", pic: "🏖️" }
+        ],
+        sentences: [
+          { en: "What did you do on your summer holiday? – I collected seashells.", vi: "Bạn đã làm gì trong kỳ nghỉ hè? – Mình nhặt vỏ sò." },
+          { en: "Did you eat seafood? – Yes, I did. It was delicious.", vi: "Bạn có ăn hải sản không? – Có. Ngon lắm." },
+          { en: "We took a boat trip around the bay.", vi: "Gia đình mình đã đi thuyền quanh vịnh." }
+        ],
+        grammar: [
+          { q: "Last summer, my family ___ souvenirs.", options: ["buy", "bought", "buys", "buyed"], answer: 1, explain: "Quá khứ bất quy tắc: buy → bought." },
+          { q: "Did you collect seashells? – No, I ___.", options: ["don't", "didn't", "wasn't", "not"], answer: 1, explain: "Trả lời phủ định câu hỏi 'Did...?': No, I didn't." },
+          { q: "We ___ a boat trip around the bay.", options: ["take", "took", "taked", "takes"], answer: 1, explain: "Quá khứ bất quy tắc: take → took." }
+        ] },
+      { id: "gs5-u12", title: "Our Tet holiday", vi: "Tết của chúng mình", icon: "🧧",
+        words: [
+          { en: "buy roses", ipa: "/baɪ ˈrəʊzɪz/", vi: "mua hoa hồng", pic: "🌹" },
+          { en: "buy a branch of peach blossoms", ipa: "/baɪ ə brɑːntʃ əv piːtʃ ˈblɒsəmz/", vi: "mua một cành hoa đào", pic: "🌸" },
+          { en: "decorate the house", ipa: "/ˈdekəreɪt ðə haʊs/", vi: "trang trí nhà", pic: "🏮" },
+          { en: "do the shopping", ipa: "/duː ðə ˈʃɒpɪŋ/", vi: "đi mua sắm", pic: "🛒" },
+          { en: "fireworks show", ipa: "/ˈfaɪəwɜːks ʃəʊ/", vi: "màn bắn pháo hoa", pic: "🎆" },
+          { en: "flower festival", ipa: "/ˈflaʊə ˈfestɪvl/", vi: "hội hoa", pic: "💐" },
+          { en: "make banh chung", ipa: "/meɪk bæn tʃʊŋ/", vi: "gói bánh chưng", pic: "🟩" },
+          { en: "make spring rolls", ipa: "/meɪk ˌsprɪŋ ˈrəʊlz/", vi: "làm nem", pic: "🌯" },
+          { en: "New Year party", ipa: "/njuː jɪə ˈpɑːti/", vi: "tiệc năm mới", pic: "🥳" }
+        ],
+        sentences: [
+          { en: "What will you do at Tet? – I'll make banh chung with my family.", vi: "Bạn sẽ làm gì vào dịp Tết? – Mình sẽ gói bánh chưng cùng gia đình." },
+          { en: "Will you watch the fireworks show? – Yes, I will.", vi: "Bạn sẽ xem bắn pháo hoa chứ? – Có, mình sẽ xem." },
+          { en: "We'll decorate the house and buy peach blossoms.", vi: "Nhà mình sẽ trang trí nhà cửa và mua hoa đào." }
+        ],
+        grammar: [
+          { q: "I ___ make spring rolls at Tet.", options: ["will", "am", "does", "was"], answer: 0, explain: "Dự định trong tương lai: will + V." },
+          { q: "Will you go to the flower festival? – Yes, I ___.", options: ["do", "will", "am", "did"], answer: 1, explain: "Trả lời ngắn câu hỏi 'Will...?': Yes, I will." },
+          { q: "My mother will ___ the shopping.", options: ["do", "does", "doing", "did"], answer: 0, explain: "Sau 'will' dùng động từ nguyên mẫu." }
+        ] },
+      { id: "gs5-u13", title: "Our special days", vi: "Những ngày đặc biệt", icon: "🎈",
+        words: [
+          { en: "on Children's Day", ipa: "/ɒn ˈtʃɪldrənz deɪ/", vi: "vào ngày Quốc tế Thiếu nhi", pic: "🎈" },
+          { en: "on Teachers' Day", ipa: "/ɒn ˈtiːtʃəz deɪ/", vi: "vào ngày Nhà giáo", pic: "💐" },
+          { en: "on Sports Day", ipa: "/ɒn ˈspɔːts deɪ/", vi: "vào ngày hội thể thao", pic: "🏅" },
+          { en: "at Mid-Autumn Festival", ipa: "/ət mɪd ˈɔːtəm ˈfestɪvl/", vi: "vào Tết Trung thu", pic: "🥮" },
+          { en: "apple juice", ipa: "/ˈæpl dʒuːs/", vi: "nước ép táo", pic: "🧃" },
+          { en: "milk tea", ipa: "/mɪlk tiː/", vi: "trà sữa", pic: "🧋" },
+          { en: "burgers", ipa: "/ˈbɜːɡəz/", vi: "bánh mì kẹp thịt", pic: "🍔" },
+          { en: "pizza", ipa: "/ˈpiːtsə/", vi: "bánh pi-za", pic: "🍕" }
+        ],
+        sentences: [
+          { en: "What will you do on Children's Day? – I'll go to a party.", vi: "Bạn sẽ làm gì vào ngày Thiếu nhi? – Mình sẽ đi dự tiệc." },
+          { en: "What will you eat at the party? – I'll eat pizza and burgers.", vi: "Bạn sẽ ăn gì ở bữa tiệc? – Mình sẽ ăn pi-za và bánh kẹp." },
+          { en: "What will you drink? – I'll drink milk tea.", vi: "Bạn sẽ uống gì? – Mình sẽ uống trà sữa." }
+        ],
+        grammar: [
+          { q: "We have a party ___ Teachers' Day.", options: ["in", "on", "at", "by"], answer: 1, explain: "Dùng 'on' trước một ngày cụ thể: on Teachers' Day." },
+          { q: "What will you eat ___ Mid-Autumn Festival?", options: ["on", "in", "at", "by"], answer: 2, explain: "Với dịp lễ hội kéo dài: at Mid-Autumn Festival, at Tet." },
+          { q: "I'll ___ apple juice.", options: ["drink", "drinks", "drinking", "to drink"], answer: 0, explain: "Sau 'will' ('ll) dùng động từ nguyên mẫu." }
+        ] },
+      { id: "gs5-u14", title: "Staying healthy", vi: "Giữ gìn sức khoẻ", icon: "💪",
+        words: [
+          { en: "do morning exercise", ipa: "/duː ˈmɔːnɪŋ ˈeksəsaɪz/", vi: "tập thể dục buổi sáng", pic: "🤸" },
+          { en: "do yoga", ipa: "/duː ˈjəʊɡə/", vi: "tập yoga", pic: "🧘" },
+          { en: "drink fresh juice", ipa: "/drɪŋk freʃ dʒuːs/", vi: "uống nước ép tươi", pic: "🍹" },
+          { en: "eat healthy food", ipa: "/iːt ˈhelθi fuːd/", vi: "ăn thức ăn tốt cho sức khoẻ", pic: "🥗" },
+          { en: "eat vegetables", ipa: "/iːt ˈvedʒtəblz/", vi: "ăn rau", pic: "🥦" },
+          { en: "play sports", ipa: "/pleɪ spɔːts/", vi: "chơi thể thao", pic: "⚽" },
+          { en: "every day", ipa: "/ˈevri deɪ/", vi: "mỗi ngày", pic: "📅" },
+          { en: "once a week", ipa: "/wʌns ə wiːk/", vi: "một lần một tuần", pic: "1️⃣" },
+          { en: "twice a week", ipa: "/twaɪs ə wiːk/", vi: "hai lần một tuần", pic: "2️⃣" },
+          { en: "three times a week", ipa: "/θriː taɪmz ə wiːk/", vi: "ba lần một tuần", pic: "3️⃣" }
+        ],
+        sentences: [
+          { en: "What do you do to stay healthy? – I do morning exercise.", vi: "Bạn làm gì để giữ sức khoẻ? – Mình tập thể dục buổi sáng." },
+          { en: "How often do you play sports? – Three times a week.", vi: "Bạn chơi thể thao bao lâu một lần? – Ba lần một tuần." },
+          { en: "I eat vegetables every day.", vi: "Mình ăn rau mỗi ngày." }
+        ],
+        grammar: [
+          { q: "How ___ do you do yoga? – Once a week.", options: ["many", "much", "often", "long"], answer: 2, explain: "Hỏi mức độ thường xuyên: How often...?" },
+          { q: "I eat healthy food ___ day.", options: ["all", "every", "each of", "many"], answer: 1, explain: "every day = mỗi ngày." },
+          { q: "She ___ morning exercise every day.", options: ["do", "does", "doing", "did"], answer: 1, explain: "Chủ ngữ 'she' + thói quen → does." }
+        ] },
+      { id: "gs5-u15", title: "Our health", vi: "Sức khoẻ của chúng mình", icon: "🩺",
+        words: [
+          { en: "headache", ipa: "/ˈhedeɪk/", vi: "đau đầu", pic: "🤕" },
+          { en: "sore throat", ipa: "/sɔː θrəʊt/", vi: "đau họng", pic: "😷" },
+          { en: "stomach ache", ipa: "/ˈstʌmək eɪk/", vi: "đau bụng", pic: "🤢" },
+          { en: "toothache", ipa: "/ˈtuːθeɪk/", vi: "đau răng", pic: "🦷" },
+          { en: "drink warm water", ipa: "/drɪŋk wɔːm ˈwɔːtə/", vi: "uống nước ấm", pic: "🍵" },
+          { en: "go to the dentist", ipa: "/ɡəʊ tə ðə ˈdentɪst/", vi: "đi khám nha sĩ", pic: "😁" },
+          { en: "have a rest", ipa: "/hæv ə rest/", vi: "nghỉ ngơi", pic: "🛌" },
+          { en: "take some medicine", ipa: "/teɪk sʌm ˈmedɪsn/", vi: "uống thuốc", pic: "💊" }
+        ],
+        sentences: [
+          { en: "What's the matter with you? – I have a sore throat.", vi: "Bạn bị làm sao vậy? – Mình bị đau họng." },
+          { en: "You should drink warm water.", vi: "Bạn nên uống nước ấm." },
+          { en: "I have a toothache. – You should go to the dentist.", vi: "Mình bị đau răng. – Bạn nên đi khám nha sĩ." }
         ],
         grammar: [
           { q: "What's the matter ___ you?", options: ["of", "with", "for", "to"], answer: 1, explain: "Cụm cố định: What's the matter with you?" },
-          { q: "You ___ go to the doctor.", options: ["should", "should to", "shoulds", "are should"], answer: 0, explain: "'should + động từ nguyên mẫu' để khuyên ai đó." },
-          { q: "You shouldn't ___ too much ice cream.", options: ["eat", "eats", "to eat", "eating"], answer: 0, explain: "Sau 'shouldn't' dùng động từ nguyên mẫu." }
+          { q: "You should ___ some medicine.", options: ["take", "takes", "taking", "to take"], answer: 0, explain: "should + động từ nguyên mẫu." },
+          { q: "I have a ___. – You should go to the dentist.", options: ["headache", "toothache", "sore throat", "stomach ache"], answer: 1, explain: "Đau răng (toothache) thì đi nha sĩ." }
         ] },
-      { id: "g5-weather", title: "Weather & seasons", vi: "Thời tiết & các mùa", icon: "🌦️",
+      { id: "gs5-u16", title: "Seasons and the weather", vi: "Các mùa và thời tiết", icon: "🌦️",
         words: [
-          { en: "spring", ipa: "/sprɪŋ/", vi: "mùa xuân", pic: "🌸", ex: "Flowers bloom in spring." },
-          { en: "summer", ipa: "/ˈsʌmər/", vi: "mùa hè", pic: "☀️", ex: "It's hot in summer." },
-          { en: "autumn", ipa: "/ˈɔːtəm/", vi: "mùa thu", pic: "🍂", ex: "It's cool in autumn." },
-          { en: "winter", ipa: "/ˈwɪntər/", vi: "mùa đông", pic: "❄️", ex: "It's cold in winter." },
-          { en: "sunny", ipa: "/ˈsʌni/", vi: "có nắng", pic: "🌞", ex: "It's sunny today." },
-          { en: "rainy", ipa: "/ˈreɪni/", vi: "có mưa", pic: "🌧️", ex: "It will be rainy tomorrow." },
-          { en: "windy", ipa: "/ˈwɪndi/", vi: "có gió", pic: "🌬️", ex: "It's windy. Let's fly a kite!" },
-          { en: "cloudy", ipa: "/ˈklaʊdi/", vi: "nhiều mây", pic: "☁️", ex: "It's cloudy this morning." }
+          { en: "spring", ipa: "/sprɪŋ/", vi: "mùa xuân", pic: "🌸" },
+          { en: "summer", ipa: "/ˈsʌmə/", vi: "mùa hè", pic: "☀️" },
+          { en: "autumn", ipa: "/ˈɔːtəm/", vi: "mùa thu", pic: "🍂" },
+          { en: "winter", ipa: "/ˈwɪntə/", vi: "mùa đông", pic: "❄️" },
+          { en: "hot", ipa: "/hɒt/", vi: "nóng", pic: "🥵" },
+          { en: "cold", ipa: "/kəʊld/", vi: "lạnh", pic: "🥶" },
+          { en: "cool", ipa: "/kuːl/", vi: "mát", pic: "🍃" },
+          { en: "jeans", ipa: "/dʒiːnz/", vi: "quần bò", pic: "👖" },
+          { en: "jumper", ipa: "/ˈdʒʌmpə/", vi: "áo len", pic: "🧶" },
+          { en: "trousers", ipa: "/ˈtraʊzəz/", vi: "quần dài", pic: "🕴️" },
+          { en: "warm blouse", ipa: "/wɔːm blaʊz/", vi: "áo cánh ấm", pic: "👚" }
         ],
         sentences: [
-          { en: "What's the weather like in summer? – It's hot and sunny.", vi: "Thời tiết mùa hè thế nào? – Trời nóng và nắng." },
-          { en: "What will the weather be like tomorrow? – It will be rainy.", vi: "Ngày mai thời tiết sẽ thế nào? – Trời sẽ mưa." },
-          { en: "I like autumn because it's cool.", vi: "Mình thích mùa thu vì trời mát mẻ." }
+          { en: "What's the weather like in autumn? – It's cool.", vi: "Thời tiết mùa thu thế nào? – Trời mát mẻ." },
+          { en: "What do you wear in winter? – I wear a jumper and jeans.", vi: "Bạn mặc gì vào mùa đông? – Mình mặc áo len và quần bò." },
+          { en: "It's hot in summer.", vi: "Mùa hè trời nóng." }
         ],
         grammar: [
-          { q: "What's the weather ___ today?", options: ["likes", "like", "liked", "liking"], answer: 1, explain: "Cấu trúc hỏi thời tiết: What's the weather like?" },
-          { q: "It ___ windy tomorrow.", options: ["is", "was", "will be", "be"], answer: 2, explain: "'tomorrow' → tương lai: will be." },
-          { q: "In winter, it is often ___.", options: ["hot", "cold", "sunnily", "sun"], answer: 1, explain: "Mùa đông thường lạnh: cold." }
+          { q: "What's the weather ___ in spring?", options: ["like", "likes", "liking", "look"], answer: 0, explain: "Hỏi thời tiết: What's the weather like?" },
+          { q: "In winter, it's very ___.", options: ["hot", "cold", "cool", "sunny hot"], answer: 1, explain: "Mùa đông thường lạnh: cold." },
+          { q: "What ___ you wear in summer?", options: ["do", "does", "are", "is"], answer: 0, explain: "Câu hỏi với 'you' ở hiện tại đơn → do." }
         ] },
-      { id: "g5-directions", title: "Getting around", vi: "Đi lại & chỉ đường", icon: "🗺️",
+      { id: "gs5-u17", title: "Stories for children", vi: "Truyện cho thiếu nhi", icon: "📖",
         words: [
-          { en: "bus stop", ipa: "/ˈbʌs stɑːp/", vi: "điểm dừng xe buýt", pic: "🚏", ex: "The bus stop is near my school." },
-          { en: "post office", ipa: "/ˈpoʊst ɑːfɪs/", vi: "bưu điện", pic: "🏤", ex: "Where's the post office?" },
-          { en: "museum", ipa: "/mjuˈziːəm/", vi: "bảo tàng", pic: "🏛️", ex: "Let's visit the museum." },
-          { en: "turn left", ipa: "/tɜːrn left/", vi: "rẽ trái", pic: "⬅️", ex: "Turn left at the corner." },
-          { en: "turn right", ipa: "/tɜːrn raɪt/", vi: "rẽ phải", pic: "➡️", ex: "Turn right and walk straight." },
-          { en: "go straight", ipa: "/ɡoʊ streɪt/", vi: "đi thẳng", pic: "⬆️", ex: "Go straight for two minutes." },
-          { en: "next to", ipa: "/nekst tuː/", vi: "bên cạnh", pic: "↔️", ex: "The bank is next to the park." },
-          { en: "opposite", ipa: "/ˈɑːpəzɪt/", vi: "đối diện", pic: "🔄", ex: "The cinema is opposite the school." }
+          { en: "ant", ipa: "/ænt/", vi: "con kiến", pic: "🐜" },
+          { en: "crow", ipa: "/krəʊ/", vi: "con quạ", pic: "🐦" },
+          { en: "dwarfs", ipa: "/dwɔːfs/", vi: "những chú lùn", pic: "⛏️" },
+          { en: "fox", ipa: "/fɒks/", vi: "con cáo", pic: "🦊" },
+          { en: "grasshopper", ipa: "/ˈɡrɑːshɒpə/", vi: "con châu chấu", pic: "🦗" },
+          { en: "hare", ipa: "/heə/", vi: "con thỏ rừng", pic: "🐇" },
+          { en: "tortoise", ipa: "/ˈtɔːtəs/", vi: "con rùa", pic: "🐢" },
+          { en: "Snow White", ipa: "/snəʊ waɪt/", vi: "nàng Bạch Tuyết", pic: "👸" },
+          { en: "cook well", ipa: "/kʊk wel/", vi: "nấu ăn giỏi", pic: "👩‍🍳" },
+          { en: "run fast", ipa: "/rʌn fɑːst/", vi: "chạy nhanh", pic: "🏃" },
+          { en: "sing beautifully", ipa: "/sɪŋ ˈbjuːtɪfli/", vi: "hát hay", pic: "🎤" },
+          { en: "work hard", ipa: "/wɜːk hɑːd/", vi: "làm việc chăm chỉ", pic: "💪" }
         ],
         sentences: [
-          { en: "Excuse me, where's the museum? – Go straight and turn left.", vi: "Xin lỗi, bảo tàng ở đâu ạ? – Đi thẳng rồi rẽ trái." },
-          { en: "The post office is next to the bank.", vi: "Bưu điện ở bên cạnh ngân hàng." },
-          { en: "How can I get to the bus stop? – You can walk.", vi: "Làm sao để đến điểm dừng xe buýt? – Bạn có thể đi bộ." }
+          { en: "What do you think of the ant? – I think it works hard.", vi: "Bạn nghĩ gì về chú kiến? – Mình nghĩ chú ấy làm việc chăm chỉ." },
+          { en: "Can the hare run fast? – Yes, it can.", vi: "Thỏ rừng có chạy nhanh không? – Có." },
+          { en: "Snow White cooks well for the seven dwarfs.", vi: "Bạch Tuyết nấu ăn ngon cho bảy chú lùn." }
         ],
         grammar: [
-          { q: "Where ___ the post office?", options: ["is", "are", "do", "does"], answer: 0, explain: "'the post office' số ít → 'is'." },
-          { q: "The bank is ___ to the park.", options: ["near", "next", "opposite", "between"], answer: 1, explain: "Cụm 'next to' = bên cạnh." },
-          { q: "Go straight and turn ___.", options: ["on left", "to left", "left", "lefts"], answer: 2, explain: "Chỉ đường: turn left / turn right." }
+          { q: "The hare can run very ___.", options: ["fast", "fastly", "slow", "quick"], answer: 0, explain: "'fast' vừa là tính từ vừa là trạng từ: run fast." },
+          { q: "The ant ___ hard every day.", options: ["work", "works", "working", "to work"], answer: 1, explain: "'The ant' ngôi 3 số ít → works." },
+          { q: "What do you think ___ the fox?", options: ["of", "at", "in", "to"], answer: 0, explain: "Hỏi ý kiến: What do you think of...?" }
         ] },
-      { id: "g5-food", title: "Healthy eating", vi: "Ăn uống lành mạnh", icon: "🥗",
+      { id: "gs5-u18", title: "Means of transport", vi: "Phương tiện giao thông", icon: "🚕",
         words: [
-          { en: "bottle", ipa: "/ˈbɑːtl/", vi: "cái chai", pic: "🍾", ex: "I drink two bottles of water a day." },
-          { en: "glass", ipa: "/ɡlæs/", vi: "cái cốc (thuỷ tinh)", pic: "🥛", ex: "A glass of milk, please." },
-          { en: "bowl", ipa: "/boʊl/", vi: "cái bát", pic: "🥣", ex: "I eat a bowl of rice." },
-          { en: "vegetables", ipa: "/ˈvedʒtəblz/", vi: "rau củ", pic: "🥦", ex: "Eat more vegetables." },
-          { en: "sausage", ipa: "/ˈsɔːsɪdʒ/", vi: "xúc xích", pic: "🌭", ex: "I don't eat many sausages." },
-          { en: "healthy", ipa: "/ˈhelθi/", vi: "tốt cho sức khoẻ", pic: "💪", ex: "Fruit is healthy." },
-          { en: "noodles", ipa: "/ˈnuːdlz/", vi: "mì, bún, phở", pic: "🍜", ex: "I have noodles for breakfast." },
-          { en: "juice", ipa: "/dʒuːs/", vi: "nước ép", pic: "🧃", ex: "Orange juice is my favourite drink." }
+          { en: "by bicycle", ipa: "/baɪ ˈbaɪsɪkl/", vi: "bằng xe đạp", pic: "🚲" },
+          { en: "by bus", ipa: "/baɪ bʌs/", vi: "bằng xe buýt", pic: "🚌" },
+          { en: "by taxi", ipa: "/baɪ ˈtæksi/", vi: "bằng taxi", pic: "🚕" },
+          { en: "on foot", ipa: "/ɒn fʊt/", vi: "đi bộ", pic: "🚶" },
+          { en: "Dragon Bridge", ipa: "/ˈdræɡən brɪdʒ/", vi: "Cầu Rồng", pic: "🐉" },
+          { en: "Ha Noi Opera House", ipa: "/hɑː nɔɪ ˈɒprə haʊs/", vi: "Nhà hát Lớn Hà Nội", pic: "🎭" },
+          { en: "Ho Chi Minh City Museum", ipa: "/həʊ tʃiː mɪn ˈsɪti mjuˈziːəm/", vi: "Bảo tàng TP. Hồ Chí Minh", pic: "🏛️" },
+          { en: "Ngo Mon Square", ipa: "/ŋəʊ mɒn skweə/", vi: "Quảng trường Ngọ Môn", pic: "🏯" }
         ],
         sentences: [
-          { en: "What do you have for breakfast? – I have a bowl of noodles.", vi: "Bạn ăn sáng món gì? – Mình ăn một bát phở." },
-          { en: "How much water do you drink every day? – I drink two bottles.", vi: "Mỗi ngày bạn uống bao nhiêu nước? – Mình uống hai chai." },
-          { en: "Eat more vegetables. They're healthy.", vi: "Hãy ăn nhiều rau hơn. Rau tốt cho sức khoẻ." }
+          { en: "How can I get to Dragon Bridge? – You can go by taxi.", vi: "Mình đến Cầu Rồng bằng cách nào? – Bạn có thể đi taxi." },
+          { en: "How do you go to school? – I go on foot.", vi: "Bạn đi học bằng gì? – Mình đi bộ." },
+          { en: "We went to Ngo Mon Square by bus.", vi: "Chúng mình đã đến Quảng trường Ngọ Môn bằng xe buýt." }
         ],
         grammar: [
-          { q: "How ___ milk do you drink?", options: ["many", "much", "often", "long"], answer: 1, explain: "'milk' không đếm được → How much." },
-          { q: "How ___ apples do you eat?", options: ["many", "much", "often", "long"], answer: 0, explain: "'apples' đếm được số nhiều → How many." },
-          { q: "I drink a ___ of orange juice every morning.", options: ["bowl", "glass", "piece", "slice"], answer: 1, explain: "Đồ uống đựng trong cốc: a glass of juice." }
+          { q: "I go to school ___ bicycle.", options: ["by", "on", "in", "with"], answer: 0, explain: "Phương tiện: by + phương tiện (by bus, by bicycle)." },
+          { q: "She goes to school ___ foot.", options: ["by", "on", "in", "at"], answer: 1, explain: "Đi bộ: on foot (không dùng 'by foot')." },
+          { q: "___ can I get to the museum? – By bus.", options: ["What", "How", "Where", "Why"], answer: 1, explain: "Hỏi cách thức/phương tiện → How." }
         ] },
-      { id: "g5-freetime", title: "Free time", vi: "Thời gian rảnh", icon: "🎮",
+      { id: "gs5-u19", title: "Places of interest", vi: "Những nơi thú vị", icon: "🗺️",
         words: [
-          { en: "free time", ipa: "/friː taɪm/", vi: "thời gian rảnh", pic: "🕒", ex: "What do you do in your free time?" },
-          { en: "surf the Internet", ipa: "/sɜːrf ði ˈɪntərnet/", vi: "lướt mạng", pic: "💻", ex: "My brother surfs the Internet." },
-          { en: "go fishing", ipa: "/ɡoʊ ˈfɪʃɪŋ/", vi: "đi câu cá", pic: "🎣", ex: "We go fishing on Sundays." },
-          { en: "go camping", ipa: "/ɡoʊ ˈkæmpɪŋ/", vi: "đi cắm trại", pic: "⛺", ex: "Let's go camping!" },
-          { en: "play badminton", ipa: "/pleɪ ˈbædmɪntən/", vi: "chơi cầu lông", pic: "🏸", ex: "I play badminton with my dad." },
-          { en: "watch cartoons", ipa: "/wɑːtʃ kɑːrˈtuːnz/", vi: "xem phim hoạt hình", pic: "📺", ex: "I watch cartoons after school." },
-          { en: "read comics", ipa: "/riːd ˈkɑːmɪks/", vi: "đọc truyện tranh", pic: "📗", ex: "She likes reading comics." },
-          { en: "ride a bike", ipa: "/raɪd ə baɪk/", vi: "đạp xe", pic: "🚴", ex: "I ride a bike in the park." }
+          { en: "beautiful", ipa: "/ˈbjuːtɪfl/", vi: "đẹp", pic: "🌺" },
+          { en: "exciting", ipa: "/ɪkˈsaɪtɪŋ/", vi: "thú vị, hào hứng", pic: "🎢" },
+          { en: "fantastic", ipa: "/fænˈtæstɪk/", vi: "tuyệt vời", pic: "🤩" },
+          { en: "peaceful", ipa: "/ˈpiːsfl/", vi: "yên bình", pic: "🕊️" },
+          { en: "twenty-nine", ipa: "/ˈtwenti naɪn/", vi: "hai mươi chín (29)", pic: "29" },
+          { en: "forty", ipa: "/ˈfɔːti/", vi: "bốn mươi (40)", pic: "40" },
+          { en: "one hundred", ipa: "/wʌn ˈhʌndrəd/", vi: "một trăm (100)", pic: "100" },
+          { en: "one hundred and twenty-nine", ipa: "/wʌn ˈhʌndrəd ənd ˈtwenti naɪn/", vi: "một trăm hai mươi chín (129)", pic: "129" }
         ],
         sentences: [
-          { en: "What do you do in your free time? – I watch cartoons.", vi: "Bạn làm gì lúc rảnh? – Mình xem phim hoạt hình." },
-          { en: "What does your brother do at weekends? – He goes fishing.", vi: "Anh trai bạn làm gì vào cuối tuần? – Anh ấy đi câu cá." },
-          { en: "Let's go camping this Sunday!", vi: "Chủ nhật này đi cắm trại nhé!" }
+          { en: "What do you think of Ha Long Bay? – It's beautiful.", vi: "Bạn nghĩ gì về vịnh Hạ Long? – Nó rất đẹp." },
+          { en: "How far is it from here? – It's about forty kilometres.", vi: "Từ đây đến đó bao xa? – Khoảng bốn mươi ki-lô-mét." },
+          { en: "The village is quiet and peaceful.", vi: "Ngôi làng yên tĩnh và thanh bình." }
         ],
         grammar: [
-          { q: "What ___ your sister do in her free time?", options: ["do", "does", "is", "are"], answer: 1, explain: "'your sister' ngôi 3 số ít → 'does'." },
-          { q: "He likes ___ comics.", options: ["read", "reads", "reading", "to reading"], answer: 2, explain: "'like + V-ing' để nói sở thích." },
-          { q: "Let's ___ badminton!", options: ["play", "plays", "playing", "to play"], answer: 0, explain: "'Let's + động từ nguyên mẫu'." }
+          { q: "What do you think ___ Hoi An?", options: ["of", "about of", "in", "at"], answer: 0, explain: "Hỏi ý kiến: What do you think of...?" },
+          { q: "___ far is it? – It's 29 kilometres.", options: ["What", "How", "Where", "Which"], answer: 1, explain: "Hỏi khoảng cách: How far...?" },
+          { q: "The theme park is very ___. I love it!", options: ["peace", "exciting", "excite", "bored"], answer: 1, explain: "Tính từ miêu tả nơi chốn gây hào hứng: exciting." }
         ] },
-      { id: "g5-festivals", title: "Special days", vi: "Lễ hội & ngày đặc biệt", icon: "🎉",
+      { id: "gs5-u20", title: "Our summer holiday", vi: "Kỳ nghỉ hè của chúng mình", icon: "🏝️",
         words: [
-          { en: "Tet", ipa: "/tet/", vi: "Tết Nguyên đán", pic: "🧧", ex: "Tet is my favourite holiday." },
-          { en: "lucky money", ipa: "/ˈlʌki ˈmʌni/", vi: "tiền lì xì", pic: "💰", ex: "I get lucky money at Tet." },
-          { en: "fireworks", ipa: "/ˈfaɪərwɜːrks/", vi: "pháo hoa", pic: "🎆", ex: "We watch fireworks on New Year's Eve." },
-          { en: "Children's Day", ipa: "/ˈtʃɪldrənz deɪ/", vi: "Ngày Quốc tế Thiếu nhi", pic: "🎈", ex: "Children's Day is on the first of June." },
-          { en: "Teachers' Day", ipa: "/ˈtiːtʃərz deɪ/", vi: "Ngày Nhà giáo", pic: "💐", ex: "We give flowers to our teachers on Teachers' Day." },
-          { en: "Christmas", ipa: "/ˈkrɪsməs/", vi: "Giáng sinh", pic: "🎄", ex: "Christmas is in December." },
-          { en: "birthday party", ipa: "/ˈbɜːrθdeɪ ˈpɑːrti/", vi: "tiệc sinh nhật", pic: "🎂", ex: "Come to my birthday party!" },
-          { en: "decorate", ipa: "/ˈdekəreɪt/", vi: "trang trí", pic: "🏮", ex: "We decorate our house before Tet." }
+          { en: "Dam Sen Aquarium", ipa: "/dɑːm sen əˈkweəriəm/", vi: "Thuỷ cung Đầm Sen", pic: "🐠" },
+          { en: "Huong River", ipa: "/hwɒŋ ˈrɪvə/", vi: "sông Hương", pic: "🛶" },
+          { en: "Phong Nha Cave", ipa: "/fɒŋ njɑː keɪv/", vi: "động Phong Nha", pic: "🦇" },
+          { en: "Phu Quoc Island", ipa: "/fuː kwɒk ˈaɪlənd/", vi: "đảo Phú Quốc", pic: "🏝️" },
+          { en: "go camping", ipa: "/ɡəʊ ˈkæmpɪŋ/", vi: "đi cắm trại", pic: "⛺" },
+          { en: "join a music club", ipa: "/dʒɔɪn ə ˈmjuːzɪk klʌb/", vi: "tham gia câu lạc bộ âm nhạc", pic: "🎵" },
+          { en: "practise swimming", ipa: "/ˈpræktɪs ˈswɪmɪŋ/", vi: "tập bơi", pic: "🏊" },
+          { en: "visit an eco-farm", ipa: "/ˈvɪzɪt ən ˈiːkəʊ fɑːm/", vi: "thăm trang trại sinh thái", pic: "🐄" }
         ],
         sentences: [
-          { en: "What do you do at Tet? – I get lucky money.", vi: "Bạn làm gì vào dịp Tết? – Mình được nhận lì xì." },
-          { en: "When is Children's Day? – It's on the first of June.", vi: "Ngày Quốc tế Thiếu nhi là khi nào? – Là ngày 1 tháng 6." },
-          { en: "We decorate our house before Tet.", vi: "Nhà mình trang trí nhà cửa trước Tết." }
+          { en: "Where will you go this summer? – I'll go to Phu Quoc Island.", vi: "Hè này bạn sẽ đi đâu? – Mình sẽ đi đảo Phú Quốc." },
+          { en: "What will you do there? – I'll practise swimming.", vi: "Bạn sẽ làm gì ở đó? – Mình sẽ tập bơi." },
+          { en: "Will you visit an eco-farm? – Yes, I will.", vi: "Bạn sẽ thăm trang trại sinh thái chứ? – Có, mình sẽ đi." }
         ],
         grammar: [
-          { q: "Children's Day is ___ the first of June.", options: ["in", "on", "at", "by"], answer: 1, explain: "Dùng 'on' trước ngày cụ thể." },
-          { q: "What do you do ___ Tet?", options: ["at", "in", "on", "to"], answer: 0, explain: "Nói về dịp lễ: at Tet, at Christmas." },
-          { q: "Last Tet, we ___ fireworks.", options: ["watch", "watches", "watched", "watching"], answer: 2, explain: "'Last Tet' là quá khứ → watched." }
-        ] },
-      { id: "g5-friends", title: "Friends around the world", vi: "Bạn bè quốc tế", icon: "🌏",
-        words: [
-          { en: "country", ipa: "/ˈkʌntri/", vi: "đất nước", pic: "🌏", ex: "Which country are you from?" },
-          { en: "nationality", ipa: "/ˌnæʃəˈnæləti/", vi: "quốc tịch", pic: "🛂", ex: "What's your nationality?" },
-          { en: "foreign", ipa: "/ˈfɔːrən/", vi: "(thuộc) nước ngoài", pic: "🌐", ex: "I have a foreign friend." },
-          { en: "Japan", ipa: "/dʒəˈpæn/", vi: "nước Nhật Bản", pic: "🗾", ex: "Akiko is from Japan." },
-          { en: "Japanese", ipa: "/ˌdʒæpəˈniːz/", vi: "người Nhật, tiếng Nhật", pic: "🍣", ex: "She's Japanese." },
-          { en: "Australia", ipa: "/ɔːˈstreɪliə/", vi: "nước Úc", pic: "🦘", ex: "Tom is from Australia." },
-          { en: "America", ipa: "/əˈmerɪkə/", vi: "nước Mỹ", pic: "🗽", ex: "My pen friend lives in America." },
-          { en: "English", ipa: "/ˈɪŋɡlɪʃ/", vi: "người Anh, tiếng Anh", pic: "💂", ex: "Mary is English." }
-        ],
-        sentences: [
-          { en: "Where are you from? – I'm from Japan.", vi: "Bạn đến từ đâu? – Mình đến từ Nhật Bản." },
-          { en: "What nationality are you? – I'm Australian.", vi: "Bạn mang quốc tịch gì? – Mình là người Úc." },
-          { en: "I have a foreign friend. His name is Tom.", vi: "Mình có một người bạn nước ngoài. Bạn ấy tên là Tom." }
-        ],
-        grammar: [
-          { q: "Where ___ she from?", options: ["is", "are", "do", "does"], answer: 0, explain: "'she' → 'is': Where is she from?" },
-          { q: "He's from Japan. He's ___.", options: ["Japan", "Japanese", "Japanish", "Japaner"], answer: 1, explain: "Quốc tịch của người Nhật là 'Japanese'." },
-          { q: "What ___ is he? – He's English.", options: ["country", "nationality", "name", "from"], answer: 1, explain: "Hỏi quốc tịch: What nationality is he?" }
+          { q: "Where ___ you go next summer?", options: ["will", "did", "do", "are"], answer: 0, explain: "'next summer' → tương lai: will." },
+          { q: "I'll ___ a music club.", options: ["join", "joins", "joined", "joining"], answer: 0, explain: "Sau 'will' dùng động từ nguyên mẫu." },
+          { q: "We will go camping ___ summer.", options: ["last", "this", "ago", "yesterday"], answer: 1, explain: "Tương lai gần: this summer (hè này)." }
         ] }
     ]
   }

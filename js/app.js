@@ -201,19 +201,19 @@ function viewHome() {
     <section class="card hero">
       <div>
         <div class="eyebrow">${allDone ? "Bạn đã hoàn thành mọi bài! Học lại nhé" : `Học tiếp nào, ${esc(store.current)}!`}</div>
-        <h1>Bài ${nextIdx + 1}: ${esc(next.title)}</h1>
-        <p>${esc(next.vi)} · ${next.words.length} từ mới</p>
+        <h1>Unit ${nextIdx + 1}: ${esc(next.title)}</h1>
+        <p>${esc(next.vi)}${next.letter ? ` · Chữ ${esc(next.letter)}` : ""} · ${next.words.length} từ mới</p>
         <a class="btn big" href="#/unit/${next.id}">▶ Bắt đầu học</a>
       </div>
       <div class="hero-icon">${next.icon}</div>
     </section>
     ${due ? `<div class="card banner"><div class="row"><span class="big-emoji">🔁</span><div><b>${due} từ cần ôn lại hôm nay</b><div class="muted">Ôn đúng lúc giúp nhớ lâu hơn!</div></div></div><a class="btn green" href="#/review">Ôn ngay</a></div>` : ""}
-    <div class="row between mt"><h2>Các bài học ${G[g].name}</h2><span class="muted">⭐ ${totalStars(g)}/${units.length * 3}</span></div>
+    <div class="row between mt"><div><h2>Các Unit – ${G[g].name}</h2><div class="muted" style="font-weight:700">📘 Theo sách ${esc(G[g].book)}</div></div><span class="muted">⭐ ${totalStars(g)}/${units.length * 3}</span></div>
     <div class="units">
       ${units.map((u, i) => {
         const s = us(u.id); const steps = STEPS[g];
         return `<a class="unit c${i % 6} ${s.stars ? "done" : ""}" href="#/unit/${u.id}">
-          <span class="unit-no">Bài ${i + 1}</span>
+          <span class="unit-no">Unit ${i + 1}${u.letter ? ` · <span style="text-transform:none">${esc(u.letter)}</span>` : ""}</span>
           <span class="unit-icon">${u.icon}</span>
           <b>${esc(u.title)}</b><small>${esc(u.vi)}</small>
           <span class="foot">${starsHtml(s.stars)}<span class="dots">${steps.map((st) => `<i class="${s.steps[st.k] ? "on" : ""}"></i>`).join("")}</span></span>
@@ -230,10 +230,10 @@ function viewUnit(id) {
   const steps = STEPS[g];
   const nextK = (steps.find((st) => !s.steps[st.k]) || {}).k;
   app.innerHTML = `
-    <a class="back" href="#/">← Tất cả bài học</a>
+    <a class="back" href="#/">← Tất cả các Unit</a>
     <div class="unit-hero c${idx % 6}">
       <div class="unit-icon">${u.icon}</div>
-      <div><div class="eyebrow">${G[g].name} · Bài ${idx + 1}</div><h1>${esc(u.title)}</h1><div class="muted" style="font-weight:700">${esc(u.vi)}</div>${starsHtml(s.stars)}</div>
+      <div><div class="eyebrow">${G[g].name} · Unit ${idx + 1}${u.letter ? ` · <span style="text-transform:none">Chữ ${esc(u.letter)}</span>` : ""}</div><h1>${esc(u.title)}</h1><div class="muted" style="font-weight:700">${esc(u.vi)}</div>${starsHtml(s.stars)}</div>
     </div>
     <div class="steps">
       ${steps.map((st, k) => `<a class="step ${s.steps[st.k] ? "done" : ""} ${st.k === nextK ? "next" : ""}" href="#/do/${u.id}/${st.k}">
@@ -260,7 +260,7 @@ function finishScreen(u, g, stepK, { emoji = "🎉", title = "Giỏi lắm!", ms
     <div class="row center mt">
       ${nx ? `<a class="btn primary big" href="#/do/${u.id}/${nx.k}">Tiếp: ${nx.icon} ${nx.name}</a>` : `<a class="btn primary big" href="#/">Về trang chủ</a>`}
       ${retry ? `<button class="btn big" id="retry">↻ Làm lại</button>` : ""}
-      <a class="btn big" href="#/unit/${u.id}">Về bài học</a>
+      <a class="btn big" href="#/unit/${u.id}">Về Unit</a>
     </div></div></div>`;
   if (retry) $("#retry").onclick = retry;
   setKeys(null);
@@ -527,6 +527,7 @@ function buildVocabQs(words, pool, n) {
     if (t === "en2vi") return { w, kind: "choice", html: `<div class="prompt">Chọn nghĩa đúng:</div><div class="q-big">${w.pic} ${esc(w.en)}</div><div class="center muted">${esc(w.ipa || "")}</div>`, options: choices(w, "vi"), correct: w.vi, say: w.en };
     if (t === "vi2en") return { w, kind: "choice", html: `<div class="prompt">Từ tiếng Anh nào có nghĩa là:</div><div class="q-big">${w.pic} ${esc(w.vi)}</div>`, options: choices(w, "en"), correct: w.en, say: w.en };
     if (t === "listen") return { w, kind: "choice", listen: true, html: `<div class="prompt">Nghe và chọn từ đúng:</div><div class="row center"><button class="icon-btn xl" data-play>🔊</button></div>`, options: choices(w, "en"), correct: w.en, say: w.en };
+    if (w.en.split(" ").length > 2) return { w, kind: "choice", html: `<div class="prompt">Chọn nghĩa đúng:</div><div class="q-big">${w.pic} ${esc(w.en)}</div><div class="center muted">${esc(w.ipa || "")}</div>`, options: choices(w, "vi"), correct: w.vi, say: w.en };
     return { w, kind: "type", html: `<div class="prompt">Viết từ tiếng Anh có nghĩa:</div><div class="q-big">${w.pic} ${esc(w.vi)}</div><div class="center muted">Gợi ý: ${esc(w.en.split("").map((ch, k) => (k === 0 || ch === " " ? ch : "_")).join(" "))}</div>`, answer: w.en, say: w.en };
   });
 }
@@ -660,9 +661,9 @@ function viewProgress() {
     </div>
     <div class="card mt"><h2>📅 28 ngày gần đây</h2><div class="calendar">${cells.join("")}</div>
       <p class="muted" style="margin-bottom:0">Ô càng xanh đậm là học càng nhiều. Học mỗi ngày một chút nhé!</p></div>
-    <div class="card mt"><h2>📚 Kết quả từng bài – ${G[g].name}</h2><table>
+    <div class="card mt"><h2>📚 Kết quả từng Unit – ${G[g].name}</h2><table>
       ${units.map((u, i) => { const s = us(u.id); const done = STEPS[g].filter((st) => s.steps[st.k]).length;
-        return `<tr><td>${u.icon} <a href="#/unit/${u.id}"><b>Bài ${i + 1}: ${esc(u.title)}</b></a></td><td class="muted">${done}/${STEPS[g].length} bước</td><td>${starsHtml(s.stars)}</td></tr>`; }).join("")}
+        return `<tr><td>${u.icon} <a href="#/unit/${u.id}"><b>Unit ${i + 1}: ${esc(u.title)}</b></a></td><td class="muted">${done}/${STEPS[g].length} bước</td><td>${starsHtml(s.stars)}</td></tr>`; }).join("")}
     </table></div>
     <div class="card mt"><h2>💾 Sao lưu & chuyển máy</h2>
       <p class="muted">Tiến độ chỉ lưu trên trình duyệt này. Hãy tải file sao lưu để giữ an toàn, hoặc để mang sang máy khác rồi nhập lại.</p>

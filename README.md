@@ -1,17 +1,17 @@
-# English Kids – Tiếng Anh Lớp 1 & Lớp 5 (không cần backend)
+# English Kids – Tiếng Anh 1 & 5 Global Success (không cần backend)
 
 Web tĩnh thuần HTML/CSS/JS: không cần server, không cần database, không cần build.
 Tiến độ của từng bạn nhỏ lưu trong `localStorage` của trình duyệt.
 
 Bản trực tuyến: https://hoangbd64.github.io/elearning/
 
-## Nội dung
-| Lớp | Số bài | Từ vựng | Hoạt động trong mỗi bài |
+## Nội dung — theo sách Tiếng Anh Global Success (Kết nối tri thức)
+| Lớp | Unit | Từ vựng | Các bước trong mỗi Unit |
 |---|---|---|---|
-| **Lớp 1** | 12 bài (Hello, Đồ dùng học tập, Màu sắc, Số đếm, Con vật, Đồ ăn, Gia đình, Cơ thể, Đồ chơi, Quần áo, Phương tiện, Thiên nhiên) | 86 từ, mỗi từ có hình | 👀 Xem & nghe → 👂 Nghe chọn hình → 🗣️ Nói theo → 💬 Mẫu câu → 🏆 Thử thách |
-| **Lớp 5** | 12 bài (Bản thân, Một ngày, Kỳ nghỉ, Nghề nghiệp, Môn học, Sức khoẻ, Thời tiết, Chỉ đường, Ăn uống, Thời gian rảnh, Lễ hội, Bạn bè quốc tế) | 96 từ có phiên âm + ví dụ, 36 mẫu câu, 36 câu ngữ pháp | 📖 Học từ → 💬 Mẫu câu → 🧩 Sắp xếp câu → 🗣️ Luyện nói → 🏆 Kiểm tra |
+| **Lớp 1** | 16 Unit (In the school playground → At home), mỗi Unit một chữ cái: B, C, A, D, I, E, G, H, O, M, U, L, N, T, F, W | 87 từ, mỗi từ có hình | 👀 Xem & nghe → 👂 Nghe chọn hình → 🗣️ Nói theo → 💬 Mẫu câu → 🏆 Thử thách |
+| **Lớp 5** | 20 Unit (All about me → Our summer holiday) | 167 từ/cụm từ có phiên âm, 60 mẫu câu, 60 câu ngữ pháp | 📖 Học từ → 💬 Mẫu câu → 🧩 Sắp xếp câu → 🗣️ Luyện nói → 🏆 Kiểm tra |
 
-Lớp 1 dùng hình ảnh và âm thanh là chính, hầu như không cần đọc chữ. Lớp 5 có thêm phiên âm, câu ví dụ, ghép câu và ngữ pháp.
+Tên Unit và từ vựng lấy theo sách. **Câu mẫu và câu hỏi ngữ pháp do chúng tôi tự soạn** theo chủ đề và cấu trúc của từng Unit, không chép nguyên văn sách. Chữ cái của mỗi Unit Lớp 1 được suy ra từ từ vựng của Unit đó.
 
 ## Tính năng
 - **Chọn người học** bằng hình đại diện, nhiều bạn dùng chung một máy được. Mỗi bạn chọn lớp riêng và đổi lớp bất cứ lúc nào.
@@ -37,4 +37,4 @@ Sửa xong thì `git push`, khoảng 1–2 phút sau GitHub Pages sẽ tự cậ
 
 ## Lưu ý
 - Tiến độ nằm riêng trên từng trình duyệt/thiết bị. Thỉnh thoảng hãy vào **Tiến độ → Tải file sao lưu**.
-- Phiên bản này dùng kho lưu trữ mới (`english-kids:v2`), nên dữ liệu thử của bản cũ không còn hiện.
+- Emoji dùng font Noto Color Emoji (Google Fonts), nên hình trên mọi máy đều giống nhau, kể cả Windows 10.
