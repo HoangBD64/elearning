@@ -17,7 +17,7 @@ function loadStore() {
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(store)); }
 function newProfile(avatar, grade) {
-  return { avatar, grade, cards: {}, days: {}, units: {}, stats: { c: 0, t: 0 }, created: Date.now() };
+  return { avatar, grade, cards: {}, days: {}, units: {}, exams: {}, stats: { c: 0, t: 0 }, created: Date.now() };
 }
 const P = () => (store.current && Object.prototype.hasOwnProperty.call(store.profiles, store.current) ? store.profiles[store.current] : null);
 
@@ -167,19 +167,20 @@ document.addEventListener("keydown", (e) => {
 
 function render() {
   setKeys(null);
+  if (typeof stopExamTimer === "function") stopExamTimer();
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
   const page = parts[0] || "";
   if (!P() && !["who", "new"].includes(page)) { location.hash = Object.keys(store.profiles).length ? "#/who" : "#/new"; return; }
   renderTopbar(page);
-  const views = { "": viewHome, unit: viewUnit, do: viewActivity, review: viewReview, progress: viewProgress, who: viewWho, new: viewNew };
+  const views = { "": viewHome, unit: viewUnit, do: viewActivity, review: viewReview, progress: viewProgress, who: viewWho, new: viewNew, exams: viewExams, exam: viewExam };
   (views[page] || viewHome)(parts[1], parts[2]);
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", render);
 
 function renderTopbar(page) {
-  $$(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === (["unit", "do"].includes(page) ? "" : page)));
+  $$(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === (["unit", "do"].includes(page) ? "" : page === "exam" ? "exams" : page)));
   $(".nav").style.display = P() ? "" : "none";
   const p = P();
   $("#me").innerHTML = p ? `
@@ -689,7 +690,7 @@ function viewProgress() {
   };
   $("#reset").onclick = () => {
     if (!confirm(`Xoá toàn bộ tiến độ của "${store.current}"? Không thể hoàn tác.`)) return;
-    Object.assign(p, { cards: {}, days: {}, units: {}, stats: { c: 0, t: 0 } }); save(); render();
+    Object.assign(p, { cards: {}, days: {}, units: {}, exams: {}, stats: { c: 0, t: 0 } }); save(); render();
   };
 }
 
@@ -741,4 +742,5 @@ function viewNew() {
   $("#nm").focus();
 }
 
-render();
+// Chạy sau khi mọi file script (kể cả exam.js) đã tải xong
+window.addEventListener("DOMContentLoaded", render);

@@ -13,6 +13,17 @@ Bản trực tuyến: https://hoangbd64.github.io/elearning/
 
 Tên Unit và từ vựng lấy theo sách. **Câu mẫu và câu hỏi ngữ pháp do chúng tôi tự soạn** theo chủ đề và cấu trúc của từng Unit, không chép nguyên văn sách. Chữ cái của mỗi Unit Lớp 1 được suy ra từ từ vựng của Unit đó.
 
+## Đề kiểm tra định kì (mục 📝 Kiểm tra)
+| Lớp | Các kì | Cấu trúc mỗi đề | Thời gian |
+|---|---|---|---|
+| **Lớp 1** | Giữa HK I (Unit 1–4) · Cuối HK I (Unit 1–8) · Giữa HK II (Unit 9–12) · Cuối HK II (Unit 9–16) · Ôn tập cả năm. Mỗi kì có 3–5 đề | **Nghe** 8 câu – 4đ (Listen and tick A or B, Listen and circle) · **Đọc–Viết** 8 câu – 4đ (Look and circle the correct word, Look and write the missing letter) · **Nói** 4 câu – 2đ (Point and say) | 35 phút |
+| **Lớp 5** | Giữa HK I (Unit 1–5) · Cuối HK I (Unit 1–10) · Giữa HK II (Unit 11–15) · Cuối HK II (Unit 11–20) · Ôn tập cả năm. Mỗi kì có 4 đề | **Nghe** 10 câu (Listen and circle the correct word, Listen and choose the correct picture, Listen and choose the correct answer) · **Đọc** 8 câu (Choose the correct answer, Read and choose True/False) · **Viết** 10 câu (Fill in the blanks, Rearrange the words, Look and write) · **Nói** 4 câu (Read aloud). Mỗi kỹ năng 2,5đ | 40 phút |
+
+- Dạng bài tham khảo theo các đề kiểm tra định kì Tiếng Anh Global Success hiện hành. Điểm tính theo thang 10, làm tròn thành số nguyên, không cho điểm 0 (Thông tư 27/2020/TT-BGDĐT).
+- Có đồng hồ đếm ngược, hết giờ thì tự nộp. Mỗi câu nghe được nghe tối đa 3 lần. Phần Nói do máy chấm qua micro, hoặc bố mẹ/thầy cô bấm Đạt / Chưa đạt.
+- Sau khi nộp: xem điểm từng kỹ năng, xem lại từng câu kèm đáp án và giải thích. Các từ làm sai được tự thêm vào Ôn tập. Lịch sử điểm được lưu lại.
+- Câu hỏi lấy từ ngân hàng từ vựng, mẫu câu và ngữ pháp của các Unit trong phạm vi kiểm tra. Mỗi số đề luôn cố định câu hỏi. Bài đọc và bài điền từ Lớp 5 là nội dung tự soạn, nằm trong `js/exams.js`.
+
 ## Tính năng
 - **Chọn người học** bằng hình đại diện, nhiều bạn dùng chung một máy được. Mỗi bạn chọn lớp riêng và đổi lớp bất cứ lúc nào.
 - **Sao ⭐ cho mỗi bài**: kiểm tra đúng từ 50% được 1 sao, từ 80% được 2 sao, 100% được 3 sao.
