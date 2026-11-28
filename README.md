@@ -1,42 +1,40 @@
-# English Daily – Web học tiếng Anh không cần backend
+# English Kids – Tiếng Anh Lớp 1 & Lớp 5 (không cần backend)
 
 Web tĩnh thuần HTML/CSS/JS: không cần server, không cần database, không cần build.
-Tiến độ của mỗi người lưu trong `localStorage` của trình duyệt.
+Tiến độ của từng bạn nhỏ lưu trong `localStorage` của trình duyệt.
+
+Bản trực tuyến: https://hoangbd64.github.io/elearning/
+
+## Nội dung
+| Lớp | Số bài | Từ vựng | Hoạt động trong mỗi bài |
+|---|---|---|---|
+| **Lớp 1** | 12 bài (Hello, Đồ dùng học tập, Màu sắc, Số đếm, Con vật, Đồ ăn, Gia đình, Cơ thể, Đồ chơi, Quần áo, Phương tiện, Thiên nhiên) | 86 từ, mỗi từ có hình | 👀 Xem & nghe → 👂 Nghe chọn hình → 🗣️ Nói theo → 💬 Mẫu câu → 🏆 Thử thách |
+| **Lớp 5** | 12 bài (Bản thân, Một ngày, Kỳ nghỉ, Nghề nghiệp, Môn học, Sức khoẻ, Thời tiết, Chỉ đường, Ăn uống, Thời gian rảnh, Lễ hội, Bạn bè quốc tế) | 96 từ có phiên âm + ví dụ, 36 mẫu câu, 36 câu ngữ pháp | 📖 Học từ → 💬 Mẫu câu → 🧩 Sắp xếp câu → 🗣️ Luyện nói → 🏆 Kiểm tra |
+
+Lớp 1 dùng hình ảnh và âm thanh là chính, hầu như không cần đọc chữ. Lớp 5 có thêm phiên âm, câu ví dụ, ghép câu và ngữ pháp.
 
 ## Tính năng
-- **Thẻ ghi nhớ** với lặp lại ngắt quãng (giống Anki): Quên / Khó / Được / Dễ → tự lên lịch ôn.
-- **Ôn tập**: gom mọi thẻ đến hạn ở tất cả chủ đề.
-- **Kiểm tra**: trộn 4 dạng câu hỏi – Anh→Việt, Việt→Anh, nghe chọn từ, gõ chính tả. Từ sai được đưa vào danh sách ôn.
-- **Luyện phát âm**: nghe mẫu (thường/chậm) và nói thử, máy chấm bằng nhận diện giọng nói (Chrome/Edge).
-- **Ngữ pháp**: câu trắc nghiệm có giải thích.
-- **Từ của tôi**: tự thêm từ (từng từ hoặc nhập nhiều dòng một lúc).
-- **Tiến độ**: chuỗi ngày học, lịch 28 ngày, dự báo thẻ đến hạn, thống kê theo chủ đề.
-- **Nhiều người học** trên cùng một máy; **xuất/nhập file JSON** để sao lưu hoặc chuyển máy.
-- Phím tắt: `Space` lật thẻ, `1–4` chấm điểm/chọn đáp án, `Enter` câu tiếp, `s` nghe lại.
+- **Chọn người học** bằng hình đại diện, nhiều bạn dùng chung một máy được. Mỗi bạn chọn lớp riêng và đổi lớp bất cứ lúc nào.
+- **Sao ⭐ cho mỗi bài**: kiểm tra đúng từ 50% được 1 sao, từ 80% được 2 sao, 100% được 3 sao.
+- **Ôn tập thông minh**: từ nào bạn bấm "chưa nhớ" hoặc làm sai sẽ được tự nhắc lại đúng lúc, theo kiểu Anki.
+- **Phát âm**: máy đọc mẫu (có chế độ đọc chậm) và chấm giọng nói. Phần chấm cần Chrome/Edge và trang phải mở qua https hoặc localhost.
+- **Tiến độ**: chuỗi ngày học, lịch 28 ngày, kết quả từng bài, sao lưu và nhập lại bằng file JSON.
+- Có âm báo đúng/sai và pháo giấy khi được nhiều sao. Dùng tốt trên điện thoại, có thanh menu ở dưới.
 
-## Chạy thử trên máy
-Mở thẳng `index.html` bằng trình duyệt là dùng được. Riêng **micro (luyện phát âm)** cần chạy qua `http://localhost` hoặc `https`:
-
+## Chạy trên máy
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 1111
 ```
+Rồi mở http://localhost:1111
 
-rồi mở http://localhost:8000
+## Sửa / thêm bài học
+Toàn bộ nội dung nằm trong `js/data.js`, cấu trúc được giải thích ngay ở đầu file.
+- Thêm bài: thêm một object vào `units` của lớp tương ứng, với `id` mới không trùng bài nào.
+- **Không đổi `id` của bài đã có người học**, vì tiến độ được gắn với `id`.
+- Muốn thêm lớp khác (ví dụ Lớp 2): thêm khoá `2: { name, desc, icon, units }` vào `GRADES` và thêm danh sách bước cho lớp đó trong `STEPS` ở `js/app.js`.
 
-## Đưa lên mạng miễn phí (cho bạn bè dùng)
-Chọn một trong các cách:
-
-- **GitHub Pages**: đẩy thư mục này lên một repo GitHub → Settings → Pages → Source: `main` / root. Link dạng `https://<user>.github.io/<repo>/`.
-- **Netlify Drop**: kéo thả cả thư mục vào https://app.netlify.com/drop.
-- **Cloudflare Pages / Vercel**: tạo project từ repo, không cần lệnh build, thư mục output là `/`.
-
-## Thêm bài học
-Sửa `js/data.js`:
-- Thêm chủ đề vào `TOPICS` (mỗi từ gồm `en`, `ipa`, `vi`, `ex`).
-- Thêm câu vào `GRAMMAR` (`q` có `___`, `options`, `answer` là vị trí đáp án đúng tính từ 0, `explain`).
-
-Đẩy lại lên host là mọi người thấy bài mới, tiến độ cũ vẫn giữ nguyên.
+Sửa xong thì `git push`, khoảng 1–2 phút sau GitHub Pages sẽ tự cập nhật.
 
 ## Lưu ý
-- Dữ liệu nằm riêng trên từng trình duyệt/thiết bị. Xoá dữ liệu trình duyệt hoặc dùng tab ẩn danh sẽ mất tiến độ, nên thỉnh thoảng bấm **Tiến độ → Xuất dữ liệu**.
-- Không có tài khoản, nên không thể so điểm giữa các người học trên máy khác nhau. Nếu sau này cần, có thể thêm một dịch vụ miễn phí như Firebase hoặc Supabase mà vẫn không phải tự viết backend.
+- Tiến độ nằm riêng trên từng trình duyệt/thiết bị. Thỉnh thoảng hãy vào **Tiến độ → Tải file sao lưu**.
+- Phiên bản này dùng kho lưu trữ mới (`english-kids:v2`), nên dữ liệu thử của bản cũ không còn hiện.
