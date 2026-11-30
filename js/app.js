@@ -173,14 +173,14 @@ function render() {
   const page = parts[0] || "";
   if (!P() && !["who", "new"].includes(page)) { location.hash = Object.keys(store.profiles).length ? "#/who" : "#/new"; return; }
   renderTopbar(page);
-  const views = { "": viewHome, unit: viewUnit, do: viewActivity, review: viewReview, progress: viewProgress, who: viewWho, new: viewNew, exams: viewExams, exam: viewExam };
+  const views = { "": viewHome, unit: viewUnit, do: viewActivity, review: viewReview, progress: viewProgress, who: viewWho, new: viewNew, exams: viewExams, exam: viewExam, practice: viewPractice, "practice-run": viewPracticeRun };
   (views[page] || viewHome)(parts[1], parts[2]);
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", render);
 
 function renderTopbar(page) {
-  $$(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === (["unit", "do"].includes(page) ? "" : page === "exam" ? "exams" : page)));
+  $$(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === (["unit", "do"].includes(page) ? "" : ["exam", "practice", "practice-run"].includes(page) ? "exams" : page)));
   $(".nav").style.display = P() ? "" : "none";
   const p = P();
   $("#me").innerHTML = p ? `

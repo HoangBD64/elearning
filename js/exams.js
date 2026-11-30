@@ -160,3 +160,79 @@ window.EXAM_TEXTS = {
     ]
   }
 };
+
+// ---------------------------------------------------------------------
+// Ngân hàng phân biệt âm (Lớp 5 – "Listen to the sounds and circle"):
+// mỗi nhóm 3 từ khác nhau đúng một âm, không có cặp đồng âm.
+// ---------------------------------------------------------------------
+window.PHONICS = [
+  ["ship", "sheep", "chip"], ["bat", "bet", "bit"], ["pen", "pan", "pin"], ["sit", "seat", "set"],
+  ["fan", "van", "pan"], ["three", "tree", "free"], ["think", "sink", "thank"], ["light", "right", "night"],
+  ["cap", "cup", "cop"], ["hat", "hot", "hut"], ["fox", "box", "rocks"], ["big", "bag", "beg"],
+  ["fish", "dish", "wish"], ["sheep", "jeep", "cheap"], ["bed", "bad", "bird"], ["boat", "coat", "goat"],
+  ["fine", "five", "fire"], ["pear", "bear", "hair"], ["walk", "work", "woke"], ["ten", "den", "pen"],
+  ["mouse", "house", "mouth"], ["clock", "block", "flock"], ["she", "sea", "tea"], ["thin", "tin", "fin"],
+  ["vest", "west", "best"], ["peach", "beach", "teach"], ["sing", "sang", "song"], ["rice", "rise", "nice"],
+  ["cold", "gold", "old"], ["day", "they", "may"], ["coach", "couch", "catch"], ["wet", "vet", "yet"]
+];
+
+// Nhóm từ cho dạng "Odd one out" (Lớp 5). u = Unit bắt đầu xuất hiện, t = loại từ.
+window.ODD_CATS = [
+  { u: 1, t: "n", w: ["city", "countryside", "village", "town"] },
+  { u: 3, t: "n", w: ["American", "Australian", "Malaysian", "Japanese"] },
+  { u: 3, t: "a", w: ["friendly", "clever", "helpful", "active"] },
+  { u: 4, t: "d", w: ["always", "usually", "often", "sometimes"] },
+  { u: 5, t: "n", w: ["firefighter", "gardener", "reporter", "writer", "teacher"] },
+  { u: 8, t: "n", w: ["crayon", "glue stick", "set square", "pencil sharpener"] },
+  { u: 8, t: "p", w: ["above", "under", "beside", "behind"] },
+  { u: 9, t: "n", w: ["aquarium", "campsite", "funfair", "theatre"] },
+  { u: 13, t: "n", w: ["pizza", "burgers", "sandwiches", "noodles"] },
+  { u: 13, t: "n", w: ["milk tea", "apple juice", "water", "lemonade"] },
+  { u: 15, t: "n", w: ["headache", "toothache", "sore throat", "stomach ache"] },
+  { u: 16, t: "n", w: ["spring", "summer", "autumn", "winter"] },
+  { u: 16, t: "a", w: ["hot", "cold", "warm", "wet"] },
+  { u: 16, t: "n", w: ["jeans", "jumper", "trousers", "blouse"] },
+  { u: 17, t: "n", w: ["ant", "fox", "crow", "hare", "tortoise"] },
+  { u: 18, t: "n", w: ["bus", "taxi", "bicycle", "train", "plane"] },
+  { u: 19, t: "a", w: ["beautiful", "exciting", "fantastic", "peaceful"] }
+];
+
+// Câu hỏi giáo viên hỏi học sinh (phần Nói). a = câu trả lời mẫu cho người chấm.
+window.INTERVIEW = {
+  1: [
+    { q: "Hello. What's your name?", a: "My name is Mai." },
+    { q: "How old are you?", a: "I'm six." },
+    { q: "How are you?", a: "I'm fine, thank you." }
+  ],
+  5: [
+    { q: "What's your name?", a: "My name is Nam." },
+    { q: "How old are you?", a: "I'm ten years old." },
+    { q: "Where do you live?", a: "I live in Ha Noi." },
+    { q: "What class are you in?", a: "I'm in class 5A." },
+    { q: "What's your favourite subject?", a: "It's English." },
+    { q: "What do you do in your free time?", a: "I play badminton." }
+  ]
+};
+
+// Link tới các bộ đề trên mạng (mở trang gốc; nội dung thuộc về các trang đó).
+window.REF_LINKS = {
+  1: [
+    { t: "VietJack – 50 đề thi Tiếng Anh lớp 1 Global Success (có đáp án)", u: "https://vietjack.com/de-kiem-tra-lop-1/bo-de-thi-tieng-anh-lop-1-ket-noi.jsp" },
+    { t: "VietJack Khoá học – Đề thi trắc nghiệm Tiếng Anh 1 Global Success", u: "https://khoahoc.vietjack.com/trac-nghiem/lop-1/mon-tieng-anh?type=test&book=6" },
+    { t: "Tiếng Anh Global Success – đề kiểm tra lớp 1 (có file nghe, ma trận)", u: "https://tienganhglobalsuccess.net/tai-lieu/de-thi-tieng-anh-1-global-success/" },
+    { t: "Global Success Files – tài liệu, đề kiểm tra Tiếng Anh 1", u: "https://globalsuccessfiles.com/" },
+    { t: "HoaTieu – Bộ đề thi học kì 1 Tiếng Anh lớp 1 Global Success", u: "https://hoatieu.vn/bo-de-thi-hoc-ki-1-tieng-anh-lop-1-global-success-243375" },
+    { t: "HoaTieu – Đề thi học kì 2 Tiếng Anh lớp 1", u: "https://hoatieu.vn/de-thi-hoc-ki-2-tieng-anh-1-225162" }
+  ],
+  5: [
+    { t: "VietJack – Đề thi Học kì 1 Tiếng Anh lớp 5 Global Success", u: "https://vietjack.com/de-kiem-tra-lop-5/de-thi-tieng-anh-lop-5-hoc-ki-1-global-success.jsp" },
+    { t: "VietJack – Đề thi Giữa kì 2 Tiếng Anh lớp 5 Global Success", u: "https://vietjack.com/de-kiem-tra-lop-5/de-thi-tieng-anh-lop-5-giua-ki-2-global-success.jsp" },
+    { t: "VietJack – Đề thi Học kì 2 Tiếng Anh lớp 5 Global Success", u: "https://www.vietjack.com/de-kiem-tra-lop-5/de-thi-tieng-anh-lop-5-hoc-ki-2-global-success.jsp" },
+    { t: "VUS – 20+ đề thi tiếng Anh lớp 5 cuối kì 1 (có file nghe)", u: "https://vus.edu.vn/blog-vus/de-thi-tieng-anh-lop-5-cuoi-ki-1" },
+    { t: "LoiGiaiHay – Đề thi học kì 2 Tiếng Anh 5 Global Success", u: "https://loigiaihay.com/de-thi-hoc-ki-2-tieng-anh-5-global-success-de-so-5-a182919.html" },
+    { t: "Thư viện Học liệu – Ma trận đề kiểm tra học kì 2 Tiếng Anh 5 Global Success", u: "https://thuvienhoclieu.com/ma-tran-de-kiem-tra-hoc-ky-2-tieng-anh-lop-5-global-success-2024-2025/" },
+    { t: "Onthi.app – Đề thi Tiếng Anh lớp 5 học kì 1 (làm online)", u: "https://onthi.app/de-thi/tieng-anh-lop-5-cuoi-ki-1" },
+    { t: "Onthi.app – Đề thi Tiếng Anh lớp 5 học kì 2 (làm online)", u: "https://onthi.app/de-thi/tieng-anh-lop-5-cuoi-nam" },
+    { t: "HoaTieu – Đề thi cuối kì 2 Tiếng Anh 5 Global Success", u: "https://hoatieu.vn/de-thi-cuoi-ki-2-tieng-anh-5-global-success-249206" }
+  ]
+};
