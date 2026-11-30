@@ -7,25 +7,25 @@
 //   Lớp 5: Nghe 10 câu (2,5đ) · Đọc 8 câu (2,5đ) · Viết 10 câu (2,5đ) · Nói 4 câu (2,5đ)
 // Điểm bài kiểm tra cho theo thang 10, làm tròn thành số nguyên, không cho điểm 0.
 //
-// Mỗi kì có nhiều "Đề" (Đề 1, Đề 2, Đề 3...). Câu hỏi được chọn từ ngân hàng
+// Mỗi kì có 20 đề (Đề 1 … Đề 20). Câu hỏi được chọn từ ngân hàng
 // từ vựng / mẫu câu / ngữ pháp của các Unit trong phạm vi kiểm tra, cố định
 // theo số đề (làm lại Đề 1 vẫn ra đúng Đề 1).
 // Bài đọc và bài điền từ dưới đây là nội dung soạn mới, không chép từ đề có sẵn.
 // =====================================================================
 window.EXAMS = {
   1: [
-    { id: "g1-gk1", name: "Kiểm tra giữa học kì I", from: 1, to: 4, time: 35, versions: 3 },
-    { id: "g1-ck1", name: "Kiểm tra cuối học kì I", from: 1, to: 8, time: 35, versions: 3 },
-    { id: "g1-gk2", name: "Kiểm tra giữa học kì II", from: 9, to: 12, time: 35, versions: 3 },
-    { id: "g1-ck2", name: "Kiểm tra cuối học kì II", from: 9, to: 16, time: 35, versions: 3 },
-    { id: "g1-cn", name: "Ôn tập cả năm", from: 1, to: 16, time: 35, versions: 5 }
+    { id: "g1-gk1", name: "Kiểm tra giữa học kì I", from: 1, to: 4, time: 35, versions: 20 },
+    { id: "g1-ck1", name: "Kiểm tra cuối học kì I", from: 1, to: 8, time: 35, versions: 20 },
+    { id: "g1-gk2", name: "Kiểm tra giữa học kì II", from: 9, to: 12, time: 35, versions: 20 },
+    { id: "g1-ck2", name: "Kiểm tra cuối học kì II", from: 9, to: 16, time: 35, versions: 20 },
+    { id: "g1-cn", name: "Ôn tập cả năm", from: 1, to: 16, time: 35, versions: 20 }
   ],
   5: [
-    { id: "g5-gk1", name: "Kiểm tra giữa học kì I", from: 1, to: 5, time: 40, versions: 4 },
-    { id: "g5-ck1", name: "Kiểm tra cuối học kì I", from: 1, to: 10, time: 40, versions: 4 },
-    { id: "g5-gk2", name: "Kiểm tra giữa học kì II", from: 11, to: 15, time: 40, versions: 4 },
-    { id: "g5-ck2", name: "Kiểm tra cuối học kì II", from: 11, to: 20, time: 40, versions: 4 },
-    { id: "g5-cn", name: "Ôn tập cả năm", from: 1, to: 20, time: 40, versions: 4, texts: ["g5-ck1", "g5-ck2"] }
+    { id: "g5-gk1", name: "Kiểm tra giữa học kì I", from: 1, to: 5, time: 40, versions: 20 },
+    { id: "g5-ck1", name: "Kiểm tra cuối học kì I", from: 1, to: 10, time: 40, versions: 20 },
+    { id: "g5-gk2", name: "Kiểm tra giữa học kì II", from: 11, to: 15, time: 40, versions: 20 },
+    { id: "g5-ck2", name: "Kiểm tra cuối học kì II", from: 11, to: 20, time: 40, versions: 20 },
+    { id: "g5-cn", name: "Ôn tập cả năm", from: 1, to: 20, time: 40, versions: 20, texts: ["g5-ck1", "g5-ck2"] }
   ]
 };
 
@@ -46,13 +46,21 @@ window.EXAM_TEXTS = {
           { s: "Tom lives in the countryside.", a: true },
           { s: "He never plays the violin.", a: false },
           { s: "He would like to be a firefighter.", a: true }
-        ] }
+        ] },
+      {"text": "Hello, my name is Minh. I'm in class 5C. I live in a small house in a village in the countryside. My favourite food is sandwiches, and my favourite colour is pink. I'm active, so I often go for a walk after dinner. In the future, I'd like to be a gardener because I love growing flowers.", "items": [{"s": "Minh lives in a flat in the city.", "a": false}, {"s": "His favourite colour is pink.", "a": true}, {"s": "He often goes for a walk after dinner.", "a": true}, {"s": "He would like to be a writer.", "a": false}]},
+      {"text": "This is my friend Ali. He is Malaysian. He lives in a tall tower in Kuala Lumpur. Ali is clever and helpful. He always helps his friends. In his free time, he usually surfs the Internet. He would like to be a reporter because he wants to report the news.", "items": [{"s": "Ali is from Malaysia.", "a": true}, {"s": "He lives in a small house.", "a": false}, {"s": "He never helps his friends.", "a": false}, {"s": "He wants to report the news.", "a": true}]},
+      {"text": "Hi! I'm Emma. I'm American. I live in a flat in a tall tower in New York. I'm friendly and active. I sometimes play the violin, and I often water the flowers with my grandma. My favourite sport is table tennis. In the future, I'd like to be a teacher because I'd like to teach children.", "items": [{"s": "Emma is Australian.", "a": false}, {"s": "She lives in a flat.", "a": true}, {"s": "Her favourite sport is badminton.", "a": false}, {"s": "She would like to teach children.", "a": true}]},
+      {"text": "My name is Kenta. I'm Japanese. I'm in class 5A at a school in Ha Noi. My Vietnamese friend is Phong. He is clever and friendly. After school, we usually play table tennis. At weekends, Phong always writes stories. He would like to be a writer. I would like to be a firefighter.", "items": [{"s": "Kenta is Japanese.", "a": true}, {"s": "Phong is not friendly.", "a": false}, {"s": "Phong always writes stories at weekends.", "a": true}, {"s": "Kenta would like to be a writer.", "a": false}]}
     ],
     cloze: [
       { text: "I live in a {1} in the city. My friend Mai is very {2}. She always helps me. We {3} play badminton after school. Mai would like to be a {4} because she likes teaching children.",
         bank: ["flat", "helpful", "often", "teacher", "dolphin"], answers: ["flat", "helpful", "often", "teacher"] },
       { text: "My name is Nam. I'm in {1} 5A. My favourite animal is the {2}. In my free time, I {3} the Internet. I'd like to be a {4} because I'd like to report the news.",
-        bank: ["class", "dolphin", "surf", "reporter", "house"], answers: ["class", "dolphin", "surf", "reporter"] }
+        bank: ["class", "dolphin", "surf", "reporter", "house"], answers: ["class", "dolphin", "surf", "reporter"] },
+      {"text": "Akiko is my {1} friend. She is from Japan. She is very {2} and clever. She lives in a {3} in the city. In her free time, she {4} plays the violin.", "bank": ["foreign", "friendly", "flat", "often", "village"], "answers": ["foreign", "friendly", "flat", "often"]},
+      {"text": "My father is a {1}. He grows flowers in the park. My mother is a {2}. She reports the news on TV. I would like to be a {3} because I'd like to {4} stories.", "bank": ["gardener", "reporter", "writer", "write", "teacher"], "answers": ["gardener", "reporter", "writer", "write"]},
+      {"text": "– Where do you {1}? – I live in a {2} in the countryside. – What's your favourite {3}? – It's table tennis. – How often do you play it? – I {4} play it on Sundays.", "bank": ["live", "house", "sport", "usually", "pink"], "answers": ["live", "house", "sport", "usually"]},
+      {"text": "Tom is {1}. He is from Australia. He is {2} and active. He {3} goes for a walk in the morning. He would like to be a {4} because he wants to help people.", "bank": ["Australian", "helpful", "always", "firefighter", "sandwich"], "answers": ["Australian", "helpful", "always", "firefighter"]}
     ]
   },
   "g5-ck1": {
@@ -70,13 +78,21 @@ window.EXAM_TEXTS = {
           { s: "They watched a film at the aquarium.", a: false },
           { s: "Her brother played chess with her mum.", a: false },
           { s: "Mary thinks reading books is useful.", a: true }
-        ] }
+        ] },
+      {"text": "Our school has three floors. The library is on the ground floor. The computer room is on the second floor, and the art room is on the third floor. I like the library because I like reading books. Reading books is interesting and useful. Yesterday, I was at the library with my friends.", "items": [{"s": "The library is on the ground floor.", "a": true}, {"s": "The art room is on the second floor.", "a": false}, {"s": "The writer likes reading books.", "a": true}, {"s": "Yesterday, the writer was at the theatre.", "a": false}]},
+      {"text": "Last weekend, Nam and his family were at a campsite near a lake. In the morning, they walked around the lake. In the afternoon, Nam played chess with his father. In the evening, they listened to music and danced. Nam thinks camping is fun.", "items": [{"s": "Nam was at a campsite last weekend.", "a": true}, {"s": "They walked around the lake in the afternoon.", "a": false}, {"s": "Nam played chess with his father.", "a": true}, {"s": "Nam thinks camping is not fun.", "a": false}]},
+      {"text": "Look at my desk. There is a set square above my books. My crayons are beside the pencil sharpener. My glue stick is under the desk. Where is my pencil? Oh, it's in front of my bag.", "items": [{"s": "The set square is above the books.", "a": true}, {"s": "The crayons are under the desk.", "a": false}, {"s": "The glue stick is under the desk.", "a": true}, {"s": "The pencil is beside the set square.", "a": false}]},
+      {"text": "Last month, my class went on a school trip to Hoan Kiem Lake. We went there by bus. We walked around the lake and visited the buildings near it. Then we played games in a park. My favourite activity was playing games because it was fun. We had a great time.", "items": [{"s": "The class went to Hoan Kiem Lake.", "a": true}, {"s": "They went there by bicycle.", "a": false}, {"s": "They played games in a park.", "a": true}, {"s": "The writer didn't like playing games.", "a": false}]}
     ],
     cloze: [
       { text: "Our school has three floors. The library is on the {1} floor. The computer room is {2}, on the second floor. Go {3} the corridor and you can see it. My {4} school activity is solving maths problems.",
         bank: ["ground", "upstairs", "along", "favourite", "crayon"], answers: ["ground", "upstairs", "along", "favourite"] },
       { text: "Where were you yesterday? I {1} at the campsite with my class. We {2} around the campfire. Last month, we {3} to Hoan Kiem Lake. We walked {4} the lake.",
-        bank: ["was", "danced", "went", "around", "under"], answers: ["was", "danced", "went", "around"] }
+        bank: ["was", "danced", "went", "around", "under"], answers: ["was", "danced", "went", "around"] },
+      {"text": "– Where's the music room? – It's on the {1} floor. Go {2} and go {3} the corridor. It's {4} the art room.", "bank": ["second", "upstairs", "along", "past", "under"], "answers": ["second", "upstairs", "along", "past"]},
+      {"text": "– What's your favourite school {1}? – I like doing {2}. – Why? – Because it's good for group {3}. And it's {4}, too.", "bank": ["activity", "projects", "work", "fun", "crayon"], "answers": ["activity", "projects", "work", "fun"]},
+      {"text": "Last Sunday, I {1} at the aquarium with my family. We {2} the fish. Then we went to the {3} and watched a show. We {4} a great time.", "bank": ["was", "watched", "theatre", "had", "were"], "answers": ["was", "watched", "theatre", "had"]},
+      {"text": "My pencil sharpener is {1} the desk. My crayons are {2} the book. – {3} glue stick is this? – It's {4}.", "bank": ["under", "beside", "Whose", "Mai's", "What"], "answers": ["under", "beside", "Whose", "Mai's"]}
     ]
   },
   "g5-gk2": {
@@ -94,13 +110,21 @@ window.EXAM_TEXTS = {
           { s: "Her mother said she should have a rest.", a: true },
           { s: "Lan will drink apple juice at the party.", a: false },
           { s: "Lan plays sports three times a week.", a: true }
-        ] }
+        ] },
+      {"text": "On Teachers' Day, our class had a party. We gave flowers to our teacher. We ate pizza and burgers and drank apple juice. Then we sang songs. Next week, we will have a party on Sports Day. I will play football with my friends.", "items": [{"s": "The class gave flowers to their teacher.", "a": true}, {"s": "They drank milk tea.", "a": false}, {"s": "They sang songs at the party.", "a": true}, {"s": "The writer will play badminton on Sports Day.", "a": false}]},
+      {"text": "My name is Duc. I want to stay healthy, so I do morning exercise every day. I eat vegetables and drink fresh juice. I play sports three times a week. My sister does yoga twice a week. My father doesn't eat much healthy food, so he sometimes has a stomach ache.", "items": [{"s": "Duc does morning exercise every day.", "a": true}, {"s": "Duc plays sports once a week.", "a": false}, {"s": "His sister does yoga twice a week.", "a": true}, {"s": "His father eats a lot of healthy food.", "a": false}]},
+      {"text": "Last summer, my family went to Ha Long Bay. We took a boat trip around the bay and saw some interesting places. Then we walked on the beach and collected seashells. In the evening, we ate seafood and bought souvenirs.", "items": [{"s": "They took a boat trip around the bay.", "a": true}, {"s": "They collected seashells in the evening.", "a": false}, {"s": "They saw some interesting places.", "a": true}, {"s": "They didn't buy souvenirs.", "a": false}]},
+      {"text": "Tet is coming! This year, my family will decorate the house and make banh chung. My mother will do the shopping and buy roses. My father will buy a branch of peach blossoms. On New Year's Eve, we will have a New Year party and watch the fireworks show.", "items": [{"s": "The family will make banh chung.", "a": true}, {"s": "The father will buy roses.", "a": false}, {"s": "The mother will do the shopping.", "a": true}, {"s": "They will go to a flower festival on New Year's Eve.", "a": false}]}
     ],
     cloze: [
       { text: "– What's the {1} with you? – I have a toothache. – You should go to the {2}. You shouldn't eat too many sweets. Eat {3} food and drink fresh {4} every day.",
         bank: ["matter", "dentist", "healthy", "juice", "yoga"], answers: ["matter", "dentist", "healthy", "juice"] },
       { text: "At Tet, my family will {1} the house. My mother will make spring {2}. On New Year's Eve, we will watch the fireworks {3}. We {4} a great time last Tet.",
-        bank: ["decorate", "rolls", "show", "had", "pizza"], answers: ["decorate", "rolls", "show", "had"] }
+        bank: ["decorate", "rolls", "show", "had", "pizza"], answers: ["decorate", "rolls", "show", "had"] },
+      {"text": "– What's the matter? – I have a {1} throat. – You should drink {2} water and have a {3}. You should take some {4}, too.", "bank": ["sore", "warm", "rest", "medicine", "yoga"], "answers": ["sore", "warm", "rest", "medicine"]},
+      {"text": "To stay healthy, I {1} morning exercise. I eat {2} and drink fresh {3} every day. My brother does {4} twice a week.", "bank": ["do", "vegetables", "juice", "yoga", "rest"], "answers": ["do", "vegetables", "juice", "yoga"]},
+      {"text": "Last summer, we walked on the {1}. We collected {2} and ate {3}. Before going home, we bought some {4} for our friends.", "bank": ["beach", "seashells", "seafood", "souvenirs", "roses"], "answers": ["beach", "seashells", "seafood", "souvenirs"]},
+      {"text": "– What will you do {1} Children's Day? – I'll go to a party. – What will you eat? – I'll eat {2} and burgers. – What will you {3}? – I'll drink milk {4}.", "bank": ["on", "pizza", "drink", "tea", "at"], "answers": ["on", "pizza", "drink", "tea"]}
     ]
   },
   "g5-ck2": {
@@ -118,13 +142,21 @@ window.EXAM_TEXTS = {
           { s: "He thinks Dragon Bridge is fantastic.", a: true },
           { s: "The weather in Da Nang is cool in autumn.", a: true },
           { s: "He will join an art club this summer.", a: false }
-        ] }
+        ] },
+      {"text": "In my hometown, there are four seasons. Spring is warm. Summer is hot. Autumn is cool, and winter is cold. In winter, I wear a jumper, a warm blouse and jeans. My favourite season is spring because I like flowers.", "items": [{"s": "Summer is hot.", "a": true}, {"s": "Autumn is cold.", "a": false}, {"s": "The writer wears a jumper in winter.", "a": true}, {"s": "Her favourite season is winter.", "a": false}]},
+      {"text": "Last weekend, Lan and her family visited Ho Chi Minh City. They went to Ho Chi Minh City Museum by taxi. It was interesting. Then they went to Dam Sen Aquarium by bus. Lan thinks the aquarium is exciting. In the evening, they walked back to the hotel on foot.", "items": [{"s": "They went to the museum by taxi.", "a": true}, {"s": "They went to the aquarium by bicycle.", "a": false}, {"s": "Lan thinks the aquarium is exciting.", "a": true}, {"s": "They took a taxi back to the hotel.", "a": false}]},
+      {"text": "My favourite story is Snow White. Snow White is beautiful and kind. She lives with seven dwarfs in a small house. She cooks well, and the dwarfs work hard. I also like the story of the ant and the grasshopper. The ant works hard, but the grasshopper only sings.", "items": [{"s": "Snow White lives with seven dwarfs.", "a": true}, {"s": "The dwarfs don't work.", "a": false}, {"s": "Snow White cooks well.", "a": true}, {"s": "The grasshopper works hard.", "a": false}]},
+      {"text": "This summer, Mai will go to Hue with her family. They will go there by train. They will take a boat trip on the Huong River. After that, they will visit Phong Nha Cave. Mai thinks Hue is a peaceful and beautiful city.", "items": [{"s": "Mai will go to Hue by plane.", "a": false}, {"s": "They will take a boat trip on the Huong River.", "a": true}, {"s": "They will visit Phong Nha Cave.", "a": true}, {"s": "Mai thinks Hue is noisy.", "a": false}]}
     ],
     cloze: [
       { text: "– What's the weather {1} in winter? – It's cold. I wear a {2} and jeans. I go to school {3} bicycle. – How {4} is your school? – It's about two kilometres from my house.",
         bank: ["like", "jumper", "by", "far", "on"], answers: ["like", "jumper", "by", "far"] },
       { text: "Snow White can {1} well. The hare can run {2}. The ant works {3}. – What do you think {4} the grasshopper? – It sings beautifully.",
-        bank: ["cook", "fast", "hard", "of", "by"], answers: ["cook", "fast", "hard", "of"] }
+        bank: ["cook", "fast", "hard", "of", "by"], answers: ["cook", "fast", "hard", "of"] },
+      {"text": "– Where will you go this summer? – I'll go to Phu Quoc {1}. – How will you get there? – I'll go {2} plane. – What will you do there? – I'll practise {3} and go {4}.", "bank": ["Island", "by", "swimming", "camping", "on"], "answers": ["Island", "by", "swimming", "camping"]},
+      {"text": "– What do you think {1} Ngo Mon Square? – It's {2}! – How {3} is it from your house? – It's about {4} kilometres.", "bank": ["of", "beautiful", "far", "forty", "by"], "answers": ["of", "beautiful", "far", "forty"]},
+      {"text": "In {1}, it's very cold. I wear a {2} and {3}. In autumn, the weather is {4}.", "bank": ["winter", "jumper", "jeans", "cool", "summer"], "answers": ["winter", "jumper", "jeans", "cool"]},
+      {"text": "The tortoise and the hare had a race. The hare can run {1}, but it stopped to sleep. The tortoise is slow, but it works {2}. In the end, the {3} won. What do you think {4} the hare?", "bank": ["fast", "hard", "tortoise", "of", "dwarfs"], "answers": ["fast", "hard", "tortoise", "of"]}
     ]
   }
 };

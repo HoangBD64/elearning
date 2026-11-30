@@ -342,3 +342,6 @@ table.review td { vertical-align: top; }
 table.review tr.r-bad { background: #fff7f7; }
 table.review td:first-child { color: var(--muted); width: 2rem; }
 @media (max-width: 720px) { .exam-bar { top: 56px; } .ex-tiles { grid-template-columns: repeat(3, 1fr); } }
+.ver-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: .45rem; }
+.ver-grid .btn { flex-direction: column; gap: 0; padding: .4rem .3rem; }
+.ver-grid .btn small { font-size: .75rem; color: var(--ok-dark); }

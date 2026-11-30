@@ -82,8 +82,10 @@ function buildG5(e, units, pool, r, v) {
   const textIds = e.texts || [e.id];
   const readings = textIds.flatMap((t) => window.EXAM_TEXTS[t].reading);
   const clozes = textIds.flatMap((t) => window.EXAM_TEXTS[t].cloze);
-  const rd = readings[(v - 1) % readings.length];
-  const cz = clozes[(v - 1 + (e.texts ? 1 : 0)) % clozes.length];
+  // Ghép bài đọc với bài điền từ sao cho các đề không trùng cặp (6 × 6 = 36 cặp cho mỗi kì)
+  const n0 = v - 1;
+  const rd = readings[n0 % readings.length];
+  const cz = clozes[(n0 + Math.floor(n0 / readings.length)) % clozes.length];
 
   const P1 = Array.from({ length: 4 }, () => {
     const w = take();
@@ -174,11 +176,12 @@ function viewExams() {
           <div class="row between"><div><h2>${esc(e.name)}</h2>
             <div class="muted" style="font-weight:700">Unit ${e.from} – ${e.to} · ${e.time} phút · ${g === 1 ? 20 : 32} câu</div></div>
             ${best !== null ? `<div class="score-badge s${best >= 9 ? 3 : best >= 5 ? 2 : 1}"><b>${best}</b><small>cao nhất</small></div>` : ""}</div>
-          <div class="row mt">${Array.from({ length: e.versions }, (_, k) => {
+          <div class="ver-grid mt">${Array.from({ length: e.versions }, (_, k) => {
             const done = h.filter((x) => x.v === k + 1);
             const last = done.length ? done[done.length - 1].score : null;
-            return `<a class="btn ${last === null ? "" : "done-v"}" href="#/exam/${e.id}/${k + 1}">Đề ${k + 1}${last !== null ? ` · ${last}đ` : ""}</a>`;
+            return `<a class="btn sm ${last === null ? "" : "done-v"}" href="#/exam/${e.id}/${k + 1}" title="${last !== null ? `Lần gần nhất: ${last} điểm` : "Chưa làm"}">Đề ${k + 1}${last !== null ? `<small>${last}đ</small>` : ""}</a>`;
           }).join("")}</div>
+          <div class="muted" style="font-size:.85rem;margin-top:.5rem;font-weight:700">Đã làm ${new Set(h.map((x) => x.v)).size}/${e.versions} đề</div>
           ${h.length ? `<div class="muted hist">Lần gần nhất: ${h.slice(-3).reverse().map((x) => `Đề ${x.v} – <b>${x.score}đ</b> (${new Date(x.at).toLocaleDateString("vi-VN")})`).join(" · ")}</div>` : ""}
         </div>`;
       }).join("")}
