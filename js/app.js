@@ -43,7 +43,10 @@ function streak() {
 let enVoice = null;
 function pickVoice() {
   const vs = speechSynthesis.getVoices();
-  enVoice = vs.find((v) => v.lang === "en-US" && /Google|Samantha|Aria|Jenny|Ana/i.test(v.name)) || vs.find((v) => v.lang === "en-US") || vs.find((v) => v.lang.startsWith("en")) || null;
+  const us = vs.filter((v) => /^en[-_]US/i.test(v.lang));
+  enVoice = us.find((v) => /natural|neural|online/i.test(v.name) && /aria|jenny|ana\b|michelle|emma|ava/i.test(v.name)) // giọng "Natural" của Edge
+    || us.find((v) => /natural|neural|online/i.test(v.name))
+    || us.find((v) => /Google|Samantha|Aria|Jenny|Ana/i.test(v.name)) || us[0] || vs.find((v) => v.lang.startsWith("en")) || null;
 }
 if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function speak(text, rate) {
@@ -173,14 +176,14 @@ function render() {
   const page = parts[0] || "";
   if (!P() && !["who", "new"].includes(page)) { location.hash = Object.keys(store.profiles).length ? "#/who" : "#/new"; return; }
   renderTopbar(page);
-  const views = { "": viewHome, unit: viewUnit, do: viewActivity, review: viewReview, progress: viewProgress, who: viewWho, new: viewNew, exams: viewExams, exam: viewExam, practice: viewPractice, "practice-run": viewPracticeRun };
+  const views = { "": viewHome, unit: viewUnit, do: viewActivity, review: viewReview, progress: viewProgress, who: viewWho, new: viewNew, exams: viewExams, exam: viewExam, practice: viewPractice, "practice-run": viewPracticeRun, mytests: viewMyTests, "mytest-edit": viewMyTestEdit, mytest: viewMyTest };
   (views[page] || viewHome)(parts[1], parts[2]);
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", render);
 
 function renderTopbar(page) {
-  $$(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === (["unit", "do"].includes(page) ? "" : ["exam", "practice", "practice-run"].includes(page) ? "exams" : page)));
+  $$(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === (["unit", "do"].includes(page) ? "" : ["exam", "practice", "practice-run", "mytests", "mytest-edit", "mytest"].includes(page) ? "exams" : page)));
   $(".nav").style.display = P() ? "" : "none";
   const p = P();
   $("#me").innerHTML = p ? `
@@ -241,9 +244,11 @@ function viewUnit(id) {
         <span class="step-num">${s.steps[st.k] ? "✓" : k + 1}</span><span class="step-icon">${st.icon}</span>
         <span><b>${st.name}</b><small>${st.desc}${st.k === "test" && s.best ? ` · Cao nhất: ${s.best}%` : ""}</small></span><span class="go">›</span></a>`).join("")}
     </div>
+    <div id="unitAudio" class="mt"></div>
     <div class="row between mt"><h2>Từ vựng</h2><span class="muted">Chạm để nghe</span></div>
     <div class="word-grid">${u.words.map((w) => `<button class="word-tile" data-say="${esc(w.en)}"><span class="pic">${w.pic}</span><b>${esc(w.en)}</b><small>${esc(w.vi)}</small></button>`).join("")}</div>`;
   $$("[data-say]").forEach((b) => (b.onclick = () => speak(b.dataset.say)));
+  if (typeof renderUnitAudio === "function") renderUnitAudio(u, $("#unitAudio"));
 }
 
 // ================= Khung hoạt động =================

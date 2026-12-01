@@ -18,7 +18,7 @@ function mulberry(seed) {
 function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 const sshuf = (a, r) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const ABC = "ABCDEFGH";
-const MAX_PLAYS = 3;
+const MAX_PLAYS = 2; // mỗi lần bấm: đọc số câu + hội thoại 2 lần (như file nghe thật)
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const wordRe = (w) => new RegExp("(^|[^A-Za-z])(" + escRe(w) + ")(?=[^A-Za-z]|$)", "i");
@@ -44,29 +44,44 @@ function taker(pool, r) {
   };
 }
 
-// ---------- Hai giọng đọc cho hội thoại ----------
+// ---------- Hai giọng đọc cho hội thoại (ưu tiên giọng "Natural" gần người thật) ----------
 let voiceA = null, voiceB = null;
 function pickDialogVoices() {
   if (!("speechSynthesis" in window)) return;
   const vs = speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
-  const fem = /female|samantha|zira|jenny|aria|susan|karen|moira|tessa|libby|sonia|google us english/i;
-  const male = /\bmale\b|david|mark|guy|daniel|alex|fred|ryan|george|google uk english male/i;
-  voiceA = vs.find((v) => fem.test(v.name)) || vs[0] || null;
-  voiceB = vs.find((v) => male.test(v.name) && !/female/i.test(v.name) && v !== voiceA) || vs.find((v) => v !== voiceA) || voiceA;
+  const nat = vs.filter((v) => /natural|neural|online/i.test(v.name));
+  const fem = /female|samantha|zira|jenny|aria|ana\b|michelle|emma|ava|susan|karen|moira|tessa|libby|sonia|natasha|google us english/i;
+  const male = /\bmale\b|david|mark|guy|christopher|eric|roger|andrew|brian|steffan|daniel|alex|fred|ryan|george|thomas|william|google uk english male/i;
+  const isMale = (v) => male.test(v.name) && !/female/i.test(v.name);
+  voiceA = nat.find((v) => fem.test(v.name)) || vs.find((v) => fem.test(v.name)) || nat[0] || vs[0] || null;
+  voiceB = nat.find((v) => isMale(v) && v !== voiceA) || vs.find((v) => isMale(v) && v !== voiceA) || vs.find((v) => v !== voiceA) || voiceA;
 }
 if ("speechSynthesis" in window) { pickDialogVoices(); speechSynthesis.addEventListener("voiceschanged", pickDialogVoices); }
-function speakLines(lines, rate = 0.85) {
+// Đọc lần lượt các đoạn, có khoảng nghỉ (Web Speech không có lệnh "nghỉ" nên tự hẹn giờ)
+let speakToken = 0;
+function speakSeq(segs) {
   if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const same = !voiceB || voiceA === voiceB;
-  lines.forEach((t, i) => {
-    const u = new SpeechSynthesisUtterance(t);
-    u.lang = "en-US"; u.rate = rate;
-    const v = i % 2 ? voiceB : voiceA; if (v) u.voice = v;
-    if (same) u.pitch = i % 2 ? 0.7 : 1.3; // chỉ có một giọng → đổi cao độ để phân biệt hai người
+  speechSynthesis.cancel(); const my = ++speakToken; let i = 0;
+  const next = () => {
+    if (my !== speakToken || i >= segs.length) return;
+    const sg = segs[i++];
+    if (sg.pause) { setTimeout(next, sg.pause); return; }
+    const u = new SpeechSynthesisUtterance(sg.text);
+    u.lang = "en-US"; u.rate = sg.rate || 0.85; if (sg.voice) u.voice = sg.voice; if (sg.pitch) u.pitch = sg.pitch;
+    u.onend = () => setTimeout(next, sg.gap || 400); u.onerror = () => setTimeout(next, 50);
     speechSynthesis.speak(u);
-  });
+  };
+  next();
 }
+function dialogSegs(lines, rate) {
+  const same = !voiceB || voiceA === voiceB; // chỉ có một giọng → đổi cao độ để phân biệt hai người
+  return lines.map((t, i) => ({ text: t, voice: i % 2 ? voiceB : voiceA, pitch: same ? (i % 2 ? 0.7 : 1.3) : 1, rate, gap: 500 }));
+}
+function playListening(say, num, rate) {
+  const lines = Array.isArray(say) ? say : [say];
+  speakSeq([{ text: `Number ${num}.`, voice: voiceB || voiceA, rate: 0.9, gap: 700 }, ...dialogSegs(lines, rate), { pause: 1600 }, ...dialogSegs(lines, rate)]);
+}
+function speakLines(lines, rate = 0.85) { speakSeq(dialogSegs(lines, rate)); }
 const speakSay = (say, rate) => speakLines(Array.isArray(say) ? say : [say], rate);
 
 // ---------- Ngữ cảnh sinh câu hỏi ----------
@@ -344,9 +359,9 @@ function viewExams() {
   app.innerHTML = `${gradeSwitch(g)}
     <h1>📝 Kiểm tra – ${G[g].name}</h1>
     <div class="card info-card">
-      <div class="row between"><b>Cấu trúc mỗi đề (${total} câu, thang điểm 10)</b><a class="btn primary" href="#/practice">🎯 Luyện từng dạng bài</a></div>
+      <div class="row between"><b>Cấu trúc mỗi đề (${total} câu, thang điểm 10)</b><div class="row"><a class="btn primary" href="#/practice">🎯 Luyện từng dạng bài</a><a class="btn" href="#/mytests">📂 Đề của tôi (đề thật + file nghe)</a></div></div>
       <div style="font-size:.95rem">${blueprintText(g)}</div>
-      <div class="muted">Đề dùng đúng hình thức đề thật: hướng dẫn bằng tiếng Anh, không có gợi ý thêm. Phần nghe là hội thoại hai người, mỗi câu được nghe tối đa ${MAX_PLAYS} lần. Phần nói: giáo viên hỏi, học sinh trả lời qua micro; bố mẹ/thầy cô có thể chấm Đạt/Chưa đạt. Điểm cho theo Thông tư 27: số nguyên, không cho điểm 0.</div>
+      <div class="muted">Đề dùng đúng hình thức đề thật: hướng dẫn bằng tiếng Anh, không có gợi ý thêm. Phần nghe là hội thoại hai người; mỗi lần bấm nghe, máy đọc câu đó 2 lần như file nghe thật, mỗi câu bấm nghe tối đa ${MAX_PLAYS} lần. Phần nói: giáo viên hỏi, học sinh trả lời qua micro; bố mẹ/thầy cô có thể chấm Đạt/Chưa đạt. Điểm cho theo Thông tư 27: số nguyên, không cho điểm 0.</div>
     </div>
     <div class="exam-list">
       ${list.map((e) => {
@@ -408,7 +423,7 @@ function viewExam(id, vStr) {
       <div class="big">📝</div><h1>${esc(e.name)} – Đề ${v}</h1>
       <p class="muted" style="font-weight:700">${G[g].name} · Unit ${e.from} – ${e.to} · ${ex.total} câu · ${e.time} phút</p>
       <table class="mt" style="max-width:460px;margin:0 auto">${ex.sections.map((s) => `<tr><td><b>${s.vi}</b> (${s.skill})</td><td>${s.parts.reduce((a, p) => a + p.items.length, 0)} câu</td><td>${fmtPts(s.points)} điểm</td></tr>`).join("")}</table>
-      <p class="muted mt">Mỗi câu nghe được nghe tối đa ${MAX_PLAYS} lần. Hết giờ, bài sẽ tự nộp.<br>Phần nói cần micro, hoặc một người lớn ngồi cạnh để chấm.</p>
+      <p class="muted mt">Phần nghe: mỗi lần bấm 🔊, đoạn hội thoại được đọc 2 lần; mỗi câu bấm tối đa ${MAX_PLAYS} lần. Hết giờ, bài sẽ tự nộp.<br>Phần nói cần micro, hoặc một người lớn ngồi cạnh để chấm.</p>
       <button class="btn primary big mt" id="start">Bắt đầu làm bài ▶</button>
     </div></div>`;
   $("#start").onclick = () => runExam({ title: `${e.name} – Đề ${v}`, time: e.time, g, back: "#/exams",
@@ -433,6 +448,7 @@ function runExam(meta, ex) {
   const letterBtns = (it) => `<div class="ex-opts inline letters">${it.opts.map((o) => `<button class="ex-opt" data-i="${it.idx}" data-v="${esc(o)}"><span class="ltr">${esc(o)}</span></button>`).join("")}</div>`;
   const playBtn = (it) => `<button class="icon-btn" data-play="${it.idx}" title="Listen">🔊</button><small class="plays" id="pl${it.idx}">×${MAX_PLAYS}</small>`;
   function itemHtml(it, num) {
+    it.num = num;
     const head = `<span class="qn">${num}.</span>`;
     switch (it.t) {
       case "pic": return `<div class="ex-q">${head}${playBtn(it)}</div>
@@ -487,7 +503,7 @@ function runExam(meta, ex) {
   $$("[data-play]").forEach((b) => (b.onclick = () => {
     const i = b.dataset.play; plays[i] = plays[i] || 0;
     if (plays[i] >= MAX_PLAYS) return;
-    plays[i]++; speakSay(byIdx(i).say, rate);
+    plays[i]++; playListening(byIdx(i).say, byIdx(i).num, rate);
     const left = MAX_PLAYS - plays[i];
     $("#pl" + i).textContent = "×" + left;
     if (!left) b.disabled = true;
