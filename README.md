@@ -11,7 +11,7 @@ Bản trực tuyến: https://hoangbd64.github.io/elearning/
 | **Lớp 1** | 16 Unit (In the school playground → At home), mỗi Unit một chữ cái: B, C, A, D, I, E, G, H, O, M, U, L, N, T, F, W | 87 từ, mỗi từ có hình | 👀 Xem & nghe → 👂 Nghe chọn hình → 🗣️ Nói theo → 💬 Mẫu câu → 🏆 Thử thách |
 | **Lớp 5** | 20 Unit (All about me → Our summer holiday) | 167 từ/cụm từ có phiên âm, 60 mẫu câu, 60 câu ngữ pháp | 📖 Học từ → 💬 Mẫu câu → 🧩 Sắp xếp câu → 🗣️ Luyện nói → 🏆 Kiểm tra |
 
-Tên Unit và từ vựng lấy theo sách. **Câu mẫu và câu hỏi ngữ pháp do chúng tôi tự soạn** theo chủ đề và cấu trúc của từng Unit, không chép nguyên văn sách. Chữ cái của mỗi Unit Lớp 1 được suy ra từ từ vựng của Unit đó.
+Tên Unit và từ vựng lấy theo sách. **Mẫu câu đi theo đúng khung câu của sách**: Lớp 1 theo phần *Let's talk* của từng Unit (vd "I have a ___.", "Touch your ___."), Lớp 5 theo cấu trúc ngữ pháp của từng Unit (vd Unit 16 "How's the weather in ___?", Unit 20 "be going to"). Câu ví dụ và câu hỏi ngữ pháp là tự đặt bằng từ vựng của Unit, không chép hội thoại của sách. Chữ cái của mỗi Unit Lớp 1 được suy ra từ từ vựng của Unit đó.
 
 ## Kiểm tra định kì (mục 📝 Kiểm tra)
 Mỗi lớp có 5 kì (Giữa HK I, Cuối HK I, Giữa HK II, Cuối HK II, Ôn tập cả năm), **mỗi kì 20 đề**. Đề dùng đúng hình thức đề thật: hướng dẫn bằng tiếng Anh, không gợi ý tiếng Việt, không gợi ý chữ cái.
