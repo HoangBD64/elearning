@@ -296,6 +296,8 @@ const GEN = {
         return { t: "word", say: opts, opts, ans: odd.en };
       }) };
   },
+  clues: (c, n) => ({ title: "Make sentences using the words given.", vi: "Dùng các từ gợi ý viết thành câu hoàn chỉnh (chia động từ đúng thì).",
+    items: sshuf(window.CLUES.filter((x) => x.u >= c.from && x.u <= Math.max(c.to, 5)), c.r).slice(0, n).map((x) => ({ t: "clue", q: x.c, alts: x.a, ans: x.a[0] })) }),
   paragraph: (c) => ({ title: c.wt.topic, vi: "Viết đoạn văn khoảng 30–40 từ theo các gợi ý.", ideas: c.wt.ideas,
     items: [{ t: "paragraph", pts: 4, max: 4, model: c.wt.model }] }),
   s_answer: (c, n) => ({ title: "Answer the questions.", vi: "Giáo viên hỏi, em trả lời.",
@@ -328,7 +330,7 @@ const BLUEPRINT = {
     { skill: "Word stress", vi: "Trọng âm", points: 3, parts: [["stress", 3]] },
     { skill: "Listening", vi: "Nghe", points: 9, parts: [["lnumber", 4], ["lpic", 3, "Listen and choose the correct pictures."], ["lcomplete", 2, "Listen and complete. Write NO MORE THAN THREE WORDS OR A NUMBER."]] },
     { skill: "Reading", vi: "Đọc", points: 9, parts: [["rtf", 4, "Read and choose True (T) or False (F)."], ["grammar", 5, "Read and choose the best answers."]] },
-    { skill: "Writing", vi: "Viết", points: 9, parts: [["reorder", 5, "Rearrange the words to make complete sentences."], ["paragraph", 1]] }
+    { skill: "Writing", vi: "Viết", points: 9, parts: [["reorder", 3, "Rearrange the words to make complete sentences."], ["clues", 2], ["paragraph", 1]] }
   ]
 };
 const SPEAK_BLUEPRINT = {
@@ -386,6 +388,7 @@ const PRACTICE = {
     { k: "s_topic", n: 5, name: "Speaking – Talking about the topic", vi: "Trả lời theo chủ đề" },
     { k: "stress", n: 6, name: "Word stress – Listen and choose the odd one out", vi: "Trọng âm khác" },
     { k: "lnumber", n: 4, name: "Listen and number", vi: "Nghe hội thoại, chọn tranh" },
+    { k: "clues", n: 6, name: "Make sentences using the words given", vi: "Viết câu từ gợi ý, chia đúng thì" },
     { k: "paragraph", n: 1, name: "Write a paragraph (30–40 words)", vi: "Viết đoạn văn theo gợi ý" },
     { k: "s_look", n: 3, name: "Speaking – Look and answer the questions", vi: "Nhìn tranh trả lời" },
     { k: "s_talk", n: 1, name: "Speaking – Talk about a topic", vi: "Nói theo chủ đề" }
@@ -402,6 +405,7 @@ function buildPractice(g, k, to) {
 function isCorrect(it, val) {
   if (val === undefined || val === null || val === "") return false;
   if (["write", "order", "complete", "letterIn"].includes(it.t)) return norm(val) === norm(it.ans);
+  if (it.t === "clue") return it.alts.some((a) => norm(a) === norm(val));
   if (it.t === "speak") return val === true;
   return val === it.ans;
 }
@@ -561,6 +565,8 @@ function runExam(meta, ex) {
       case "order": return `<div class="ex-q">${head}<span class="order-src">${it.ord.map((k) => esc(it.toks[k])).join(" / ")}</span></div>
         <div class="answer-area" id="oa${it.idx}"></div>
         <div class="bank" id="ob${it.idx}">${it.ord.map((k) => `<button class="chipw" data-o="${it.idx}" data-k="${k}">${esc(it.toks[k])}</button>`).join("")}</div>`;
+      case "clue": return `<div class="ex-q">${head}<span class="order-src">${esc(it.q)}</span></div>
+        <input type="text" data-w="${it.idx}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
       case "write": return `<div class="ex-q">${head}<span class="ex-pic">${it.pic}</span><span class="dashes">${esc(it.dashes)}</span></div>
         <input type="text" data-w="${it.idx}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
       case "speak": return `<div class="ex-q">${head}<button class="btn sm" data-ask="${it.idx}">👩‍🏫 Teacher</button>${it.pic ? `<span class="ex-pic">${it.pic}</span>` : ""}
@@ -753,6 +759,7 @@ function showResult(meta, ex, ans, res, used) {
     else if (it.t === "letterIn") q = `${it.pic} ${esc(it.masked)}`;
     else if (it.t === "cloze") q = `(${it.n})`;
     else if (it.t === "order") q = esc(it.ord.map((k) => it.toks[k]).join(" / "));
+    else if (it.t === "clue") q = esc(it.q);
     else if (it.t === "write") q = `${it.pic} ${esc(it.dashes)}`;
     else if (it.t === "speak") q = `👩‍🏫 ${esc(it.q)}${it.pic ? " " + it.pic : ""}<br><span class="muted">Mẫu: ${esc(it.model)}</span>`;
     return `<tr class="${ok ? "r-ok" : "r-bad"}"><td>${++num}</td><td>${ok ? "✅" : "❌"}</td><td>${q}</td>

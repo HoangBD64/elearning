@@ -219,6 +219,11 @@ window.REF_LINKS = {
   1: [
     { t: "⭐ Ngân hàng đề kiểm tra chính thức – hoclieu.vn (NXB Giáo dục, cần đăng nhập)", u: "https://hoclieu.vn/test-bank?grade=1&subject=english" },
     { t: "⭐ Đề kiểm tra minh họa chính thức – thư mục Google Drive của Học liệu", u: "https://drive.google.com/drive/folders/1EWJO4rwaHktsHoI8GLdpTw1sNmkvBXZF" },
+    { t: "Thư viện Học liệu – Đề ôn tập học kì 2 Tiếng Anh 1 Global Success, có file nghe (Đề 1)", u: "https://thuvienhoclieu.com/de-on-tap-hoc-ky-2-tieng-anh-lop-1-global-success-co-dap-an-file-nghe-de-1/" },
+    { t: "Thư viện Học liệu – Đề ôn tập kì 2 Tiếng Anh 1 Global Success, có file nghe (Đề 2)", u: "https://thuvienhoclieu.com/de-on-tap-ky-2-tieng-anh-lop-1-global-success-co-dap-an-file-nghe-de-2/" },
+    { t: "Tiếng Anh Global Success – Đề kiểm tra lớp 1 theo Unit (có PDF, đáp án, MP3)", u: "https://tienganhglobalsuccess.net/de-kiem-tra-tieng-anh-lop-1-global-success-unit-10-co-file-nghe-va-dap-an-100/" },
+    { t: "Sachhoc.com – Bộ đề kiểm tra Tiếng Anh 1 Global Success", u: "https://sachhoc.com/bo-de-kiem-tra-tieng-anh-1-global-success" },
+    { t: "VietJack Khoá học – 101 đề Tiếng Anh 1 Global Success (làm online)", u: "https://khoahoc.vietjack.com/trac-nghiem/lop-1/mon-tieng-anh?book=6" },
     { t: "VietJack – 50 đề thi Tiếng Anh lớp 1 Global Success (có đáp án)", u: "https://vietjack.com/de-kiem-tra-lop-1/bo-de-thi-tieng-anh-lop-1-ket-noi.jsp" },
     { t: "VietJack Khoá học – Đề thi trắc nghiệm Tiếng Anh 1 Global Success", u: "https://khoahoc.vietjack.com/trac-nghiem/lop-1/mon-tieng-anh?type=test&book=6" },
     { t: "Tiếng Anh Global Success – đề kiểm tra lớp 1 (có file nghe, ma trận)", u: "https://tienganhglobalsuccess.net/tai-lieu/de-thi-tieng-anh-1-global-success/" },
@@ -229,6 +234,12 @@ window.REF_LINKS = {
   5: [
     { t: "⭐ Ngân hàng đề kiểm tra chính thức – hoclieu.vn (NXB Giáo dục, cần đăng nhập)", u: "https://hoclieu.vn/test-bank?grade=5&subject=english" },
     { t: "⭐ Đề kiểm tra minh họa chính thức – thư mục Google Drive của Học liệu", u: "https://drive.google.com/drive/folders/1YrNh3NnFLNbzzPciOGpckDexRTDqNRex" },
+    { t: "VnDoc – Bộ 5 đề thi học kì 1 Tiếng Anh 5 Global Success, có đáp án và file nghe", u: "https://vndoc.com/bo-de-thi-hoc-ki-1-tieng-anh-5-global-success-so-1-332711" },
+    { t: "Thư viện Học liệu – Các đề kiểm tra cuối học kì 1 Tiếng Anh 5 (2025-2026), có file nghe", u: "https://thuvienhoclieu.com/series/cac-de-kiem-tra-cuoi-hoc-ky-1-tieng-anh-lop-5-co-dap-an-file-nghe/" },
+    { t: "Thư viện Học liệu – Đề kiểm tra cuối HK1 Tiếng Anh 5 Global 2025-2026 (Đề 3), có file nghe", u: "https://thuvienhoclieu.com/de-kiem-tra-cuoi-hk1-tieng-anh-5-global-2025-2026-co-dap-an-va-file-nghe-de-3/" },
+    { t: "LoiGiaiHay – Đề thi học kì 1 Tiếng Anh 5 Global Success (Đề số 1), có bài nghe và lời giải", u: "https://loigiaihay.com/de-thi-hoc-ki-1-tieng-anh-5-global-success-de-so-1-a177636.html" },
+    { t: "Download.vn – Đề thi học kì 1 Tiếng Anh 5 (trả phí)", u: "https://download.vn/de-thi-hoc-ki-1-mon-tieng-anh-5-sach-ket-noi-tri-thuc-79087" },
+    { t: "Yopo.vn – Bộ 5 đề kiểm tra Tiếng Anh 5 Global Success, có file nghe (trả phí)", u: "https://yopo.vn/threads/bo-5-de-kiem-tra-mon-tieng-anh-lop-5-global-success-co-dap-an-file-nghe-nam-2025-2026-tang-kem-de-cuong-on-tap.184556/" },
     { t: "VietJack – Đề thi Học kì 1 Tiếng Anh lớp 5 Global Success", u: "https://vietjack.com/de-kiem-tra-lop-5/de-thi-tieng-anh-lop-5-hoc-ki-1-global-success.jsp" },
     { t: "VietJack – Đề thi Giữa kì 2 Tiếng Anh lớp 5 Global Success", u: "https://vietjack.com/de-kiem-tra-lop-5/de-thi-tieng-anh-lop-5-giua-ki-2-global-success.jsp" },
     { t: "VietJack – Đề thi Học kì 2 Tiếng Anh lớp 5 Global Success", u: "https://www.vietjack.com/de-kiem-tra-lop-5/de-thi-tieng-anh-lop-5-hoc-ki-2-global-success.jsp" },
@@ -413,3 +424,241 @@ window.TALK_TOPICS = {
     }
   ]
 };
+
+// Viết câu từ các từ gợi ý (chia động từ đúng thì) – u = Unit, c = gợi ý, a = các đáp án chấp nhận.
+window.CLUES = [
+ {
+  "u": 2,
+  "c": "She / live / in a flat / in Ha Noi.",
+  "a": [
+   "She lives in a flat in Ha Noi."
+  ]
+ },
+ {
+  "u": 2,
+  "c": "What / be / your address?",
+  "a": [
+   "What is your address?",
+   "What's your address?"
+  ]
+ },
+ {
+  "u": 3,
+  "c": "Akiko / be / from Japan.",
+  "a": [
+   "Akiko is from Japan."
+  ]
+ },
+ {
+  "u": 4,
+  "c": "My brother / often / surf / the Internet.",
+  "a": [
+   "My brother often surfs the Internet."
+  ]
+ },
+ {
+  "u": 4,
+  "c": "What / you / like / do / in your free time?",
+  "a": [
+   "What do you like doing in your free time?",
+   "What do you like to do in your free time?"
+  ]
+ },
+ {
+  "u": 5,
+  "c": "I / would like / be / a doctor / in the future.",
+  "a": [
+   "I would like to be a doctor in the future.",
+   "I'd like to be a doctor in the future."
+  ]
+ },
+ {
+  "u": 5,
+  "c": "Why / he / would like / be / a pilot?",
+  "a": [
+   "Why would he like to be a pilot?"
+  ]
+ },
+ {
+  "u": 6,
+  "c": "The library / be / on / the second floor.",
+  "a": [
+   "The library is on the second floor."
+  ]
+ },
+ {
+  "u": 7,
+  "c": "She / like / read / books / because / it / be / interesting.",
+  "a": [
+   "She likes reading books because it is interesting.",
+   "She likes reading books because it's interesting.",
+   "She likes to read books because it is interesting.",
+   "She likes to read books because it's interesting."
+  ]
+ },
+ {
+  "u": 8,
+  "c": "Whose / crayons / be / these?",
+  "a": [
+   "Whose crayons are these?"
+  ]
+ },
+ {
+  "u": 9,
+  "c": "Where / you / be / last weekend?",
+  "a": [
+   "Where were you last weekend?"
+  ]
+ },
+ {
+  "u": 9,
+  "c": "We / watch / the fish / at the aquarium / yesterday.",
+  "a": [
+   "We watched the fish at the aquarium yesterday."
+  ]
+ },
+ {
+  "u": 10,
+  "c": "My class / go / to Ba Na Hills / last month.",
+  "a": [
+   "My class went to Ba Na Hills last month."
+  ]
+ },
+ {
+  "u": 10,
+  "c": "you / plant / trees / on your school trip?",
+  "a": [
+   "Did you plant trees on your school trip?"
+  ]
+ },
+ {
+  "u": 11,
+  "c": "We / collect / seashells / on the beach / last summer.",
+  "a": [
+   "We collected seashells on the beach last summer."
+  ]
+ },
+ {
+  "u": 11,
+  "c": "What / you / do / in Nha Trang / last summer?",
+  "a": [
+   "What did you do in Nha Trang last summer?"
+  ]
+ },
+ {
+  "u": 12,
+  "c": "My family / make / banh chung / next Tet.",
+  "a": [
+   "My family will make banh chung next Tet."
+  ]
+ },
+ {
+  "u": 12,
+  "c": "you / watch / the fireworks / this Tet?",
+  "a": [
+   "Will you watch the fireworks this Tet?"
+  ]
+ },
+ {
+  "u": 13,
+  "c": "We / have / a party / on Children's Day / next week.",
+  "a": [
+   "We will have a party on Children's Day next week.",
+   "We'll have a party on Children's Day next week."
+  ]
+ },
+ {
+  "u": 14,
+  "c": "How often / she / do / yoga?",
+  "a": [
+   "How often does she do yoga?"
+  ]
+ },
+ {
+  "u": 14,
+  "c": "He / play / sports / three times a week.",
+  "a": [
+   "He plays sports three times a week."
+  ]
+ },
+ {
+  "u": 15,
+  "c": "You / should / drink / warm water.",
+  "a": [
+   "You should drink warm water."
+  ]
+ },
+ {
+  "u": 15,
+  "c": "What / be / the matter / with you?",
+  "a": [
+   "What is the matter with you?",
+   "What's the matter with you?"
+  ]
+ },
+ {
+  "u": 16,
+  "c": "It / be / cold / in winter.",
+  "a": [
+   "It is cold in winter.",
+   "It's cold in winter."
+  ]
+ },
+ {
+  "u": 16,
+  "c": "What / you / usually / wear / in summer?",
+  "a": [
+   "What do you usually wear in summer?"
+  ]
+ },
+ {
+  "u": 17,
+  "c": "The ant / work / hard / every day.",
+  "a": [
+   "The ant works hard every day."
+  ]
+ },
+ {
+  "u": 17,
+  "c": "The hare / run / fast / yesterday.",
+  "a": [
+   "The hare ran fast yesterday."
+  ]
+ },
+ {
+  "u": 18,
+  "c": "How / I / can / get / to the museum?",
+  "a": [
+   "How can I get to the museum?"
+  ]
+ },
+ {
+  "u": 18,
+  "c": "She / go / to school / on foot / every day.",
+  "a": [
+   "She goes to school on foot every day."
+  ]
+ },
+ {
+  "u": 19,
+  "c": "How far / it / be / from Ha Noi / to Hai Phong?",
+  "a": [
+   "How far is it from Ha Noi to Hai Phong?"
+  ]
+ },
+ {
+  "u": 20,
+  "c": "I / be going to / visit / Phong Nha Cave / this summer.",
+  "a": [
+   "I am going to visit Phong Nha Cave this summer.",
+   "I'm going to visit Phong Nha Cave this summer."
+  ]
+ },
+ {
+  "u": 20,
+  "c": "What / you / be going to / do / next summer?",
+  "a": [
+   "What are you going to do next summer?"
+  ]
+ }
+];

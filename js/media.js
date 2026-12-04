@@ -61,7 +61,10 @@ async function renderUnitAudio(u, box) {
     <div class="row between"><h2>🎧 Bài nghe gốc của sách</h2>
       <div class="row">${off ? `<a class="btn primary sm" href="${off}" target="_blank" rel="noopener">▶ Nghe bản chính thức (chọn Unit ${unitNo})</a>` : ""}
       <label class="btn sm">➕ Thêm file nghe<input type="file" accept="audio/*" multiple hidden id="ua-add"></label></div></div>
-    ${off ? `<p class="muted" style="margin:.3rem 0 0">Mở trình nghe của NXB Giáo dục trên hoclieu.vn (miễn phí, cần đăng nhập), chọn <b>Unit ${unitNo}</b> ở góc trên rồi bấm từng Track.</p>` : ""}
+    ${off ? `<p class="muted" style="margin:.3rem 0 0">Trình nghe chính thức của NXB Giáo dục (hoclieu.vn, miễn phí, cần đăng nhập). Chọn <b>Unit ${unitNo}</b> ở góc trên rồi bấm từng Track.</p>
+      <details class="embed" ${P().embedAudio ? "open" : ""}><summary>▶ Nghe ngay trong trang này</summary>
+        <iframe src="${off}" title="Audio chính thức Unit ${unitNo}" loading="lazy" allow="autoplay"></iframe>
+        <p class="muted" style="font-size:.85rem">Lần đầu, khung sẽ báo "Tài khoản chưa đăng nhập": bấm <b>Đăng nhập</b> ngay trong khung và đăng nhập tài khoản hoclieu.vn (chỉ cần làm một lần trên máy này). Nếu không đăng nhập được trong khung, dùng nút "Nghe bản chính thức" để mở ở tab mới.</p></details>` : ""}
     ${items.length ? `<div class="tracks">${items.map((a, i) => `<div class="track"><span class="tname">${esc(a.name)}</span>
         <audio controls preload="none" src="${a.url}"></audio>
         <select data-rate="${i}" title="Tốc độ"><option value="1">1×</option><option value="0.85">0,85×</option><option value="0.7">0,7×</option></select>
