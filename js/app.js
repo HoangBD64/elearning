@@ -191,6 +191,38 @@ function renderTopbar(page) {
     <span class="pill" title="Tổng số sao">⭐ ${totalStars(p.grade)}</span>
     <button class="avatar-btn" id="meBtn" title="Đổi người học"><span class="av">${p.avatar}</span><span class="nm">${esc(store.current)}</span></button>` : "";
   if (p) $("#meBtn").onclick = () => (location.hash = "#/who");
+  // Trang làm bài / làm đề: ẩn sidebar và dải chọn lớp để tập trung
+  document.body.classList.toggle("focus", !p || ["do", "exam", "practice-run", "mytest", "who", "new"].includes(page));
+  renderBand(); renderSide(page, location.hash.split("/")[2]);
+}
+
+function renderBand() {
+  const p = P(); const band = $("#band");
+  if (!p) { band.innerHTML = ""; return; }
+  band.innerHTML = `<div class="band-in"><span class="band-label">Chọn lớp</span>
+    ${Object.keys(G).map((n) => `<button class="gtab ${+n === p.grade ? "on" : ""}" data-band-g="${n}">${G[n].name}</button>`).join("")}
+    <span class="band-book">📘 ${esc(G[p.grade].book)}</span></div>`;
+  $$("[data-band-g]").forEach((b) => (b.onclick = () => {
+    p.grade = +b.dataset.bandG; save();
+    if (/^#\/(unit|do)\//.test(location.hash)) location.hash = "#/"; else render();
+  }));
+}
+
+function renderSide(page, arg) {
+  const p = P(); const side = $("#side");
+  if (!p) { side.innerHTML = ""; return; }
+  const g = p.grade;
+  const item = (href, icon, label, on, cls = "") => `<a class="side-item ${cls} ${on ? "on" : ""}" href="${href}">${icon ? `<span class="si">${icon}</span>` : ""}<span>${label}</span></a>`;
+  const inExams = ["exams", "practice", "mytests", "mytest-edit"].includes(page);
+  side.innerHTML = `<div class="seg"><a href="#/" class="${inExams ? "" : "on"}">Bài học</a><a href="#/exams" class="${inExams ? "on" : ""}">Kiểm tra</a></div>
+    ${item("#/", "📘", `Tiếng Anh ${g} – Global Success`, page === "")}
+    ${unitsOf(g).map((u, i) => item(`#/unit/${u.id}`, "", `Unit ${i + 1}. ${esc(u.title)}`, page === "unit" && arg === u.id, "sub" + (us(u.id).stars ? " done" : ""))).join("")}
+    <div class="side-sep"></div>
+    ${item("#/review", "🔁", "Ôn tập", page === "review")}
+    ${item("#/exams", "📝", "Kiểm tra định kì", page === "exams")}
+    ${item("#/practice", "🎯", "Luyện từng dạng bài", page === "practice")}
+    ${item("#/mytests", "📂", "Đề của tôi", ["mytests", "mytest-edit"].includes(page))}
+    ${item("#/progress", "📊", "Tiến độ", page === "progress")}`;
 }
 
 // ================= Trang chủ =================
@@ -212,7 +244,7 @@ function viewHome() {
       <div class="hero-icon">${next.icon}</div>
     </section>
     ${due ? `<div class="card banner"><div class="row"><span class="big-emoji">🔁</span><div><b>${due} từ cần ôn lại hôm nay</b><div class="muted">Ôn đúng lúc giúp nhớ lâu hơn!</div></div></div><a class="btn green" href="#/review">Ôn ngay</a></div>` : ""}
-    <div class="row between mt"><div><h2>Các Unit – ${G[g].name}</h2><div class="muted" style="font-weight:700">📘 Theo sách ${esc(G[g].book)}</div></div><span class="muted">⭐ ${totalStars(g)}/${units.length * 3}</span></div>
+    <div class="row between mt"><div><h2 class="sec-title">Bài học SGK – ${G[g].name}</h2><div class="muted" style="font-weight:700">📘 Theo sách ${esc(G[g].book)}</div></div><span class="muted">⭐ ${totalStars(g)}/${units.length * 3}</span></div>
     <div class="units">
       ${units.map((u, i) => {
         const s = us(u.id); const steps = STEPS[g];
@@ -221,6 +253,7 @@ function viewHome() {
           <span class="unit-icon">${u.icon}</span>
           <b>${esc(u.title)}</b><small>${esc(u.vi)}</small>
           <span class="foot">${starsHtml(s.stars)}<span class="dots">${steps.map((st) => `<i class="${s.steps[st.k] ? "on" : ""}"></i>`).join("")}</span></span>
+          <span class="status ${s.stars ? "st-done" : Object.keys(s.steps).length ? "st-doing" : ""}">${s.stars ? "Đã hoàn thành" : Object.keys(s.steps).length ? "Đang học" : "Chưa học"}</span>
         </a>`;
       }).join("")}
     </div>`;

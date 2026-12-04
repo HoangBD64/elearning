@@ -46,6 +46,7 @@ Nguồn cấu trúc: bảng "Cấu trúc đề" trong Ngân hàng đề kiểm t
 - **Phát âm**: máy đọc mẫu (có chế độ đọc chậm) và chấm giọng nói. Phần chấm cần Chrome/Edge và trang phải mở qua https hoặc localhost.
 - **Tiến độ**: chuỗi ngày học, lịch 28 ngày, kết quả từng bài, sao lưu và nhập lại bằng file JSON.
 - Có âm báo đúng/sai và pháo giấy khi được nhiều sao. Dùng tốt trên điện thoại, có thanh menu ở dưới.
+- **Giao diện theo phong cách hoclieu.vn**: màu xanh `#4F83FC` và cam `#EC8312`, font Inter và Quicksand, header có tab, dải chọn lớp màu xanh nhạt, sidebar danh sách Unit, thẻ Unit dạng "thẻ sách" có dòng trạng thái. Trang làm đề có bảng "Cấu trúc đề" và "Bảng câu hỏi" ở bên phải. Chỉ lấy phong cách, không dùng logo hay tên của hoclieu.vn.
 
 ## Chạy trên máy
 ```bash

@@ -575,11 +575,27 @@ function runExam(meta, ex) {
   }
 
   let num = 0, partNo = 0;
+  const flat = ex.sections.flatMap((s) => s.parts.flatMap((p) => p.items));
+  const allPts = ex.sections.reduce((a, s) => a + s.points, 0);
+  const ptsOf = (list) => list.reduce((a, it) => a + (it.pts || 1), 0);
+  const panel = `<aside class="exam-panel card">
+    <div class="ptabs"><button class="on" data-ptab="st">Cấu trúc đề</button><button data-ptab="qs">Bảng câu hỏi</button></div>
+    <div data-pane="st"><table class="struct"><tr><th>Mục/Phần</th><th>Số câu</th><th>Điểm</th></tr>
+      ${ex.sections.map((s) => {
+        const sp = ptsOf(s.parts.flatMap((p) => p.items)); const k = (s.points * 10) / allPts;
+        return `<tr class="sec"><td>${esc(s.skill.toUpperCase())}</td><td>${s.parts.reduce((a, p) => a + p.items.length, 0)}</td><td>${fmtPts(k)}</td></tr>`
+          + (s.parts.length > 1 ? s.parts.map((p, j) => `<tr><td class="sub">Task ${j + 1}</td><td>${p.items.length}</td><td>${fmtPts((k * ptsOf(p.items)) / sp)}</td></tr>`).join("") : "");
+      }).join("")}
+      <tr class="tot"><td>TỔNG</td><td>${total}</td><td>10</td></tr></table>
+      ${meta.time ? `<div class="ptime">Thời gian làm bài <b>⏱ ${meta.time} phút</b></div>` : ""}</div>
+    <div data-pane="qs" hidden><div class="qgrid">${flat.map((it) => `<button data-goto="${it.idx}">${it.idx + 1}</button>`).join("")}</div>
+      <div class="muted" style="font-size:.8rem;margin-top:.5rem">Ô xanh: đã trả lời. Bấm số để đến câu đó.</div></div>
+    <button class="btn green block mt" id="submitSide">Nộp bài</button></aside>`;
   app.innerHTML = `
     <div class="exam-bar"><a class="x" href="${meta.back}" title="Thoát">✕</a><b>${esc(meta.title)}</b>
       <span class="spacer"></span><span class="pill" id="answered">0/${total}</span>${deadline ? `<span class="pill timer" id="timer">⏱ --:--</span>` : ""}
       <button class="btn green sm" id="submitTop">Nộp bài</button></div>
-    <div class="exam">
+    <div class="exam-wrap"><div class="exam">
       ${ex.sections.map((s) => `<section class="ex-sec">${meta.practice ? "" : `<h2>${s.skill.toUpperCase()} <span class="muted">(${fmtPts(s.points)} points)</span></h2>`}
         ${s.parts.map((p) => `<div class="card ex-part"><h3>Part ${++partNo}. ${esc(p.title)}</h3>${meta.practice ? `<div class="muted vi-instr">${esc(p.vi)}</div>` : ""}
           ${p.passage ? `<div class="passage">${esc(p.passage)}</div>` : ""}
@@ -589,11 +605,20 @@ function runExam(meta, ex) {
           ${p.items.map((it) => `<div class="ex-item" id="it${it.idx}">${itemHtml(it, ++num)}</div>`).join("")}
         </div>`).join("")}</section>`).join("")}
       <div class="row center mt"><button class="btn green big" id="submitBottom">Nộp bài ✓</button></div>
-    </div>`;
+    </div>${panel}</div>`;
 
   const items = ex.sections.flatMap((s) => s.parts.flatMap((p) => p.items));
   const byIdx = (i) => items[+i];
-  const updateCount = () => { $("#answered").textContent = `${items.filter((it) => ans[it.idx] !== undefined && ans[it.idx] !== "").length}/${total}`; };
+  const done = (i) => ans[i] !== undefined && ans[i] !== "";
+  const updateCount = () => {
+    $("#answered").textContent = `${items.filter((it) => done(it.idx)).length}/${total}`;
+    $$("[data-goto]").forEach((b) => b.classList.toggle("ans", done(b.dataset.goto)));
+  };
+  $$("[data-ptab]").forEach((b) => (b.onclick = () => {
+    $$("[data-ptab]").forEach((x) => x.classList.toggle("on", x === b));
+    $$("[data-pane]").forEach((x) => (x.hidden = x.dataset.pane !== b.dataset.ptab));
+  }));
+  $$("[data-goto]").forEach((b) => (b.onclick = () => $("#it" + b.dataset.goto).scrollIntoView({ behavior: "smooth", block: "center" })));
 
   $$("[data-play]").forEach((b) => (b.onclick = () => {
     const i = b.dataset.play; plays[i] = plays[i] || 0;
@@ -700,6 +725,7 @@ function runExam(meta, ex) {
   }
   $("#submitTop").onclick = () => submit(false);
   $("#submitBottom").onclick = () => submit(false);
+  $("#submitSide").onclick = () => submit(false);
 }
 
 function showResult(meta, ex, ans, res, used) {
