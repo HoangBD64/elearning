@@ -45,6 +45,8 @@ const blobToDataUrl = (b) => new Promise((res) => { const fr = new FileReader();
 const dataUrlToBlob = async (d) => (await fetch(d)).blob();
 
 // ================= A. File nghe gốc của sách theo Unit =================
+// Trình nghe chính thức của NXB trên hoclieu.vn (miễn phí, cần đăng nhập), chọn Unit trong trang đó
+const OFFICIAL_AUDIO = { 1: "https://hoclieu.vn/hop-phan-bo-tro/audio-bank/1", 5: "https://hoclieu.vn/hop-phan-bo-tro/audio-bank/192" };
 const OFFICIAL_SOURCES = [
   { t: "Hoclieu.vn – học liệu điện tử bộ sách Tiếng Anh Global Success", u: "https://hoclieu.vn/" },
   { t: "Hành trang số – NXB Giáo dục Việt Nam", u: "https://hanhtrangso.nxbgd.vn/" }
@@ -54,9 +56,12 @@ async function renderUnitAudio(u, box) {
   let list = [];
   try { list = (await idbGet("unitAudio", u.id)) || []; } catch (e) { box.innerHTML = ""; return; }
   const items = await Promise.all(list.map(async (a) => ({ ...a, url: await blobUrl(a.id) })));
+  const f = findUnit(u.id); const unitNo = f.idx + 1; const off = OFFICIAL_AUDIO[f.g];
   box.innerHTML = `<div class="card audio-card">
     <div class="row between"><h2>🎧 Bài nghe gốc của sách</h2>
-      <label class="btn sm">➕ Thêm file nghe<input type="file" accept="audio/*" multiple hidden id="ua-add"></label></div>
+      <div class="row">${off ? `<a class="btn primary sm" href="${off}" target="_blank" rel="noopener">▶ Nghe bản chính thức (chọn Unit ${unitNo})</a>` : ""}
+      <label class="btn sm">➕ Thêm file nghe<input type="file" accept="audio/*" multiple hidden id="ua-add"></label></div></div>
+    ${off ? `<p class="muted" style="margin:.3rem 0 0">Mở trình nghe của NXB Giáo dục trên hoclieu.vn (miễn phí, cần đăng nhập), chọn <b>Unit ${unitNo}</b> ở góc trên rồi bấm từng Track.</p>` : ""}
     ${items.length ? `<div class="tracks">${items.map((a, i) => `<div class="track"><span class="tname">${esc(a.name)}</span>
         <audio controls preload="none" src="${a.url}"></audio>
         <select data-rate="${i}" title="Tốc độ"><option value="1">1×</option><option value="0.85">0,85×</option><option value="0.7">0,7×</option></select>

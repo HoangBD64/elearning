@@ -21,11 +21,11 @@ window.EXAMS = {
     { id: "g1-cn", name: "Ôn tập cả năm", from: 1, to: 16, time: 35, versions: 20 }
   ],
   5: [
-    { id: "g5-gk1", name: "Kiểm tra giữa học kì I", from: 1, to: 5, time: 40, versions: 20 },
-    { id: "g5-ck1", name: "Kiểm tra cuối học kì I", from: 1, to: 10, time: 40, versions: 20 },
-    { id: "g5-gk2", name: "Kiểm tra giữa học kì II", from: 11, to: 15, time: 40, versions: 20 },
-    { id: "g5-ck2", name: "Kiểm tra cuối học kì II", from: 11, to: 20, time: 40, versions: 20 },
-    { id: "g5-cn", name: "Ôn tập cả năm", from: 1, to: 20, time: 40, versions: 20, texts: ["g5-ck1", "g5-ck2"] }
+    { id: "g5-gk1", name: "Kiểm tra giữa học kì I", from: 1, to: 5, time: 35, versions: 20 },
+    { id: "g5-ck1", name: "Kiểm tra cuối học kì I", from: 1, to: 10, time: 35, versions: 20 },
+    { id: "g5-gk2", name: "Kiểm tra giữa học kì II", from: 11, to: 15, time: 35, versions: 20 },
+    { id: "g5-ck2", name: "Kiểm tra cuối học kì II", from: 11, to: 20, time: 35, versions: 20 },
+    { id: "g5-cn", name: "Ôn tập cả năm", from: 1, to: 20, time: 35, versions: 20, texts: ["g5-ck1", "g5-ck2"] }
   ]
 };
 
@@ -217,6 +217,8 @@ window.INTERVIEW = {
 // Link tới các bộ đề trên mạng (mở trang gốc; nội dung thuộc về các trang đó).
 window.REF_LINKS = {
   1: [
+    { t: "⭐ Ngân hàng đề kiểm tra chính thức – hoclieu.vn (NXB Giáo dục, cần đăng nhập)", u: "https://hoclieu.vn/test-bank?grade=1&subject=english" },
+    { t: "⭐ Đề kiểm tra minh họa chính thức – thư mục Google Drive của Học liệu", u: "https://drive.google.com/drive/folders/1EWJO4rwaHktsHoI8GLdpTw1sNmkvBXZF" },
     { t: "VietJack – 50 đề thi Tiếng Anh lớp 1 Global Success (có đáp án)", u: "https://vietjack.com/de-kiem-tra-lop-1/bo-de-thi-tieng-anh-lop-1-ket-noi.jsp" },
     { t: "VietJack Khoá học – Đề thi trắc nghiệm Tiếng Anh 1 Global Success", u: "https://khoahoc.vietjack.com/trac-nghiem/lop-1/mon-tieng-anh?type=test&book=6" },
     { t: "Tiếng Anh Global Success – đề kiểm tra lớp 1 (có file nghe, ma trận)", u: "https://tienganhglobalsuccess.net/tai-lieu/de-thi-tieng-anh-1-global-success/" },
@@ -225,6 +227,8 @@ window.REF_LINKS = {
     { t: "HoaTieu – Đề thi học kì 2 Tiếng Anh lớp 1", u: "https://hoatieu.vn/de-thi-hoc-ki-2-tieng-anh-1-225162" }
   ],
   5: [
+    { t: "⭐ Ngân hàng đề kiểm tra chính thức – hoclieu.vn (NXB Giáo dục, cần đăng nhập)", u: "https://hoclieu.vn/test-bank?grade=5&subject=english" },
+    { t: "⭐ Đề kiểm tra minh họa chính thức – thư mục Google Drive của Học liệu", u: "https://drive.google.com/drive/folders/1YrNh3NnFLNbzzPciOGpckDexRTDqNRex" },
     { t: "VietJack – Đề thi Học kì 1 Tiếng Anh lớp 5 Global Success", u: "https://vietjack.com/de-kiem-tra-lop-5/de-thi-tieng-anh-lop-5-hoc-ki-1-global-success.jsp" },
     { t: "VietJack – Đề thi Giữa kì 2 Tiếng Anh lớp 5 Global Success", u: "https://vietjack.com/de-kiem-tra-lop-5/de-thi-tieng-anh-lop-5-giua-ki-2-global-success.jsp" },
     { t: "VietJack – Đề thi Học kì 2 Tiếng Anh lớp 5 Global Success", u: "https://www.vietjack.com/de-kiem-tra-lop-5/de-thi-tieng-anh-lop-5-hoc-ki-2-global-success.jsp" },
@@ -234,5 +238,178 @@ window.REF_LINKS = {
     { t: "Onthi.app – Đề thi Tiếng Anh lớp 5 học kì 1 (làm online)", u: "https://onthi.app/de-thi/tieng-anh-lop-5-cuoi-ki-1" },
     { t: "Onthi.app – Đề thi Tiếng Anh lớp 5 học kì 2 (làm online)", u: "https://onthi.app/de-thi/tieng-anh-lop-5-cuoi-nam" },
     { t: "HoaTieu – Đề thi cuối kì 2 Tiếng Anh 5 Global Success", u: "https://hoatieu.vn/de-thi-cuoi-ki-2-tieng-anh-5-global-success-249206" }
+  ]
+};
+
+// Viết đoạn văn 30-40 từ (WRITING Task 2, 4 điểm) và nói theo chủ đề (SPEAKING Task 3, 4 điểm) – soạn mới theo chủ đề từng kì.
+window.WRITE_TASKS = {
+  "g5-gk1": [
+    {
+      "topic": "Write a paragraph of 30-40 words about your best friend. Use the ideas below.",
+      "ideas": [
+        "What's his/her name? Which class is he/she in?",
+        "Where is he/she from? What is he/she like?",
+        "What does he/she like doing in his/her free time?",
+        "What would he/she like to be in the future?"
+      ],
+      "model": "My best friend is Mai. She is in class 5A. She is from Ha Noi. She is friendly and clever. In her free time, she likes reading books. She would like to be a teacher because she loves children."
+    },
+    {
+      "topic": "Write a paragraph of 30-40 words about your free time. Use the ideas below.",
+      "ideas": [
+        "What do you like doing in your free time?",
+        "How often do you do it?",
+        "Who do you do it with?",
+        "Why do you like it?"
+      ],
+      "model": "In my free time, I like playing the violin. I usually play it after dinner. I sometimes play it with my brother. I like it because it is fun and it makes me happy."
+    }
+  ],
+  "g5-ck1": [
+    {
+      "topic": "Write a paragraph of 30-40 words about your school. Use the ideas below.",
+      "ideas": [
+        "Where is your school?",
+        "How many floors does it have?",
+        "Where is your classroom?",
+        "What is your favourite school activity? Why?"
+      ],
+      "model": "My school is in Ha Noi. It has three floors. My classroom is on the second floor. My favourite school activity is doing projects because it is good for group work. I love my school."
+    },
+    {
+      "topic": "Write a paragraph of 30-40 words about your last school trip. Use the ideas below.",
+      "ideas": [
+        "Where did you go?",
+        "How did you get there?",
+        "What did you do there?",
+        "Was it fun?"
+      ],
+      "model": "Last month, my class went on a school trip to Hoan Kiem Lake. We went there by bus. We walked around the lake and visited the buildings. We played games, too. It was really fun."
+    }
+  ],
+  "g5-gk2": [
+    {
+      "topic": "Write a paragraph of 30-40 words about your last summer holiday. Use the ideas below.",
+      "ideas": [
+        "Where did you go? Who did you go with?",
+        "What did you do there?",
+        "What did you eat or buy?",
+        "How did you feel?"
+      ],
+      "model": "Last summer, I went to Nha Trang with my family. We walked on the beach and collected seashells. We ate seafood and bought souvenirs. We took a boat trip around the bay. It was great!"
+    },
+    {
+      "topic": "Write a paragraph of 30-40 words about how you stay healthy. Use the ideas below.",
+      "ideas": [
+        "What do you do in the morning?",
+        "What do you eat and drink?",
+        "How often do you play sports?",
+        "What shouldn't you do?"
+      ],
+      "model": "I want to stay healthy. I do morning exercise every day. I eat vegetables and drink fresh juice. I play badminton three times a week. I don't eat too many sweets."
+    }
+  ],
+  "g5-ck2": [
+    {
+      "topic": "Write a short letter (about 30-40 words) to your friend about your plan for this summer.",
+      "ideas": [
+        "Where are you going to go?",
+        "How are you going to get there?",
+        "What are you going to do there?"
+      ],
+      "model": "Dear Tom, This summer, I'm going to go to Phu Quoc Island with my family. We are going to go there by plane. I'm going to practise swimming and visit an eco-farm. Best wishes, Nam"
+    },
+    {
+      "topic": "Write a paragraph of 30-40 words about your favourite season. Use the ideas below.",
+      "ideas": [
+        "What is your favourite season?",
+        "How's the weather?",
+        "What do you usually wear?",
+        "What do you often do?"
+      ],
+      "model": "My favourite season is autumn. The weather is cool and sunny. I usually wear a jumper and jeans. I often ride a bike in the park with my friends. I love autumn very much."
+    }
+  ]
+};
+window.TALK_TOPICS = {
+  "g5-gk1": [
+    {
+      "topic": "Talk about your future job.",
+      "ideas": [
+        "What would you like to be?",
+        "Why?",
+        "Where would you like to work?"
+      ],
+      "model": "I'd like to be a teacher because I'd like to teach children. I'd like to work in a primary school."
+    },
+    {
+      "topic": "Talk about yourself.",
+      "ideas": [
+        "Your name, class and address",
+        "Your favourite subject or animal",
+        "What you do in your free time"
+      ],
+      "model": "My name is Nam. I'm in class 5A. I live in a flat in Ha Noi. My favourite animal is the dolphin. In my free time, I play table tennis."
+    }
+  ],
+  "g5-ck1": [
+    {
+      "topic": "Talk about your favourite school activity.",
+      "ideas": [
+        "What is it?",
+        "When do you do it?",
+        "Why do you like it?"
+      ],
+      "model": "My favourite school activity is reading books. I read books in the library at break time. I like it because it is interesting and useful."
+    },
+    {
+      "topic": "Talk about your last weekend.",
+      "ideas": [
+        "Where were you?",
+        "What did you do?",
+        "Was it fun?"
+      ],
+      "model": "Last weekend, I was at the aquarium with my family. We watched the fish and listened to music. It was really fun."
+    }
+  ],
+  "g5-gk2": [
+    {
+      "topic": "Talk about your Tet holiday.",
+      "ideas": [
+        "What will you do before Tet?",
+        "What will you eat?",
+        "What will you do on New Year's Eve?"
+      ],
+      "model": "Before Tet, I will decorate the house with my family. We will make banh chung. On New Year's Eve, we will watch the fireworks show."
+    },
+    {
+      "topic": "Talk about how you stay healthy.",
+      "ideas": [
+        "What do you do every day?",
+        "What do you eat?",
+        "How often do you play sports?"
+      ],
+      "model": "I do morning exercise every day. I eat vegetables and fruit. I play sports three times a week."
+    }
+  ],
+  "g5-ck2": [
+    {
+      "topic": "Talk about your plan for this summer.",
+      "ideas": [
+        "Where are you going to go?",
+        "How are you going to get there?",
+        "What are you going to do?"
+      ],
+      "model": "This summer, I'm going to go to Ha Long Bay. I'm going to go there by coach. I'm going to take a boat trip and swim in the sea."
+    },
+    {
+      "topic": "Talk about a place of interest in Viet Nam.",
+      "ideas": [
+        "What is it?",
+        "Where is it?",
+        "What do you think of it?"
+      ],
+      "model": "I want to talk about Hoan Kiem Lake. It is in Ha Noi. I think it is beautiful and peaceful."
+    }
   ]
 };

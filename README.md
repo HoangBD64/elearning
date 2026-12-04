@@ -14,20 +14,21 @@ Bản trực tuyến: https://hoangbd64.github.io/elearning/
 Tên Unit và từ vựng lấy theo sách. **Mẫu câu đi theo đúng khung câu của sách**: Lớp 1 theo phần *Let's talk* của từng Unit (vd "I have a ___.", "Touch your ___."), Lớp 5 theo cấu trúc ngữ pháp của từng Unit (vd Unit 16 "How's the weather in ___?", Unit 20 "be going to"). Câu ví dụ và câu hỏi ngữ pháp là tự đặt bằng từ vựng của Unit, không chép hội thoại của sách. Chữ cái của mỗi Unit Lớp 1 được suy ra từ từ vựng của Unit đó.
 
 ## Kiểm tra định kì (mục 📝 Kiểm tra)
-Mỗi lớp có 5 kì (Giữa HK I, Cuối HK I, Giữa HK II, Cuối HK II, Ôn tập cả năm), **mỗi kì 20 đề**. Đề dùng đúng hình thức đề thật: hướng dẫn bằng tiếng Anh, không gợi ý tiếng Việt, không gợi ý chữ cái.
+Mỗi lớp có 5 kì (Giữa HK I, Cuối HK I, Giữa HK II, Cuối HK II, Ôn tập cả năm). Mỗi kì có **20 đề viết (35 phút)** và **20 đề nói (10 phút)**. Cấu trúc theo **ma trận đề chính thức của NXB Giáo dục** (Ngân hàng đề trên hoclieu.vn). Đề chỉ có hướng dẫn bằng tiếng Anh, không gợi ý thêm.
 
-| Lớp | Cấu trúc đề | Thời gian |
+| Lớp | Bài viết (35 phút) | Bài nói (10 phút) |
 |---|---|---|
-| **Lớp 1** (20 câu) | **Listening** 4đ: Listen and tick A or B · Listen and circle — **Reading & Writing** 4đ: Look and match · Look and write the missing letter — **Speaking** 2đ: giáo viên hỏi, học sinh trả lời | 35 phút |
-| **Lớp 5** (37 câu) | **Listening** 2,5đ: Listen to the sounds and circle · Listen and tick the correct picture · Listen and complete · Listen and tick True/False — **Reading** 2,5đ: Odd one out · Choose the correct answer · Read and match · Read the passage and tick True/False — **Writing** 2,5đ: Read and complete (thừa 1 từ) · Look and write · Reorder the words — **Speaking** 2,5đ: Getting to know each other · Talking about the topic | 40 phút |
+| **Lớp 1** | 25 câu. **Listening** (64%): Listen and number · Listen and choose the correct answers · Listen and decide True/False · Listen and choose the correct answers (4 câu mỗi phần). **Reading and Writing** (36%): Read and match · Read and choose the correct answers · Read and rewrite the words (3 câu mỗi phần) | 5 câu: Look at the pictures and answer the questions (3) · Answer the questions (2) |
+| **Lớp 5** | 27 câu, 30 điểm quy về thang 10. **Word stress** 3đ: Listen and choose the odd one out. **Listening** 9đ: Listen and number (4) · Listen and choose the correct pictures (3) · Listen and complete (2). **Reading** 9đ: Read and choose True/False (4) · Read and choose the best answers (5). **Writing** 9đ: Rearrange the words (5) · Write a paragraph 30–40 words (4đ) | 9 câu: Answer the questions (5 × 0,6đ) · Look and answer the questions (3 × 1đ) · Talk about a topic (4đ) |
 
 - **Nghe**: hội thoại hai người, mỗi người một giọng (giọng nữ hỏi, giọng nam trả lời). Mỗi lần bấm nghe được đọc 2 lần, tối đa 2 lần bấm.
 - **Nói**: giáo viên (giọng máy) hỏi, học sinh trả lời qua micro. Người lớn có thể mở mục "Người chấm" để xem câu hỏi, câu trả lời mẫu và chấm Đạt/Chưa đạt.
+- **Viết đoạn văn / nói theo chủ đề** (4 điểm): máy chỉ chấm sơ bộ theo độ dài (tối đa 3 điểm). Người lớn đọc hoặc nghe bài mẫu trong mục "Người chấm" rồi chọn điểm 0–4.
 - **Điểm**: thang 10, làm tròn số nguyên, không cho điểm 0 (Thông tư 27/2020/TT-BGDĐT). Sau khi nộp được xem lại từng câu kèm đáp án. Từ làm sai được đưa vào Ôn tập.
 - **Luyện từng dạng bài** (🎯): mỗi dạng bài ở trên đều luyện riêng được, ôn từ Unit 1 đến Unit tự chọn, mỗi lần ra bộ câu hỏi mới, có giải thích bằng tiếng Việt.
 - **Đề tham khảo trên mạng**: trang Kiểm tra có danh sách link tới các bộ đề trên VietJack, VUS, LoiGiaiHay, HoaTieu, Onthi.app… (mở trang gốc).
 
-Nguồn cấu trúc: các đề mẫu Global Success đang lưu hành và ma trận đề trên các trang tài liệu. Bộ GD&ĐT không ban hành đề chung cho tiểu học, mỗi trường tự ra đề theo ma trận riêng, và hiện chưa tìm thấy đề công khai của các trường tiểu học Hà Nội. Câu hỏi, bài đọc và hội thoại trong web đều là nội dung tự soạn từ từ vựng và mẫu câu của sách, không sao chép từ đề có sẵn.
+Nguồn cấu trúc: bảng "Cấu trúc đề" trong Ngân hàng đề kiểm tra của NXB Giáo dục trên hoclieu.vn (Lớp 1 và Lớp 5, giữa kì và cuối kì). Mỗi trường vẫn có thể ra đề theo ma trận riêng. Câu hỏi, bài đọc, hội thoại và đề viết/nói trong web đều là nội dung tự soạn từ từ vựng và mẫu câu của sách, không sao chép từ đề có sẵn. Muốn làm đúng đề chính thức thì mở các link ⭐ trong trang Kiểm tra.
 
 ## Tài liệu thật của bạn (chỉ lưu trên máy, không đưa lên GitHub)
 - **🎧 Bài nghe gốc của sách** (trong mỗi Unit): file nghe chính thức của sách Global Success có trên [hoclieu.vn](https://hoclieu.vn/) và [Hành trang số](https://hanhtrangso.nxbgd.vn/) của NXB Giáo dục. Đăng nhập rồi kích hoạt bằng **mã cào in ở bìa sau sách giáo khoa**. Tải file nghe về, bấm "Thêm file nghe" trong Unit tương ứng là bé nghe ngay trong bài học, chỉnh được tốc độ 1× / 0,85× / 0,7×.

@@ -398,3 +398,8 @@ textarea#f-key { width: 100%; padding: .8rem; border: 2px solid var(--line); bor
 .mt-sheet .ex-opts.letters, .mt-sheet .ex-opts.tf { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: .35rem; min-width: 0; }
 .mt-sheet .ex-opt { padding: .4rem .3rem; justify-content: center; }
 .mt-sheet .sheet-row.r-ok, .mt-sheet .sheet-row.r-bad { flex-wrap: wrap; }
+/* Đề theo ma trận chính thức */
+ul.ideas { margin: .2rem 0 .6rem; padding-left: 1.3rem; font-weight: 700; color: var(--muted); }
+.match-box.pics { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
+.match-box.pics > div { display: flex; align-items: center; gap: .4rem; }
+textarea.para { width: 100%; padding: .8rem; border: 2px solid var(--line); border-radius: 14px; font: 600 1.05rem/1.6 inherit; margin-top: .5rem; }
