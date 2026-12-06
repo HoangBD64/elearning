@@ -26,6 +26,7 @@ Mỗi lớp có 5 kì (Giữa HK I, Cuối HK I, Giữa HK II, Cuối HK II, Ôn
 - **Viết đoạn văn / nói theo chủ đề** (4 điểm): máy chỉ chấm sơ bộ theo độ dài (tối đa 3 điểm). Người lớn đọc hoặc nghe bài mẫu trong mục "Người chấm" rồi chọn điểm 0–4.
 - **Điểm**: thang 10, làm tròn số nguyên, không cho điểm 0 (Thông tư 27/2020/TT-BGDĐT). Sau khi nộp được xem lại từng câu kèm đáp án. Từ làm sai được đưa vào Ôn tập.
 - **Luyện từng dạng bài** (🎯): mỗi dạng bài ở trên đều luyện riêng được, ôn từ Unit 1 đến Unit tự chọn, mỗi lần ra bộ câu hỏi mới, có giải thích bằng tiếng Việt.
+- **🔥 Luyện nâng cao (Lớp 5)** (trong mục 🎯): các dạng hay gặp trong phiếu bài tập và bài kiểm tra trên lớp, khó hơn đề định kì. Gồm phát âm phần gạch chân (43 câu), ngữ pháp có bẫy như to V / V-ing, by + V-ing, each other (thêm 101 câu), tìm và sửa lỗi sai A–D (61 câu), điền từ vào hội thoại không cho sẵn từ (20 bài), đọc rồi trả lời bằng câu đầy đủ (10 bài). Có thêm **Đề tổng hợp nâng cao** 32 câu, giống phiếu kiểm tra theo Unit. Nội dung nằm trong `js/advanced.js`.
 - **Đề tham khảo trên mạng**: trang Kiểm tra có danh sách link tới các bộ đề trên VietJack, VUS, LoiGiaiHay, HoaTieu, Onthi.app… (mở trang gốc).
 
 Nguồn cấu trúc: bảng "Cấu trúc đề" trong Ngân hàng đề kiểm tra của NXB Giáo dục trên hoclieu.vn (Lớp 1 và Lớp 5, giữa kì và cuối kì). Mỗi trường vẫn có thể ra đề theo ma trận riêng. Câu hỏi, bài đọc, hội thoại và đề viết/nói trong web đều là nội dung tự soạn từ từ vựng và mẫu câu của sách, không sao chép từ đề có sẵn. Muốn làm đúng đề chính thức thì mở các link ⭐ trong trang Kiểm tra.
