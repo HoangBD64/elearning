@@ -26,6 +26,13 @@ window.EXAMS = {
     { id: "g5-gk2", name: "Kiểm tra giữa học kì II", from: 11, to: 15, time: 35, versions: 20 },
     { id: "g5-ck2", name: "Kiểm tra cuối học kì II", from: 11, to: 20, time: 35, versions: 20 },
     { id: "g5-cn", name: "Ôn tập cả năm", from: 1, to: 20, time: 35, versions: 20, texts: ["g5-ck1", "g5-ck2"] }
+  ],
+  8: [
+    { id: "g8-gk1", name: "Kiểm tra giữa học kì I", from: 1, to: 3, time: 60, versions: 20 },
+    { id: "g8-ck1", name: "Kiểm tra cuối học kì I", from: 1, to: 6, time: 60, versions: 20 },
+    { id: "g8-gk2", name: "Kiểm tra giữa học kì II", from: 7, to: 9, time: 60, versions: 20 },
+    { id: "g8-ck2", name: "Kiểm tra cuối học kì II", from: 7, to: 12, time: 60, versions: 20 },
+    { id: "g8-cn", name: "Ôn tập cả năm", from: 1, to: 12, time: 60, versions: 20, texts: ["g8-ck1", "g8-ck2"] }
   ]
 };
 
@@ -158,6 +165,102 @@ window.EXAM_TEXTS = {
       {"text": "In {1}, it's very cold. I wear a {2} and {3}. In autumn, the weather is {4}.", "bank": ["winter", "jumper", "jeans", "cool", "summer"], "answers": ["winter", "jumper", "jeans", "cool"]},
       {"text": "The tortoise and the hare had a race. The hare can run {1}, but it stopped to sleep. The tortoise is slow, but it works {2}. In the end, the {3} won. What do you think {4} the hare?", "bank": ["fast", "hard", "tortoise", "of", "dwarfs"], "answers": ["fast", "hard", "tortoise", "of"]}
     ]
+  },
+  "g8-gk1": {
+    reading: [
+      { text: "Minh is an eighth-grade student who lives in a peaceful village. After finishing his homework, he adores cycling along the river with his friends. During the harvest, he helps his parents dry rice and pick oranges in the orchard. Although school exams sometimes give him pressure, joining the school football club helps him relax.",
+        items: [
+          { s: "Minh lives in a noisy city.", a: false },
+          { s: "He enjoys cycling with his friends after homework.", a: true },
+          { s: "He helps his parents pick fruit during the harvest.", a: true },
+          { s: "He never feels pressure from school exams.", a: false }
+        ] },
+      { text: "Linh is keen on doing origami and knitting in her leisure time. She detests spending hours scrolling through social media because notifications distract her from studying. Last month, she joined an arts club at school. She made many hospitable friends, and she now feels happier and more confident.",
+        items: [
+          { s: "Linh loves doing origami in her free time.", a: true },
+          { s: "She enjoys checking phone notifications while studying.", a: false },
+          { s: "She joined a school arts club last month.", a: true },
+          { s: "Joining the club made her feel more stressful.", a: false }
+        ] }
+    ],
+    cloze: [
+      { text: "In my leisure time, I {1} doing puzzles with my brother. At weekends, we often go {2} in the countryside because the air is fresh and {3}. I turn off phone {4} so I can enjoy the trip.",
+        bank: ["adore", "cycling", "peaceful", "notifications", "harvest"], answers: ["adore", "cycling", "peaceful", "notifications"] },
+      { text: "Life in the village moves {1} slowly than in the city. During the {2}, farmers work harder to collect rice. Many teenagers also join a school {3} to reduce exam {4}.",
+        bank: ["more", "harvest", "club", "pressure", "buffalo"], answers: ["more", "harvest", "club", "pressure"] }
+    ]
+  },
+  "g8-ck1": {
+    reading: [
+      { text: "Last winter, Hoa's family visited a highland village of an ethnic minority group. The villagers live in stilt houses made of bamboo and wood. They grow rice on terraced fields and weave colourful costumes by hand. In the evening, everyone gathered around a fire to listen to traditional gong music.",
+        items: [
+          { s: "Hoa's family visited a highland village last winter.", a: true },
+          { s: "The villagers live in modern tall buildings.", a: false },
+          { s: "Local people weave colourful costumes by hand.", a: true },
+          { s: "They played piano music around the fire.", a: false }
+        ] },
+      { text: "At Tet, Vietnamese families have a warm reunion and prepare offerings to worship their ancestors. Streets are bright with red lanterns and flowers. Meanwhile, in snowy Alaska, people have a very different lifestyle: they sometimes travel by dogsled and eat warm seafood soup. If you visit new places, you will learn many interesting customs.",
+        items: [
+          { s: "Vietnamese families worship their ancestors at Tet.", a: true },
+          { s: "People in Alaska never use dogsleds.", a: false },
+          { s: "Red lanterns are hung during the festival.", a: true },
+          { s: "Travelling helps you learn about different customs.", a: true }
+        ] }
+    ],
+    cloze: [
+      { text: "Many ethnic groups in the {1} live in a {2} house. Before Tet, families prepare {3} to worship their {4}.",
+        bank: ["highland", "stilt", "offerings", "ancestors", "igloo"], answers: ["highland", "stilt", "offerings", "ancestors"] },
+      { text: "If you visit Japan, you {1} enjoy its healthy {2}. People have different {3}, and many students now study {4} at home.",
+        bank: ["will", "cuisine", "lifestyles", "online", "bamboo"], answers: ["will", "cuisine", "lifestyles", "online"] }
+    ]
+  },
+  "g8-gk2": {
+    reading: [
+      { text: "Protecting the environment starts with small daily habits. Before we leave a room, we should switch off the lights to reduce our carbon footprint. We should also recycle plastic bottles instead of throwing them into rivers, because plastic pollution harms marine habitats and endangered sea animals.",
+        items: [
+          { s: "Turning off lights helps lower our carbon footprint.", a: true },
+          { s: "Throwing plastic into rivers is good for marine habitats.", a: false },
+          { s: "Plastic pollution harms endangered sea animals.", a: true },
+          { s: "Daily habits cannot help protect the environment.", a: false }
+        ] },
+      { text: "Last Saturday, a strong storm hit a coastal town while residents were preparing dinner. Heavy rain caused a landslide on the nearby hill. Fortunately, rescue workers arrived quickly with emergency kits and helped every victim reach a safe shelter before midnight.",
+        items: [
+          { s: "The storm hit the town while people were having breakfast.", a: false },
+          { s: "Heavy rain caused a landslide on a hill.", a: true },
+          { s: "Rescue workers brought emergency kits to help victims.", a: true },
+          { s: "Nobody reached a safe shelter before midnight.", a: false }
+        ] }
+    ],
+    cloze: [
+      { text: "We must protect coral reefs because they are the {1} of many sea creatures. Remember to {2} bottles {3} you throw rubbish away to reduce {4} pollution.",
+        bank: ["habitat", "recycle", "before", "plastic", "receipt"], answers: ["habitat", "recycle", "before", "plastic"] },
+      { text: "My sister rarely {1} at the supermarket because prices are fixed, but she likes to {2} for a discount at the open-air market. Always keep your {3} if you need to make a {4}.",
+        bank: ["bargains", "browse", "receipt", "complaint", "tornado"], answers: ["bargains", "browse", "receipt", "complaint"] }
+    ]
+  },
+  "g8-ck2": {
+    reading: [
+      { text: "In the next thirty years, technology will change how people communicate and learn. Instead of simple video calls with a webcam, people might use holography to meet friends as 3D images. Instant translators will remove language barriers, and biometric scanners will check school attendance in seconds.",
+        items: [
+          { s: "Holography could let people meet as 3D images.", a: true },
+          { s: "Instant translators will make language barriers worse.", a: false },
+          { s: "Biometric scanners can help check school attendance.", a: true },
+          { s: "Technology will not change communication in the future.", a: false }
+        ] },
+      { text: "Last night, Phong looked through his uncle's telescope and saw craters on the Moon. He asked his uncle if humans would live on another planet one day. His uncle said that astronauts were doing many experiments in space, and that future spaceships might travel much further across the galaxy.",
+        items: [
+          { s: "Phong used a telescope to look at the Moon.", a: true },
+          { s: "He saw craters on the Moon.", a: true },
+          { s: "His uncle said astronauts had stopped doing experiments.", a: false },
+          { s: "Future spaceships might travel further across the galaxy.", a: true }
+        ] }
+    ],
+    cloze: [
+      { text: "Our teacher said that a smart {1} could help students do a science {2}. She also told us that the new learning {3} would start {4} ten minutes.",
+        bank: ["robot", "experiment", "platform", "in", "crater"], answers: ["robot", "experiment", "platform", "in"] },
+      { text: "Astronauts float inside a {1} because there is little {2} in space. Scientists use a powerful {3} to look for life on another {4}.",
+        bank: ["spaceship", "gravity", "telescope", "planet", "webcam"], answers: ["spaceship", "gravity", "telescope", "planet"] }
+    ]
   }
 };
 
@@ -211,6 +314,14 @@ window.INTERVIEW = {
     { q: "What class are you in?", a: "I'm in class 5A." },
     { q: "What's your favourite subject?", a: "It's English." },
     { q: "What do you do in your free time?", a: "I play badminton." }
+  ],
+  8: [
+    { q: "What do you enjoy doing in your leisure time?", a: "I enjoy cycling and doing puzzles with my friends." },
+    { q: "Do you prefer living in the countryside or in the city?", a: "I prefer the countryside because it is peaceful." },
+    { q: "Which school club would you like to join?", a: "I would like to join the science club." },
+    { q: "What do you do to protect the environment?", a: "I recycle plastic bottles and turn off unused lights." },
+    { q: "How do you usually communicate with your friends?", a: "I usually send instant messages or make video calls." },
+    { q: "Would you like to travel into space one day?", a: "Yes, I would love to see other planets from a spaceship." }
   ]
 };
 
@@ -249,6 +360,10 @@ window.REF_LINKS = {
     { t: "Onthi.app – Đề thi Tiếng Anh lớp 5 học kì 1 (làm online)", u: "https://onthi.app/de-thi/tieng-anh-lop-5-cuoi-ki-1" },
     { t: "Onthi.app – Đề thi Tiếng Anh lớp 5 học kì 2 (làm online)", u: "https://onthi.app/de-thi/tieng-anh-lop-5-cuoi-nam" },
     { t: "HoaTieu – Đề thi cuối kì 2 Tiếng Anh 5 Global Success", u: "https://hoatieu.vn/de-thi-cuoi-ki-2-tieng-anh-5-global-success-249206" }
+  ],
+  8: [
+    { t: "⭐ Ngân hàng đề kiểm tra chính thức – hoclieu.vn (NXB Giáo dục, cần đăng nhập)", u: "https://hoclieu.vn/test-bank?grade=8&subject=english" },
+    { t: "Hành trang số – Sách giáo khoa & tài liệu Tiếng Anh 8 Global Success", u: "https://hanhtrangso.nxbgd.vn/" }
   ]
 };
 
@@ -340,6 +455,54 @@ window.WRITE_TASKS = {
       ],
       "model": "My favourite season is autumn. The weather is cool and sunny. I usually wear a jumper and jeans. I often ride a bike in the park with my friends. I love autumn very much."
     }
+  ],
+  "g8-gk1": [
+    {
+      "topic": "Write a paragraph (60-80 words) about your favourite leisure activity.",
+      "ideas": [
+        "What is the activity?",
+        "When and with whom do you do it?",
+        "Why do you enjoy it?",
+        "How does it help you reduce school pressure?"
+      ],
+      "model": "In my leisure time, I adore cycling in the park near my house. I usually ride my bike with my best friends every Saturday afternoon. Cycling is great because the fresh air makes me feel relaxed and healthy. After a stressful week of exams, riding together helps me forget all my pressure and stay active."
+    }
+  ],
+  "g8-ck1": [
+    {
+      "topic": "Write a paragraph (60-80 words) about a custom or tradition in your family.",
+      "ideas": [
+        "What is the custom or tradition?",
+        "When does your family practise it?",
+        "What do family members do together?",
+        "Why is it meaningful to you?"
+      ],
+      "model": "One important tradition in my family is having a big reunion dinner on New Year's Eve. Every year, my grandparents, aunts, and uncles gather at our house. We prepare traditional offerings to worship our ancestors and hang red lanterns at the gate. I love this tradition because it brings everyone closer and reminds us of our roots."
+    }
+  ],
+  "g8-gk2": [
+    {
+      "topic": "Write a paragraph (60-80 words) about what students can do to protect the environment.",
+      "ideas": [
+        "What environmental problems do you see?",
+        "What should students do at school and at home?",
+        "What should you avoid using?",
+        "How will these actions help?"
+      ],
+      "model": "Plastic pollution is a serious problem in many cities today. As students, we can help protect the environment through simple habits. At home, we should turn off lights before leaving a room and recycle paper and bottles. When shopping, we should bring cloth bags instead of single-use plastic bags. Small actions will protect animal habitats and keep our planet clean."
+    }
+  ],
+  "g8-ck2": [
+    {
+      "topic": "Write a paragraph (60-80 words) about how technology will change learning in the future.",
+      "ideas": [
+        "What new devices or platforms will students use?",
+        "How will robots or applications help?",
+        "What is one advantage and one disadvantage?",
+        "Do you look forward to it?"
+      ],
+      "model": "In the future, science and technology will make learning much more interactive. Students will use online platforms, smart applications, and even holography to attend lessons from anywhere. Robots may help teachers prepare experiments and check attendance with biometric scanners. Although spending too much time on screens can be tiring, I think future technology will help students learn faster and more creatively."
+    }
   ]
 };
 window.TALK_TOPICS = {
@@ -421,6 +584,50 @@ window.TALK_TOPICS = {
         "What do you think of it?"
       ],
       "model": "I want to talk about Hoan Kiem Lake. It is in Ha Noi. I think it is beautiful and peaceful."
+    }
+  ],
+  "g8-gk1": [
+    {
+      "topic": "Talk about life in the countryside.",
+      "ideas": [
+        "What is the scenery like?",
+        "What are the local people like?",
+        "What activities can you do there?"
+      ],
+      "model": "Life in the countryside is peaceful and picturesque. The local people are very hospitable and helpful. During the harvest, people work harder in the fields and pick fruit in the orchards. I love visiting my grandparents' village because the air is fresh."
+    }
+  ],
+  "g8-ck1": [
+    {
+      "topic": "Talk about an ethnic group in Viet Nam or a lifestyle you find interesting.",
+      "ideas": [
+        "Where do they live?",
+        "What is special about their houses or costumes?",
+        "Why do you find it interesting?"
+      ],
+      "model": "I find the lifestyle of ethnic minority groups in the northern highlands very interesting. Many families live in stilt houses and grow rice on terraced fields. They weave colourful traditional costumes and play gong music during festivals."
+    }
+  ],
+  "g8-gk2": [
+    {
+      "topic": "Talk about how to stay safe during a natural disaster.",
+      "ideas": [
+        "Which natural disaster is common in Viet Nam?",
+        "What should you prepare beforehand?",
+        "What should you do when it happens?"
+      ],
+      "model": "Storms and floods are common natural disasters in Viet Nam. Before a storm hits, we should prepare an emergency kit with water, food, and a flashlight. During the storm, we must stay indoors and listen to rescue updates on the radio."
+    }
+  ],
+  "g8-ck2": [
+    {
+      "topic": "Talk about a useful invention or a way of communication in the future.",
+      "ideas": [
+        "What is the invention or communication method?",
+        "How does it work?",
+        "Why will it be useful?"
+      ],
+      "model": "I think instant voice translators will be one of the most useful inventions in the future. They can translate speech from one language to another in real time. With this technology, people from different countries will communicate easily without language barriers."
     }
   ]
 };
@@ -660,5 +867,17 @@ window.CLUES = [
   "a": [
    "What are you going to do next summer?"
   ]
- }
+ },
+ { "g": 8, "u": 1, "c": "She / adore / do / origami / in her free time.", "a": ["She adores doing origami in her free time."] },
+ { "g": 8, "u": 2, "c": "Farmers / work / hard / during the harvest / than usual.", "a": ["Farmers work harder during the harvest than usual."] },
+ { "g": 8, "u": 3, "c": "He / study / hard, / so / he / pass / the exam.", "a": ["He studied hard, so he passed the exam."] },
+ { "g": 8, "u": 4, "c": "How many / ethnic groups / be / there / in Viet Nam?", "a": ["How many ethnic groups are there in Viet Nam?"] },
+ { "g": 8, "u": 5, "c": "Vietnamese families / worship / their ancestors / at Tet.", "a": ["Vietnamese families worship their ancestors at Tet."] },
+ { "g": 8, "u": 6, "c": "If / it / rain / tomorrow, / we / study / online.", "a": ["If it rains tomorrow, we will study online.", "If it rains tomorrow, we'll study online."] },
+ { "g": 8, "u": 7, "c": "Turn off / the lights / before / you / leave / the room.", "a": ["Turn off the lights before you leave the room."] },
+ { "g": 8, "u": 8, "c": "The shopping mall / open / at 9 a.m. / tomorrow.", "a": ["The shopping mall opens at 9 a.m. tomorrow."] },
+ { "g": 8, "u": 9, "c": "We / watch / TV / when / the earthquake / happen.", "a": ["We were watching TV when the earthquake happened."] },
+ { "g": 8, "u": 10, "c": "The online meeting / start / in / ten minutes.", "a": ["The online meeting will start in ten minutes."] },
+ { "g": 8, "u": 11, "c": "She / say / that / robots / can / help / with experiments.", "a": ["She said that robots could help with experiments."] },
+ { "g": 8, "u": 12, "c": "He / ask / me / if / I / want / to be an astronaut.", "a": ["He asked me if I wanted to be an astronaut."] }
 ];

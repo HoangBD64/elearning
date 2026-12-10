@@ -125,6 +125,7 @@ const STEPS = {
     { k: "test", icon: "🏆", name: "Kiểm tra", desc: "Từ vựng + ngữ pháp, nhận sao ⭐" }
   ]
 };
+STEPS[8] = STEPS[5];
 function nextStepOf(g, k) { const s = STEPS[g]; const i = s.findIndex((x) => x.k === k); return s[i + 1] || null; }
 
 // ================= Lặp lại ngắt quãng =================
@@ -245,6 +246,7 @@ function viewHome() {
     </section>
     ${due ? `<div class="card banner"><div class="row"><span class="big-emoji">🔁</span><div><b>${due} từ cần ôn lại hôm nay</b><div class="muted">Ôn đúng lúc giúp nhớ lâu hơn!</div></div></div><a class="btn green" href="#/review">Ôn ngay</a></div>` : ""}
     <div class="row between mt"><div><h2 class="sec-title">Bài học SGK – ${G[g].name}</h2><div class="muted" style="font-weight:700">📘 Theo sách ${esc(G[g].book)}</div></div><span class="muted">⭐ ${totalStars(g)}/${units.length * 3}</span></div>
+    <div id="audioPackBar" class="row" style="gap:.5rem;flex-wrap:wrap;margin:.4rem 0 .6rem"></div>
     <div class="units">
       ${units.map((u, i) => {
         const s = us(u.id); const steps = STEPS[g];
@@ -258,6 +260,7 @@ function viewHome() {
       }).join("")}
     </div>`;
   $$("[data-g]").forEach((b) => (b.onclick = () => { P().grade = +b.dataset.g; save(); render(); }));
+  if (typeof renderAudioPackBar === "function") renderAudioPackBar($("#audioPackBar"), g);
 }
 
 // ================= Trang bài học =================
@@ -479,10 +482,10 @@ function actSpeak(u, g) {
 function actSentences(u, g) {
   const heard = new Set();
   frame(u, "Mẫu câu", 0, `
-    <div class="prompt">Bấm 🔊 để nghe từng câu và đọc theo. ${g === 5 ? "Chạm vào dòng mờ để xem nghĩa." : ""}</div>
+    <div class="prompt">Bấm 🔊 để nghe từng câu và đọc theo. ${g >= 5 ? "Chạm vào dòng mờ để xem nghĩa." : ""}</div>
     <div class="card" style="padding:.3rem">${u.sentences.map((s, k) => `<div class="sent">
       <button class="icon-btn" data-k="${k}">🔊</button>
-      <div><div class="en">${esc(s.en)}</div><div class="vi ${g === 5 ? "hide" : ""}">${esc(s.vi)}</div></div>
+      <div><div class="en">${esc(s.en)}</div><div class="vi ${g >= 5 ? "hide" : ""}">${esc(s.vi)}</div></div>
       <span class="done-mark" id="m${k}"></span></div>`).join("")}</div>
     <div class="row center mt"><button class="btn" id="all">▶ Nghe tất cả</button><button class="btn" id="slowAll">🐢 Nghe chậm</button></div>
     <div class="row center mt"><button class="btn big primary" id="done" disabled>Hoàn thành ✓</button></div>

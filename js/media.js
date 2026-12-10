@@ -90,6 +90,67 @@ async function renderUnitAudio(u, box) {
   $$("[data-rate]", box).forEach((s) => (s.onchange = () => { $$("audio", box)[+s.dataset.rate].playbackRate = +s.value; }));
 }
 
+async function exportAudioPack(grade) {
+  const units = {}; let tracks = 0;
+  for (const u of unitsOf(grade)) {
+    const list = (await idbGet("unitAudio", u.id)) || [];
+    if (!list.length) continue;
+    units[u.id] = [];
+    for (const a of list) {
+      const b = await idbGet("blobs", a.id);
+      if (b) { units[u.id].push({ name: a.name, data: await blobToDataUrl(b) }); tracks++; }
+    }
+  }
+  if (!tracks) return alert(`Chưa có file nghe nào của ${G[grade].name} để xuất.`);
+  const pack = { app: "english-kids-audio", version: 1, grade, units };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(pack)], { type: "application/json" }));
+  a.download = `bai-nghe-lop-${grade}.json`; a.click(); URL.revokeObjectURL(a.href);
+}
+
+async function importAudioPack(file) {
+  const pack = JSON.parse(await file.text());
+  if (pack.app !== "english-kids-audio" || !pack.units || typeof pack.units !== "object") throw new Error("bad");
+  const entries = Object.entries(pack.units).filter(([uid, arr]) => findUnit(uid) && Array.isArray(arr) && arr.length);
+  if (!entries.length) throw new Error("empty");
+  let hasExisting = false;
+  for (const [uid] of entries) { if (((await idbGet("unitAudio", uid)) || []).length) { hasExisting = true; break; } }
+  if (hasExisting && !confirm("Một số Unit đã có file nghe. Ghi đè file nghe của các Unit có trong gói này?")) return null;
+  let tracks = 0;
+  for (const [uid, arr] of entries) {
+    const prev = (await idbGet("unitAudio", uid)) || [];
+    const next = [];
+    for (const a of arr) {
+      if (!a || !a.data) continue;
+      next.push({ id: await putBlob(await dataUrlToBlob(a.data)), name: String(a.name || "Audio") });
+      tracks++;
+    }
+    await idbPut("unitAudio", uid, next);
+    for (const old of prev) { await idbDel("blobs", old.id); blobUrls.delete(old.id); }
+  }
+  return { units: entries.length, tracks };
+}
+
+function renderAudioPackBar(box, grade) {
+  if (!box) return;
+  box.innerHTML = `<label class="btn sm">⬆ Nhập gói bài nghe<input type="file" id="ua-imp" accept=".json,application/json" hidden></label>
+    <button class="btn sm" id="ua-exp">⬇ Xuất gói bài nghe (${esc(G[grade].name)})</button>
+    <span class="muted" id="ua-st" style="font-size:.85rem"></span>`;
+  $("#ua-imp", box).onchange = async (ev) => {
+    const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+    const st = $("#ua-st", box); st.textContent = "Đang nhập gói bài nghe...";
+    try {
+      const r = await importAudioPack(f);
+      st.textContent = r ? `Đã nhập ${r.tracks} file nghe cho ${r.units} Unit.` : "";
+      if (r) alert(`Đã nhập xong ${r.tracks} file nghe cho ${r.units} Unit!`);
+    } catch { st.textContent = ""; alert("File không phải gói bài nghe hợp lệ."); }
+  };
+  $("#ua-exp", box).onclick = async (ev) => {
+    const b = ev.currentTarget; b.disabled = true; $("#ua-st", box).textContent = "Đang đóng gói...";
+    try { await exportAudioPack(grade); } finally { b.disabled = false; $("#ua-st", box).textContent = ""; }
+  };
+}
+
 // ================= B. Đề của tôi =================
 // Đáp án: mỗi dòng "1. B" / "2) True" / "3 - flat / flats" (nhiều đáp án đúng cách nhau bằng " / ")
 // hoặc gọn trên một dòng: "1B 2C 3A 4T 5F".

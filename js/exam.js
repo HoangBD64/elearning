@@ -79,11 +79,14 @@ function speakSeq(segs) {
 }
 function dialogSegs(lines, rate) {
   const same = !voiceB || voiceA === voiceB; // chỉ có một giọng → đổi cao độ để phân biệt hai người
-  return lines.map((t, i) => ({ text: t, voice: i % 2 ? voiceB : voiceA, pitch: same ? (i % 2 ? 0.7 : 1.3) : 1, rate, gap: 500 }));
+  return lines.map((t, i) => ({ text: String(t).replace(/^[A-Za-zÀ-ỹ0-9\s]{1,18}:\s*/, ""), voice: i % 2 ? voiceB : voiceA, pitch: same ? (i % 2 ? 0.7 : 1.3) : 1, rate, gap: 500 }));
 }
 function playListening(say, num, rate) {
   const lines = Array.isArray(say) ? say : [say];
   speakSeq([{ text: `Number ${num}.`, voice: voiceB || voiceA, rate: 0.9, gap: 700 }, ...dialogSegs(lines, rate), { pause: 1600 }, ...dialogSegs(lines, rate)]);
+}
+function playPartAudio(lines, rate) {
+  speakSeq([...dialogSegs(lines, rate), { pause: 2000 }, ...dialogSegs(lines, rate)]);
 }
 function speakLines(lines, rate = 0.85) { speakSeq(dialogSegs(lines, rate)); }
 const speakSay = (say, rate) => speakLines(Array.isArray(say) ? say : [say], rate);
@@ -256,14 +259,14 @@ const GEN = {
 
   // Lớp 5 – Nói
   s_know: (c, n) => ({ title: "Getting to know each other.", vi: "Giáo viên hỏi về bản thân em, em trả lời.",
-    items: sshuf(window.INTERVIEW[5], c.r).slice(0, n).map((p) => ({ t: "speak", q: p.q, mode: "answer", min: 3, model: p.a })) }),
+    items: sshuf(window.INTERVIEW[c.g] || window.INTERVIEW[5], c.r).slice(0, n).map((p) => ({ t: "speak", q: p.q, mode: "answer", min: 3, model: p.a })) }),
   s_topic: (c, n) => ({ title: "Talking about the topic.", vi: "Giáo viên hỏi về chủ đề đã học, em trả lời.",
     items: sshuf(c.lines.filter((l) => l.length === 2 && l[0].trim().endsWith("?")), c.r).slice(0, n).map((l) => ({ t: "speak", q: l[0], mode: "answer", min: 3, model: l[1] })) }),
 
   // ----- Các dạng theo ma trận đề chính thức (Ngân hàng đề – hoclieu.vn) -----
   lnumber: (c, n) => {
     const ws = [];
-    if (c.g === 5) for (const x of lineCands(c)) { if (ws.length === n) break; if (!ws.some((y) => y.en === x.w.en || y.pic === x.w.pic)) ws.push({ ...x.w, ln: x.ln }); }
+    if (c.g >= 5) for (const x of lineCands(c)) { if (ws.length === n) break; if (!ws.some((y) => y.en === x.w.en || y.pic === x.w.pic)) ws.push({ ...x.w, ln: x.ln }); }
     for (const w of pickDistinct(c, n * 2)) { if (ws.length === n) break; if (!ws.some((y) => y.en === w.en || y.pic === w.pic)) ws.push(w); }
     const box = sshuf(ws, c.r).map((w, i) => ({ k: ABC[i], pic: w.pic, text: w.en }));
     return { title: "Listen and number.", vi: "Nghe từng câu và chọn tranh đúng (A, B, C...).", box, boxPics: true,
@@ -284,7 +287,7 @@ const GEN = {
     }) }),
   stress: (c, n) => {
     // Trọng âm suy từ phiên âm: có dấu ˈ ở đầu = trọng âm âm tiết 1
-    const all = gradeWords(5).filter((w) => w.ipa && /^[A-Za-z]+$/.test(w.en) && w.ipa.includes("ˈ") && (w.ipa.match(/[aeiouæɑɒɔəɜɪʊʌ]+/g) || []).length >= 2);
+    const all = gradeWords(c.g).filter((w) => w.ipa && /^[A-Za-z]+$/.test(w.en) && w.ipa.includes("ˈ") && (w.ipa.match(/[aeiouæɑɒɔəɜɪʊʌ]+/g) || []).length >= 2);
     const first = (w) => /^\/?\s*ˈ/.test(w.ipa);
     const A = all.filter(first), B = all.filter((w) => !first(w)); const used = new Set();
     return { title: "Listen and choose the odd one out.", vi: "Nghe và chọn từ có trọng âm khác hai từ còn lại.",
@@ -297,8 +300,8 @@ const GEN = {
       }) };
   },
   clues: (c, n) => ({ title: "Make sentences using the words given.", vi: "Dùng các từ gợi ý viết thành câu hoàn chỉnh (chia động từ đúng thì).",
-    items: sshuf(window.CLUES.filter((x) => x.u >= c.from && x.u <= Math.max(c.to, 5)), c.r).slice(0, n).map((x) => ({ t: "clue", q: x.c, alts: x.a, ans: x.a[0] })) }),
-  paragraph: (c) => ({ title: c.wt.topic, vi: "Viết đoạn văn khoảng 30–40 từ theo các gợi ý.", ideas: c.wt.ideas,
+    items: sshuf(window.CLUES.filter((x) => (x.g || 5) === c.g && x.u >= c.from && x.u <= Math.max(c.to, c.g === 8 ? 3 : 5)), c.r).slice(0, n).map((x) => ({ t: "clue", q: x.c, alts: x.a, ans: x.a[0] })) }),
+  paragraph: (c) => ({ title: c.wt.topic, vi: c.g === 8 ? "Viết đoạn văn khoảng 60–80 từ theo các gợi ý." : "Viết đoạn văn khoảng 30–40 từ theo các gợi ý.", ideas: c.wt.ideas,
     items: [{ t: "paragraph", pts: 4, max: 4, model: c.wt.model }] }),
   s_answer: (c, n) => ({ title: "Answer the questions.", vi: "Giáo viên hỏi, em trả lời.",
     items: sshuf(c.lines.filter((l) => l.length === 2 && l[0].trim().endsWith("?")), c.r).slice(0, n).map((l) => ({ t: "speak", q: l[0], mode: "answer", min: 3, model: l[1], pts: 0.6 })) }),
@@ -316,8 +319,66 @@ const GEN = {
   g1look: (c, n) => ({ title: "Look at the pictures and answer the questions.", vi: "Nhìn tranh, nghe giáo viên hỏi và trả lời.",
     items: pickDistinct(c, n).map((w) => ({ t: "speak", q: g1Dialog(w)[0], pic: w.pic, mode: "word", target: w.en, model: g1Dialog(w)[1] })) }),
   g1ask: (c, n) => ({ title: "Answer the questions.", vi: "Giáo viên hỏi, em trả lời.",
-    items: sshuf(window.INTERVIEW[1], c.r).slice(0, n).map((p) => ({ t: "speak", q: p.q, mode: "answer", min: 2, model: p.a })) })
+    items: sshuf(window.INTERVIEW[1], c.r).slice(0, n).map((p) => ({ t: "speak", q: p.q, mode: "answer", min: 2, model: p.a })) }),
+
+  // ----- Lớp 8 – Chuẩn THCS (60 phút, 40 câu) -----
+  g8_ltf: (c) => {
+    const p = g8Passage(c, "listen_tf", 0);
+    return { title: "Listen to the recording and decide whether the statements are True (T) or False (F).", vi: "Nghe đoạn ghi âm (2 lần) và chọn Đúng (True) hoặc Sai (False).",
+      audioLines: p.lines, items: p.items.map((it) => ({ t: "tf", q: it.s, opts: ["True", "False"], ans: it.a ? "True" : "False" })) };
+  },
+  g8_lmc: (c) => {
+    const p = g8Passage(c, "listen_mc", 1);
+    return { title: "Listen to the recording and choose the correct answer A, B, C, or D.", vi: "Nghe đoạn ghi âm (2 lần) và chọn đáp án đúng.",
+      audioLines: p.lines, items: p.items.map((it) => ({ t: "choice", q: it.q, opts: sshuf(it.options, c.r), ans: it.options[it.answer] })) };
+  },
+  g8_pron: (c, n) => ({ title: "Choose the word whose underlined part is pronounced differently from the others.", vi: "Chọn từ có phần gạch chân phát âm khác các từ còn lại.",
+    items: sshuf(g8Pool(c, "pron"), c.r).slice(0, n).map((x) => ({ t: "choice", q: "", opts: sshuf(x.opts, c.r), ans: x.opts[x.ans], richOpts: true, inline: true })) }),
+  g8_stress: (c, n) => ({ title: "Choose the word that differs from the other three in the position of primary stress.", vi: "Chọn từ có trọng âm chính khác các từ còn lại.",
+    items: sshuf(g8Pool(c, "stress"), c.r).slice(0, n).map((x) => ({ t: "choice", q: "", opts: sshuf(x.opts, c.r), ans: x.opts[x.ans], inline: true })) }),
+  g8_vocab: (c, n) => ({ title: "Choose the best option (A, B, C, or D) to complete each sentence.", vi: "Chọn đáp án đúng nhất về từ vựng và ngữ pháp.",
+    items: sshuf(g8Pool(c, "vocab"), c.r).slice(0, n).map((x) => ({ t: "choice", q: x.q, opts: sshuf(x.options, c.r), ans: x.options[x.answer], explain: x.explain })) }),
+  g8_comm: (c, n) => ({ title: "Choose the most suitable response to complete each exchange.", vi: "Chọn câu đáp lại phù hợp nhất trong tình huống giao tiếp.",
+    items: sshuf(g8Pool(c, "comm"), c.r).slice(0, n).map((x) => ({ t: "choice", q: x.q, opts: sshuf(x.options, c.r), ans: x.options[x.answer], explain: x.explain })) }),
+  g8_cloze: (c) => {
+    const p = g8Passage(c, "cloze", 2);
+    return { title: "Read the passage and choose the best option A, B, C, or D for each blank.", vi: "Đọc đoạn văn và chọn đáp án đúng cho mỗi chỗ trống.",
+      clozeMc: p.text, items: p.blanks.map((b, i) => ({ t: "choice", q: `(${i + 1})`, opts: sshuf(b.options, c.r), ans: b.options[b.answer], inline: true })) };
+  },
+  g8_read: (c) => {
+    const p = g8Passage(c, "reading", 3);
+    return { title: "Read the passage and choose the correct answer A, B, C, or D.", vi: "Đọc đoạn văn và chọn đáp án đúng nhất.",
+      passage: p.text, items: p.items.map((it) => ({ t: "choice", q: it.q, opts: sshuf(it.options, c.r), ans: it.options[it.answer] })) };
+  },
+  g8_error: (c, n) => ({ title: "Choose the underlined part (A, B, C, or D) that needs correcting.", vi: "Chọn phần gạch chân bị sai ngữ pháp/từ vựng.",
+    items: sshuf(g8Pool(c, "error"), c.r).slice(0, n).map((x) => ({ t: "choice", q: x.s, richQ: true, opts: ["A", "B", "C", "D"], ans: x.ans, inline: true, explain: `${x.fix ? `Sửa thành "${x.fix}". ` : ""}${x.explain || ""}` })) }),
+  g8_rewrite: (c, n) => ({ title: "Rewrite the sentences so that their meaning stays the same.", vi: "Viết lại câu sao cho nghĩa không đổi, dùng gợi ý cho sẵn.",
+    items: sshuf(g8Pool(c, "rewrite"), c.r).slice(0, n).map((x) => ({ t: "clue", q: x.q, cue: x.cue, alts: x.a, ans: x.a[0] })) }),
+  g8_reorder: (c, n) => ({ title: "Rearrange the words to make meaningful sentences.", vi: "Sắp xếp các từ thành câu hoàn chỉnh.",
+    items: sshuf(g8Pool(c, "reorder"), c.r).slice(0, n).map((x) => {
+      const toks = x.s.split(" "); let ord = sshuf(toks.map((_, i) => i), c.r);
+      if (ord.every((v, i) => v === i)) ord = ord.reverse();
+      return { t: "order", toks, ord, ans: x.s };
+    }) }),
+  g8_clues: (c, n) => ({ title: "Make complete sentences using the words and phrases given.", vi: "Viết câu hoàn chỉnh từ các từ/cụm từ gợi ý.",
+    items: sshuf(g8Pool(c, "clues"), c.r).slice(0, n).map((x) => ({ t: "clue", q: x.c, alts: x.a, ans: x.a[0] })) })
 };
+
+const fmtUnder = (s) => esc(s).replace(/\[([^\]]+)\]/g, "<u>$1</u>");
+const fmtError = (s) => esc(s).replace(/\{([A-D]):([^}]+)\}/g, "<u>$2</u> <b>($1)</b>");
+function g8Pool(c, key) {
+  const all = (window.G8_BANK && window.G8_BANK[key]) || [];
+  const inRange = all.filter((x) => x.u >= c.from && x.u <= c.to);
+  return inRange.length ? inRange : all;
+}
+function g8Passage(c, key, salt) {
+  const all = (window.G8_BANK && window.G8_BANK[key]) || [];
+  const exact = all.filter((x) => Array.isArray(x.u) && x.u.every((u) => u >= c.from && u <= c.to));
+  const loose = exact.length ? exact : all.filter((x) => Array.isArray(x.u) && x.u.some((u) => u >= c.from && u <= c.to));
+  const pool = loose.length ? loose : all;
+  const idx = c.v ? (c.v - 1 + salt * 3) % pool.length : Math.floor(c.r() * pool.length);
+  return pool[idx];
+}
 
 // Cấu trúc đề theo ma trận đề chính thức của NXB (Ngân hàng đề trên hoclieu.vn):
 // bài viết 35 phút; bài nói riêng 10 phút. points = điểm của phần trong ma trận, quy về thang 10.
@@ -331,22 +392,32 @@ const BLUEPRINT = {
     { skill: "Listening", vi: "Nghe", points: 9, parts: [["lnumber", 4], ["lpic", 3, "Listen and choose the correct pictures."], ["lcomplete", 2, "Listen and complete. Write NO MORE THAN THREE WORDS OR A NUMBER."]] },
     { skill: "Reading", vi: "Đọc", points: 9, parts: [["rtf", 4, "Read and choose True (T) or False (F)."], ["grammar", 5, "Read and choose the best answers."]] },
     { skill: "Writing", vi: "Viết", points: 9, parts: [["reorder", 3, "Rearrange the words to make complete sentences."], ["clues", 2], ["paragraph", 1]] }
+  ],
+  8: [
+    { skill: "Listening", vi: "Nghe", points: 2.5, parts: [["g8_ltf", 5], ["g8_lmc", 5]] },
+    { skill: "Language", vi: "Ngôn ngữ", points: 3, parts: [["g8_pron", 2], ["g8_stress", 2], ["g8_vocab", 6], ["g8_comm", 2]] },
+    { skill: "Reading", vi: "Đọc", points: 2.5, parts: [["g8_cloze", 4], ["g8_read", 6]] },
+    { skill: "Writing", vi: "Viết", points: 2, parts: [["g8_error", 2], ["g8_rewrite", 3], ["g8_reorder", 1], ["g8_clues", 2]] }
   ]
 };
 const SPEAK_BLUEPRINT = {
   1: [{ skill: "Speaking", vi: "Nói", points: 100, parts: [["g1look", 3], ["g1ask", 2]] }],
-  5: [{ skill: "Speaking", vi: "Nói", points: 10, parts: [["s_answer", 5], ["s_look", 3], ["s_talk", 1]] }]
+  5: [{ skill: "Speaking", vi: "Nói", points: 10, parts: [["s_answer", 5], ["s_look", 3], ["s_talk", 1]] }],
+  8: [{ skill: "Speaking", vi: "Nói", points: 10, parts: [["s_know", 3], ["s_topic", 3], ["s_talk", 1]] }]
 };
 
 function pickTexts(c, e, v) {
-  if (c.g !== 5) return;
-  const ids = e ? (e.texts || [e.base || e.id]) : Object.keys(window.EXAM_TEXTS).filter((k) => { const x = examConf(k); return x && x.e.to <= Math.max(c.to, 5); });
+  if (c.g === 1) return;
+  c.v = e ? v : 0;
+  const ids = e ? (e.texts || [e.base || e.id]) : Object.keys(window.EXAM_TEXTS).filter((k) => { const x = examConf(k); return x && x.g === c.g && x.e.to <= Math.max(c.to, c.g === 8 ? 3 : 5); });
   const readings = ids.flatMap((t) => window.EXAM_TEXTS[t].reading);
   const clozes = ids.flatMap((t) => window.EXAM_TEXTS[t].cloze);
   const n0 = e ? v - 1 : Math.floor(c.r() * 1000);
   c.rd = readings[n0 % readings.length];
   c.cz = clozes[(n0 + Math.floor(n0 / readings.length)) % clozes.length];
-  const wts = ids.flatMap((t) => window.WRITE_TASKS[t] || []), tts = ids.flatMap((t) => window.TALK_TOPICS[t] || []);
+  const wts = ids.flatMap((t) => window.WRITE_TASKS[t] || []);
+  const g8Talk = c.g === 8 && window.G8_BANK?.talk ? ids.flatMap((t) => window.G8_BANK.talk[t] || []) : [];
+  const tts = g8Talk.length ? g8Talk : ids.flatMap((t) => window.TALK_TOPICS[t] || []);
   c.wt = wts[n0 % wts.length]; c.tt = tts[n0 % tts.length];
 }
 function finalize(ex) { let n = 0; ex.sections.forEach((s) => s.parts.forEach((p) => p.items.forEach((it) => { it.idx = n++; }))); ex.total = n; return ex; }
@@ -392,6 +463,23 @@ const PRACTICE = {
     { k: "paragraph", n: 1, name: "Write a paragraph (30–40 words)", vi: "Viết đoạn văn theo gợi ý" },
     { k: "s_look", n: 3, name: "Speaking – Look and answer the questions", vi: "Nhìn tranh trả lời" },
     { k: "s_talk", n: 1, name: "Speaking – Talk about a topic", vi: "Nói theo chủ đề" }
+  ],
+  8: [
+    { k: "g8_ltf", n: 5, name: "Listening – True or False", vi: "Nghe đoạn hội thoại/độc thoại (120–160 từ), chọn Đúng/Sai" },
+    { k: "g8_lmc", n: 5, name: "Listening – Multiple choice", vi: "Nghe đoạn hội thoại/độc thoại, chọn A/B/C/D" },
+    { k: "g8_pron", n: 8, name: "Pronunciation – Underlined part", vi: "Chọn từ có phần gạch chân phát âm khác" },
+    { k: "g8_stress", n: 8, name: "Word stress", vi: "Chọn từ có trọng âm chính khác" },
+    { k: "g8_vocab", n: 10, name: "Vocabulary & Grammar", vi: "Trắc nghiệm từ vựng và ngữ pháp" },
+    { k: "g8_comm", n: 8, name: "Communication", vi: "Câu giao tiếp hàng ngày" },
+    { k: "g8_cloze", n: 4, name: "Reading – Cloze test (A/B/C/D)", vi: "Đọc điền từ trắc nghiệm" },
+    { k: "g8_read", n: 6, name: "Reading comprehension", vi: "Đọc hiểu đoạn văn (150–180 từ)" },
+    { k: "g8_error", n: 8, name: "Error identification", vi: "Tìm lỗi sai (A/B/C/D)" },
+    { k: "g8_rewrite", n: 6, name: "Sentence transformation", vi: "Viết lại câu giữ nguyên nghĩa" },
+    { k: "g8_reorder", n: 6, name: "Sentence reordering", vi: "Sắp xếp từ thành câu" },
+    { k: "g8_clues", n: 6, name: "Sentence building", vi: "Viết câu hoàn chỉnh từ gợi ý" },
+    { k: "s_know", n: 4, name: "Speaking – Interview", vi: "Hỏi đáp về bản thân" },
+    { k: "s_topic", n: 5, name: "Speaking – Topic Q&A", vi: "Trả lời câu hỏi theo chủ đề" },
+    { k: "s_talk", n: 1, name: "Speaking – Talk about a topic", vi: "Nói theo chủ đề" }
   ]
 };
 function buildPractice(g, k, to) {
@@ -411,7 +499,7 @@ function isCorrect(it, val) {
 }
 const scored = (it) => it.t === "paragraph" || it.t === "talk";
 function earned(it, val) { return scored(it) ? Math.max(0, Math.min(it.max, +val || 0)) / it.max : isCorrect(it, val) ? 1 : 0; }
-function gradeExam(ex, ans) {
+function gradeExam(ex, ans, g) {
   let raw = 0, maxAll = 0; const secs = [];
   ex.sections.forEach((s) => {
     const items = s.parts.flatMap((p) => p.items);
@@ -422,7 +510,7 @@ function gradeExam(ex, ans) {
     secs.push({ skill: s.skill, vi: s.vi, ok: items.filter((it) => earned(it, ans[it.idx]) === 1).length, total: items.length, pts, max: s.points });
   });
   const raw10 = maxAll ? (raw * 10) / maxAll : 0;
-  const score = Math.min(10, Math.max(1, Math.round(raw10))); // Thông tư 27: thang 10, số nguyên, không cho điểm 0
+  const score = g === 8 ? Math.round(raw10 * 100) / 100 : Math.min(10, Math.max(1, Math.round(raw10))); // THCS giữ điểm lẻ; Tiểu học (TT27) làm tròn nguyên, không 0
   return { raw: raw10, score, secs };
 }
 const ratingOf = (score) => (score >= 9 ? "Hoàn thành tốt" : score >= 5 ? "Hoàn thành" : "Chưa hoàn thành");
@@ -454,11 +542,11 @@ function viewExams() {
   app.innerHTML = `${gradeSwitch(g)}
     <h1>📝 Kiểm tra – ${G[g].name}</h1>
     <div class="card info-card">
-      <div class="row between"><b>Cấu trúc đề theo ma trận chính thức của NXB Giáo dục (Ngân hàng đề trên hoclieu.vn)</b>
+      <div class="row between"><b>${g === 8 ? "Cấu trúc đề chuẩn THCS (60 phút, 40 câu × 0,25đ – Nghe, Ngôn ngữ, Đọc, Viết)" : "Cấu trúc đề theo ma trận chính thức của NXB Giáo dục (Ngân hàng đề trên hoclieu.vn)"}</b>
         <div class="row"><a class="btn primary" href="#/practice">🎯 Luyện từng dạng bài</a><a class="btn" href="#/mytests">📂 Đề của tôi (đề thật + file nghe)</a></div></div>
-      ${wEx ? `<div style="font-size:.95rem">✍️ <b>Bài viết – 35 phút, ${wEx.total} câu:</b><br>${blueprintText(wEx)}</div>
+      ${wEx ? `<div style="font-size:.95rem">✍️ <b>Bài viết – ${list[0].time} phút, ${wEx.total} câu:</b><br>${blueprintText(wEx)}</div>
       <div style="font-size:.95rem">🗣️ <b>Bài nói – 10 phút, ${sEx.total} câu:</b><br>${blueprintText(sEx)}</div>` : ""}
-      <div class="muted">Hướng dẫn trong đề bằng tiếng Anh, không gợi ý thêm. Phần nghe: mỗi lần bấm 🔊, máy đọc "Number…" rồi đọc 2 lần như file nghe thật (tối đa ${MAX_PLAYS} lần bấm). Bài nói: bấm "Teacher" để máy hỏi, bé trả lời qua micro; người lớn có thể chấm lại. Điểm theo Thông tư 27: thang 10, số nguyên, không cho điểm 0.</div>
+      <div class="muted">${g === 8 ? `Hướng dẫn trong đề bằng tiếng Anh. Phần nghe: mỗi bài có 1 nút 🔊 đọc toàn bộ đoạn ghi âm 2 lần (tối đa ${MAX_PLAYS} lần bấm). Thang điểm 10 (mỗi câu 0,25 điểm).` : `Hướng dẫn trong đề bằng tiếng Anh, không gợi ý thêm. Phần nghe: mỗi lần bấm 🔊, máy đọc "Number…" rồi đọc 2 lần như file nghe thật (tối đa ${MAX_PLAYS} lần bấm). Bài nói: bấm "Teacher" để máy hỏi, bé trả lời qua micro; người lớn có thể chấm lại. Điểm theo Thông tư 27: thang 10, số nguyên, không cho điểm 0.`}</div>
     </div>
     <div class="exam-list">
       ${list.map((e) => {
@@ -534,7 +622,7 @@ function runExam(meta, ex) {
   let submitted = false;
   const rate = g === 1 ? 0.75 : 0.85;
 
-  const optBtns = (it, opts, cls = "") => `<div class="ex-opts ${cls}">${opts.map((o, k) => `<button class="ex-opt" data-i="${it.idx}" data-v="${esc(o)}"><span class="ltr">${ABC[k]}</span>${esc(o)}</button>`).join("")}</div>`;
+  const optBtns = (it, opts, cls = "") => `<div class="ex-opts ${cls}">${opts.map((o, k) => `<button class="ex-opt" data-i="${it.idx}" data-v="${esc(o)}"><span class="ltr">${ABC[k]}</span>${it.richOpts ? fmtUnder(o) : esc(o)}</button>`).join("")}</div>`;
   const letterBtns = (it) => `<div class="ex-opts inline letters">${it.opts.map((o) => `<button class="ex-opt" data-i="${it.idx}" data-v="${esc(o)}"><span class="ltr">${esc(o)}</span></button>`).join("")}</div>`;
   const graderScore = (it, label) => `<details class="grader"><summary>Người chấm (0–${it.max} điểm)</summary>
     <div class="muted">${label}: <b>${esc(it.model)}</b><br>Máy chỉ chấm sơ bộ theo độ dài (tối đa 3 điểm). Người lớn đọc/nghe rồi chọn điểm:</div>
@@ -551,7 +639,7 @@ function runExam(meta, ex) {
         <input type="text" data-w="${it.idx}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
       case "tf": return `<div class="ex-q">${head}${it.say ? playBtn(it) : ""}${it.pic ? `<span class="ex-pic">${it.pic}</span>` : ""}<span>${esc(it.q)}</span></div>${optBtns(it, it.opts, "inline tf")}`;
       case "odd": return `<div class="ex-q">${head}</div>${optBtns(it, it.opts, "inline")}`;
-      case "choice": return `<div class="ex-q">${head}<span>${esc(it.q).replace("___", "<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>")}</span></div>${optBtns(it, it.opts)}`;
+      case "choice": return `<div class="ex-q">${head}${it.q ? `<span>${it.richQ ? fmtError(it.q) : esc(it.q).replace("___", "<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>")}</span>` : ""}</div>${optBtns(it, it.opts, it.inline ? "inline" : "")}`;
       case "match": return `<div class="ex-q">${head}${it.say ? playBtn(it) : it.pic ? `<span class="ex-pic">${it.pic}</span>` : `<span>${esc(it.q)}</span>`}</div>${letterBtns(it)}`;
       case "paragraph": return `<div class="ex-q">${head}<span class="muted">(30–40 words)</span></div>
         <textarea class="para" data-para="${it.idx}" rows="6" spellcheck="false"></textarea><div class="muted" id="wc${it.idx}">0 words</div>${graderScore(it, "Bài mẫu")}`;
@@ -565,7 +653,7 @@ function runExam(meta, ex) {
       case "order": return `<div class="ex-q">${head}<span class="order-src">${it.ord.map((k) => esc(it.toks[k])).join(" / ")}</span></div>
         <div class="answer-area" id="oa${it.idx}"></div>
         <div class="bank" id="ob${it.idx}">${it.ord.map((k) => `<button class="chipw" data-o="${it.idx}" data-k="${k}">${esc(it.toks[k])}</button>`).join("")}</div>`;
-      case "clue": return `<div class="ex-q">${head}<span class="order-src">${esc(it.q)}</span></div>
+      case "clue": return `<div class="ex-q">${head}<span class="order-src">${esc(it.q)}</span></div>${it.cue ? `<div class="muted" style="margin:.15rem 0 .35rem">→ <b>${esc(it.cue)}</b></div>` : ""}
         <input type="text" data-w="${it.idx}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
       case "write": return `<div class="ex-q">${head}<span class="ex-pic">${it.pic}</span><span class="dashes">${esc(it.dashes)}</span></div>
         <input type="text" data-w="${it.idx}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
@@ -604,7 +692,9 @@ function runExam(meta, ex) {
     <div class="exam-wrap"><div class="exam">
       ${ex.sections.map((s) => `<section class="ex-sec">${meta.practice ? "" : `<h2>${s.skill.toUpperCase()} <span class="muted">(${fmtPts(s.points)} points)</span></h2>`}
         ${s.parts.map((p) => `<div class="card ex-part"><h3>Part ${++partNo}. ${esc(p.title)}</h3>${meta.practice ? `<div class="muted vi-instr">${esc(p.vi)}</div>` : ""}
+          ${p.audioLines ? `<div class="row" style="margin:.4rem 0 .6rem"><button class="btn primary sm" data-pplay="${partNo}">🔊 Listen to the recording</button><small class="plays" id="ppl${partNo}">×${MAX_PLAYS}</small></div>` : ""}
           ${p.passage ? `<div class="passage">${esc(p.passage)}</div>` : ""}
+          ${p.clozeMc ? `<div class="passage">${esc(p.clozeMc).replace(/\{(\d)\}/g, "<b>(<span>$1</span>) ________</b>")}</div>` : ""}
           ${p.ideas ? `<ul class="ideas">${p.ideas.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
           ${p.box ? `<div class="match-box ${p.boxPics ? "pics" : ""}">${p.box.map((b) => `<div><b>${b.k}.</b> ${p.boxPics ? `<span class="ex-pic">${b.pic}</span>` : esc(b.text)}</div>`).join("")}</div>` : ""}
           ${p.cloze ? `<div class="bankbox">${p.bank.map((b) => `<span>${esc(b)}</span>`).join("")}</div><div class="passage">${esc(p.cloze).replace(/\{(\d)\}/g, "<b>(<span>$1</span>) ________</b>")}</div>` : ""}
@@ -626,6 +716,16 @@ function runExam(meta, ex) {
   }));
   $$("[data-goto]").forEach((b) => (b.onclick = () => $("#it" + b.dataset.goto).scrollIntoView({ behavior: "smooth", block: "center" })));
 
+  const partAudio = {};
+  let pIdx = 0; ex.sections.forEach((s) => s.parts.forEach((p) => { pIdx++; if (p.audioLines) partAudio[pIdx] = p.audioLines; }));
+  $$("[data-pplay]").forEach((b) => (b.onclick = () => {
+    const k = b.dataset.pplay; plays["p" + k] = plays["p" + k] || 0;
+    if (plays["p" + k] >= MAX_PLAYS) return;
+    plays["p" + k]++; playPartAudio(partAudio[k], rate);
+    const left = MAX_PLAYS - plays["p" + k];
+    $("#ppl" + k).textContent = "×" + left;
+    if (!left) b.disabled = true;
+  }));
   $$("[data-play]").forEach((b) => (b.onclick = () => {
     const i = b.dataset.play; plays[i] = plays[i] || 0;
     if (plays[i] >= MAX_PLAYS) return;
@@ -715,7 +815,7 @@ function runExam(meta, ex) {
     const answered = items.filter((it) => ans[it.idx] !== undefined && ans[it.idx] !== "").length;
     if (!force && answered < total && !confirm(`Bạn mới làm ${answered}/${total} câu. Vẫn nộp bài?`)) return;
     submitted = true; stopExamTimer(); speechSynthesis.cancel();
-    const res = gradeExam(ex, ans);
+    const res = gradeExam(ex, ans, g);
     const used = Math.max(1, Math.round((Date.now() - started) / 60000));
     if (meta.onSave) meta.onSave(res, used);
     // từ làm sai → đưa vào Ôn tập
@@ -754,7 +854,7 @@ function showResult(meta, ex, ans, res, used) {
     else if (it.t === "complete") q = `🔊 ${dlg(it.say)}`;
     else if (it.t === "tf") q = `${it.say ? `🔊 ${dlg(it.say)}<br>` : ""}${it.pic ? it.pic + " " : ""}<i>${esc(it.q)}</i>`;
     else if (it.t === "odd") q = it.opts.map(esc).join(" · ");
-    else if (it.t === "choice") q = it.pic || esc(it.q);
+    else if (it.t === "choice") q = it.pic || (it.richQ ? fmtError(it.q) : it.q ? esc(it.q) : it.opts.map((o) => (it.richOpts ? fmtUnder(o) : esc(o))).join(" · "));
     else if (it.t === "match") q = it.say ? `🔊 ${dlg(it.say)}` : it.pic || esc(it.q);
     else if (it.t === "letterIn") q = `${it.pic} ${esc(it.masked)}`;
     else if (it.t === "cloze") q = `(${it.n})`;
@@ -762,8 +862,9 @@ function showResult(meta, ex, ans, res, used) {
     else if (it.t === "clue") q = esc(it.q);
     else if (it.t === "write") q = `${it.pic} ${esc(it.dashes)}`;
     else if (it.t === "speak") q = `👩‍🏫 ${esc(it.q)}${it.pic ? " " + it.pic : ""}<br><span class="muted">Mẫu: ${esc(it.model)}</span>`;
+    const showVal = (v) => (it.richOpts ? fmtUnder(v) : esc(v));
     return `<tr class="${ok ? "r-ok" : "r-bad"}"><td>${++num}</td><td>${ok ? "✅" : "❌"}</td><td>${q}</td>
-      <td>${ok ? esc(given) : `<s>${esc(given)}</s><br><b>${esc(right)}</b>`}${it.explain && !ok ? `<div class="muted">${esc(it.explain)}</div>` : ""}</td></tr>`;
+      <td>${ok ? showVal(given) : `<s>${showVal(given)}</s><br><b>${showVal(right)}</b>`}${it.explain && !ok ? `<div class="muted">${esc(it.explain)}</div>` : ""}</td></tr>`;
   };
   const sc = res.score;
   app.innerHTML = `<div class="act">
