@@ -905,12 +905,155 @@ function runExam(meta, ex) {
   $("#submitSide").onclick = () => submit(false);
 }
 
+// ---------- Giải thích vì sao đúng/sai (hiện cho mọi câu sau khi nộp bài) ----------
+let LEX = null;
+function lex() {
+  if (LEX) return LEX;
+  const words = new Map(), sents = new Map();
+  for (const g of Object.keys(G)) for (const u of unitsOf(+g)) {
+    for (const w of u.words) words.set(w.en.toLowerCase(), w);
+    for (const st of u.sentences) {
+      const en = st.en.split(" – "), vi = st.vi.split(" – ");
+      en.forEach((e, i) => sents.set(norm(e), vi[i] || st.vi)); sents.set(norm(st.en), st.vi);
+    }
+  }
+  return (LEX = { words, sents });
+}
+const viOf = (en) => { const w = lex().words.get(String(en).toLowerCase()); return w ? w.vi : ""; };
+const withVi = (en) => { const v = viOf(en); return `<b>${esc(en)}</b>${v ? ` (= ${esc(v)})` : ""}`; };
+const sentVi = (en) => lex().sents.get(norm(en)) || "";
+const splitSents = (t) => String(t).split(/(?<=[.!?])\s+/);
+// Tên nhóm cho dạng Odd one out (tra theo một từ đại diện trong nhóm)
+const ODD_NAMES = { city: "nơi ở (thành phố, làng quê…)", American: "quốc tịch", friendly: "tính từ chỉ tính cách", always: "trạng từ chỉ tần suất",
+  firefighter: "nghề nghiệp", crayon: "đồ dùng học tập", above: "giới từ chỉ vị trí", aquarium: "địa điểm vui chơi", pizza: "đồ ăn",
+  "milk tea": "đồ uống", headache: "bệnh, triệu chứng", spring: "các mùa", hot: "tính từ chỉ thời tiết", jeans: "quần áo",
+  ant: "con vật trong truyện", bus: "phương tiện giao thông", beautiful: "tính từ miêu tả nơi chốn" };
+function catName(word) {
+  const k = (window.ODD_CATS || []).find((c) => c.w.some((w) => w.toLowerCase() === String(word).toLowerCase()));
+  return k ? ODD_NAMES[k.w.find((w) => ODD_NAMES[w])] || "" : "";
+}
+const IRREG = { be: ["am", "is", "are", "was", "were"], go: ["went", "goes"], have: ["had", "has"], do: ["did", "does"], make: ["made"], take: ["took"],
+  buy: ["bought"], eat: ["ate"], run: ["ran"], see: ["saw"], get: ["got"], come: ["came"], lose: ["lost"], fall: ["fell"], swim: ["swam"],
+  drink: ["drank"], write: ["wrote"], sing: ["sang"], give: ["gave"], ride: ["rode"], wear: ["wore"], fly: ["flew"], spend: ["spent"],
+  meet: ["met"], leave: ["left"], think: ["thought"], teach: ["taught"], win: ["won"], sleep: ["slept"], feel: ["felt"], keep: ["kept"] };
+function tenseNote(sentence) {
+  const t = " " + String(sentence).toLowerCase().replace(/[.,!?]/g, " ") + " ";
+  if (/ going to /.test(t)) return "Dự định trong tương lai → <b>be going to + V</b>.";
+  if (/ (will|won't) |'ll /.test(t)) return "Việc sẽ xảy ra trong tương lai → <b>will + V</b>.";
+  if (/ (should|shouldn't) /.test(t)) return "Lời khuyên → <b>should + V</b> (động từ nguyên mẫu).";
+  if (/ would like to |'d like to /.test(t)) return "Mong muốn → <b>would like to + V</b>.";
+  if (/ (yesterday|last|ago) /.test(t) || / (was|were|did|didn't|wasn't|weren't) /.test(t)) return "Có dấu hiệu quá khứ (yesterday, last…, ago) hoặc did/was/were → <b>thì quá khứ đơn</b>.";
+  if (/ (am|is|are)\s+\w+ing |'(m|s|re)\s+\w+ing /.test(t)) return "Hành động đang diễn ra → <b>thì hiện tại tiếp diễn</b> (be + V-ing).";
+  if (/ (every|always|usually|often|sometimes|never|once|twice|times) /.test(t) || / (does|doesn't) /.test(t)) return "Thói quen, việc lặp lại → <b>thì hiện tại đơn</b>; chủ ngữ he/she/it thì động từ thêm -s/-es.";
+  if (/ can /.test(t)) return "Khả năng / cách thức → <b>can + V</b>.";
+  return "";
+}
+function verbChanges(clue, answer) {
+  const words = norm(answer).split(" "); const out = [];
+  for (const seg of String(clue).replace(/[?.]$/, "").split("/").map((x) => norm(x)).filter(Boolean)) {
+    if (seg.includes(" ") || words.includes(seg)) continue;
+    const f = (IRREG[seg] || []).find((x) => words.includes(x)) || words.find((x) => x.length > seg.length && x.startsWith(seg.slice(0, Math.max(2, seg.length - 1))));
+    if (f) out.push(`${esc(seg)} → <b>${esc(f)}</b>`);
+  }
+  return out;
+}
+const diffWords = (a, b) => { const B = new Set(norm(b).split(" ")); return norm(a).split(" ").filter((x) => x && !B.has(x)); };
+const STOPW = new Set("the and are was were for with you your his her their our its this that they she has have had does did will would can not but from into about there what when where who why how very really also".split(" "));
+function bestSentence(text, q) {
+  // Câu căn cứ = câu có nhiều từ có nghĩa (không tính the/and/was…) trùng với câu hỏi nhất; hoà thì lấy câu ngắn hơn
+  const stem = (x) => x.replace(/(ing|ed)$/, "").replace(/(?<=(?:[sxzo]|ch|sh))es$/, "").replace(/(?<!s)s$/, "");
+  const names = new Set((String(q).match(/\b[A-Z][a-z]+/g) || []).map((x) => x.toLowerCase())); // tên riêng tính nửa điểm
+  const qw = new Map(norm(q).split(" ").filter((x) => x.length > 2 && !STOPW.has(x)).map((x) => [stem(x), names.has(x) ? 0.5 : 1])); let best = "", sc = 0;
+  for (const st of splitSents(String(text).replace(/\{(\d)\}/g, "___"))) {
+    const n = [...new Set(norm(st).split(" ").map(stem))].reduce((a, x) => a + (qw.get(x) || 0), 0);
+    if (n > sc || (n === sc && n > 0 && st.length < best.length)) { sc = n; best = st; }
+  }
+  return sc >= 1 ? best : "";
+}
+const QW = [["how often", "hỏi mức độ thường xuyên → trả lời bằng always / once a week…"], ["how far", "hỏi khoảng cách → It's about … kilometres"],
+  ["how many", "hỏi số lượng → trả lời bằng con số"], ["how much", "hỏi lượng (danh từ không đếm được)"], ["how can", "hỏi cách thức / phương tiện → by bus, on foot…"],
+  ["how s the weather", "hỏi thời tiết → It's hot / cold…"], ["how old", "hỏi tuổi"], ["how are", "hỏi thăm sức khoẻ"], ["how do", "hỏi cách thức"], ["how does", "hỏi cách thức"],
+  ["why", "hỏi lý do → trả lời bằng Because…"], ["where", "hỏi nơi chốn → trả lời bằng địa điểm"], ["when", "hỏi thời gian"], ["what time", "hỏi giờ"],
+  ["whose", "hỏi đồ vật của ai → It's …'s"], ["who", "hỏi người"], ["what nationality", "hỏi quốc tịch"], ["what", "hỏi cái gì / việc gì"],
+  ["did", "câu hỏi Yes/No ở quá khứ → Yes, … did / No, … didn't"], ["does", "câu hỏi Yes/No → Yes, … does / No, … doesn't"], ["do", "câu hỏi Yes/No → Yes, … do / No, … don't"],
+  ["will", "câu hỏi Yes/No ở tương lai → Yes, … will / No, … won't"], ["was", "câu hỏi Yes/No với was/were"], ["were", "câu hỏi Yes/No với was/were"],
+  ["is", "câu hỏi Yes/No với to be"], ["are", "câu hỏi Yes/No với to be"], ["can", "hỏi khả năng → Yes, … can / No, … can't"], ["could", "lời đề nghị lịch sự"]];
+const qwNote = (q) => { const t = norm(q) + " "; const f = QW.find(([k]) => t.startsWith(k + " ")); return f ? f[1] : ""; };
+
+function explainItem(it, p) {
+  const dl = (say) => (Array.isArray(say) ? say : [say]).map((x) => `“${esc(x)}”`).join(" – ");
+  const vi = (x) => { const v = sentVi(x); return v ? ` <span class="muted">(${esc(v)})</span>` : ""; };
+  switch (it.t) {
+    case "pic": { const o = it.opts.find((x) => x.val === it.ans); return `Bài nghe: ${dl(it.say)} → nhắc đến ${withVi(it.ans)}, nên chọn tranh ${o ? o.pic : ""}.`; }
+    case "word":
+      if (it.say.length > 1) {
+        const ws = it.opts.map((w) => lex().words.get(w.toLowerCase())).filter((w) => w && w.ipa);
+        return `Trọng âm: ${ws.map((w) => `${esc(w.en)} ${esc(w.ipa)}`).join(" · ")}. Dấu ˈ đứng trước âm tiết được nhấn; <b>${esc(it.ans)}</b> nhấn khác hai từ còn lại.`;
+      }
+      return `Máy đọc từ <b>${esc(it.ans)}</b>. Các từ ${it.opts.map((o) => `“${esc(o)}”`).join(", ")} chỉ khác nhau một âm, hãy nghe kỹ âm đó.`;
+    case "complete": { const last = it.say[it.say.length - 1]; return `Câu nghe được: “${esc(last)}”${vi(last)} → từ còn thiếu là ${withVi(it.ans)}.`; }
+    case "tf": {
+      if (it.pic) return `Bài nghe: ${dl(it.say)}; tranh là ${it.pic} ${withVi(it.ansText)} → ${it.ans === "True" ? "khớp nhau nên chọn True" : "không khớp nên chọn False"}.`;
+      if (it.say) {
+        const last = it.say[it.say.length - 1];
+        if (it.ans === "True") return `Bài nghe nói: “${esc(last)}”${vi(last)} – đúng như câu đã cho → True.`;
+        const d = diffWords(it.q, last);
+        return `Bài nghe nói: “${esc(last)}”${vi(last)}, còn câu đã cho ghi ${d.length ? `“<b>${esc(d.join(" "))}</b>”` : "khác đi"} → False.`;
+      }
+      const src = p.passage || (p.audioLines || []).join(" "); const st = src && bestSentence(src, it.q);
+      return st ? `${p.audioLines ? "Bài nghe" : "Bài đọc"} có câu: “${esc(st)}” → câu “${esc(it.q)}” là <b>${it.ans}</b>.`
+        : `Câu “${esc(it.q)}” ${it.ans === "True" ? "đúng với" : "không đúng với"} nội dung ${p.audioLines ? "bài nghe" : "bài đọc"} → <b>${it.ans}</b>.`;
+    }
+    case "odd": {
+      const others = it.opts.filter((o) => o !== it.ans); const a = catName(others[0]), b = catName(it.ans);
+      return `${others.map(withVi).join(", ")} ${a ? `đều là <b>${a}</b>` : "cùng một nhóm"}; còn ${withVi(it.ans)}${b ? ` là <b>${b}</b>` : " thuộc nhóm khác"}.`;
+    }
+    case "choice": {
+      if (it.explain) return esc(it.explain);
+      if (it.pic) return `Tranh ${it.pic} là ${withVi(it.ans)}.`;
+      if (p.clozeMc) {
+        const m = String(it.q).match(/\((\d+)\)/); const st = m && splitSents(p.clozeMc).find((x) => x.includes(`{${m[1]}}`));
+        if (st) return `Câu đầy đủ: “${esc(st.replace(`{${m[1]}}`, it.ans).replace(/\{\d\}/g, "___"))}”.`;
+      }
+      if (p.passage || p.audioLines) { const st = bestSentence(p.passage || p.audioLines.join(" "), `${it.q} ${it.ans}`); if (st) return `Căn cứ trong ${p.audioLines ? "bài nghe" : "bài đọc"}: “${esc(st)}”.`; }
+      if (!it.q) {
+        const ws = it.opts.map((w) => lex().words.get(w.replace(/[\[\]]/g, "").toLowerCase())).filter((w) => w && w.ipa);
+        const plain = it.ans.replace(/[\[\]]/g, "");
+        const what = /stress/i.test(p.title) ? "có trọng âm chính rơi vào âm tiết khác ba từ còn lại" : "có phần gạch chân phát âm khác ba từ còn lại";
+        return `<b>${esc(plain)}</b> ${what}.${ws.length ? " Phiên âm: " + ws.map((w) => `${esc(w.en)} ${esc(w.ipa)}`).join(" · ") + "." : ""}`;
+      }
+      return `Đáp án đúng là “${esc(it.ans)}”.`;
+    }
+    case "match":
+      if (it.say) return `Bài nghe: ${dl(it.say)} → nói về ${withVi(it.ansText)}, đó là tranh ${it.ans}.`;
+      if (it.pic) return `Tranh ${it.pic} là ${withVi(it.ansText)}.`;
+      { const n = qwNote(it.q); return `“${esc(it.q)}”${vi(it.q)}${n ? ` – ${n}` : ""} → hợp với “${esc(it.ansText)}”${vi(it.ansText)}.`; }
+    case "letterIn": return `Từ đúng là ${withVi(it.full)}, chữ còn thiếu là “${esc(it.ans)}”.`;
+    case "write": return `Tranh ${it.pic} là ${withVi(it.ans)}.`;
+    case "cloze": {
+      const st = splitSents(p.cloze || "").find((x) => x.includes(`{${it.n}}`));
+      return `${st ? `Câu đầy đủ: “${esc(st.replace(`{${it.n}}`, it.ans).replace(/\{\d\}/g, "___"))}”. ` : ""}${withVi(it.ans)} hợp nghĩa và đúng ngữ pháp ở chỗ này.`;
+    }
+    case "order": { const tn = tenseNote(it.ans); return `Câu đúng: “${esc(it.ans)}”${vi(it.ans)}.${tn ? " " + tn : ""}`; }
+    case "clue": {
+      const ch = it.cue ? [] : verbChanges(it.q, it.ans); const tn = tenseNote(it.ans);
+      return `Câu đúng: “${esc(it.ans)}”${vi(it.ans)}.${tn ? " " + tn : ""}${ch.length ? ` Động từ đổi: ${ch.join(", ")}.` : ""}${it.alts.length > 1 ? ` Cũng chấp nhận: ${it.alts.slice(1).map((a) => `“${esc(a)}”`).join(", ")}.` : ""}`;
+    }
+    case "fix": { const tn = tenseNote(it.s.replace(/[\[\]]/g, "")); return `Phần sai là (${it.ans}) “${esc(it.wrong)}”, sửa thành “${esc(it.alts.join(" / "))}”.${tn ? " " + tn : ""}`; }
+    case "gap": return `Đáp án chấp nhận: ${it.alts.map((a) => `“${esc(a)}”`).join(", ")}.`;
+    case "openq": return `Câu trả lời mẫu: “${esc(it.ans)}”.`;
+    case "pron": return esc(it.explain || "");
+    case "speak": return it.mode === "word" ? `Cần nói được từ ${withVi(it.target)}.` : `Trả lời mẫu: “${esc(it.model)}”${vi(it.model)}.`;
+  }
+  return "";
+}
+
 function showResult(meta, ex, ans, res, used) {
   const nav = meta.onDone ? meta.onDone(res) : {};
   if (res.score >= 9) { confetti(); fanfare(); } else if (res.score >= 5) fanfare();
   let num = 0;
   const dlg = (say) => (Array.isArray(say) ? say.map((s) => esc(s)).join(" <span class='muted'>→</span> ") : esc(say));
-  const showAns = (it) => {
+  const showAns = (it, p) => {
     const val = ans[it.idx]; const ok = earned(it, val) === 1;
     if (scored(it)) return `<tr class="${ok ? "r-ok" : "r-bad"}"><td>${++num}</td><td>${ok ? "✅" : "📝"}</td><td>${it.t === "talk" ? "🗣️ " + esc(it.q) : "✍️ Đoạn văn"}<br><span class="muted">Mẫu: ${esc(it.model)}</span></td>
       <td><b>${+val || 0}/${it.max} điểm</b></td></tr>`;
@@ -943,8 +1086,9 @@ function showResult(meta, ex, ans, res, used) {
     else if (it.t === "speak") q = `👩‍🏫 ${esc(it.q)}${it.pic ? " " + it.pic : ""}<br><span class="muted">Mẫu: ${esc(it.model)}</span>`;
     const showVal = (v) => (it.richOpts ? fmtUnder(v) : esc(v));
     return `<tr class="${ok ? "r-ok" : "r-bad"}"><td>${++num}</td><td>${ok ? "✅" : "❌"}</td><td>${q}</td>
-      <td>${ok ? showVal(shown) : `<s>${showVal(shown)}</s><br><b>${showVal(right)}</b>`}${it.explain && !ok ? `<div class="muted">${esc(it.explain)}</div>` : ""}</td></tr>`;
+      <td>${ok ? showVal(shown) : `<s>${showVal(shown)}</s><br><b>${showVal(right)}</b>`}${why(it, p)}</td></tr>`;
   };
+  function why(it, p) { let e = ""; try { e = explainItem(it, p); } catch (err) { e = ""; } return e ? `<div class="why">💡 ${e}</div>` : ""; }
   const sc = res.score;
   app.innerHTML = `<div class="act">
     <div class="card finish">
@@ -959,8 +1103,8 @@ function showResult(meta, ex, ans, res, used) {
         ${nav.next ? `<a class="btn big" href="${nav.next}">${esc(nav.nextLabel || "Tiếp")} ➜</a>` : ""}</div>
     </div>
     <div class="card mt"><h2>📋 Xem lại bài làm</h2>
-      ${ex.sections.map((s) => `<h3 class="mt">${esc(s.vi)} (${esc(s.skill)})</h3><table class="review">${s.parts.map((p) => p.items.map(showAns).join("")).join("")}</table>`).join("")}
-      <p class="muted">Các từ làm sai đã được thêm vào mục Ôn tập.</p>
+      ${ex.sections.map((s) => `<h3 class="mt">${esc(s.vi)} (${esc(s.skill)})</h3><table class="review">${s.parts.map((p) => p.items.map((it) => showAns(it, p)).join("")).join("")}</table>`).join("")}
+      <p class="muted">💡 Mỗi câu có giải thích vì sao đúng / sai. Các từ làm sai đã được thêm vào mục Ôn tập.</p>
     </div></div>`;
   $("#again").onclick = nav.again || (() => render());
   window.scrollTo(0, 0);

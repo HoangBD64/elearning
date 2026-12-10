@@ -561,3 +561,7 @@ details.embed iframe { width: 100%; height: 520px; border: 1px solid var(--line)
 .passage.convo div { margin: .15rem 0; }
 .ex-item input.wide { width: 100%; max-width: 640px; }
 .fix-row .ex-opts.letters { grid-template-columns: repeat(4, 54px); margin-top: 0; }
+
+/* Giải thích sau khi nộp bài */
+.why { margin-top: .4rem; font-size: .9rem; font-weight: 500; color: #4a5568; background: #f5f8ff; border-left: 3px solid var(--primary); padding: .4rem .6rem; border-radius: 4px; line-height: 1.5; }
+.why b { color: var(--text); }
