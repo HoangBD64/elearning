@@ -41,6 +41,7 @@ Nguồn cấu trúc: bảng "Cấu trúc đề" trong Ngân hàng đề kiểm t
 - Phần nghe của đề: mỗi lần bấm 🔊, máy đọc "Number …" rồi đọc đoạn hội thoại **2 lần** như file nghe thật (giọng nữ hỏi, giọng nam đáp). Mỗi câu bấm nghe tối đa 2 lần.
 
 ## Tính năng
+- **🎬 Nghe giọng thật**: mỗi Unit nhúng một video YouTube có giọng người bản xứ. Lớp 1 là bài phát âm chữ cái của Unit (Jack Hartmann). Lớp 5 là bài hát hoặc truyện theo chủ đề (Super Simple Songs, Fun Kids English, Dream English…). Lớp 8 là BBC Learning English, Easy English, National Geographic, NASA. Danh sách nằm trong `UNIT_VIDEOS` ở cuối `js/data.js`. Video nào bị gỡ thì thay id ở đó.
 - **Chọn người học** bằng hình đại diện, nhiều bạn dùng chung một máy được. Mỗi bạn chọn lớp riêng và đổi lớp bất cứ lúc nào.
 - **Sao ⭐ cho mỗi bài**: kiểm tra đúng từ 50% được 1 sao, từ 80% được 2 sao, 100% được 3 sao.
 - **Ôn tập thông minh**: từ nào bạn bấm "chưa nhớ" hoặc làm sai sẽ được tự nhắc lại đúng lúc, theo kiểu Anki.

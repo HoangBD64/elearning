@@ -264,6 +264,12 @@ function viewHome() {
 }
 
 // ================= Trang bài học =================
+function videoCard(id) {
+  const v = (window.UNIT_VIDEOS || {})[id]; if (!v) return "";
+  return `<div class="card video-card mt"><div class="row between"><h2>🎬 Nghe giọng thật</h2><a class="muted" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener">Mở trên YouTube ↗</a></div>
+    <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${v[0]}?rel=0" title="Video ${esc(v[1])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <small class="muted">Video của kênh ${esc(v[1])} trên YouTube</small></div>`;
+}
 function viewUnit(id) {
   const f = findUnit(id); if (!f) return (location.hash = "#/");
   const { u, g, idx } = f; const s = us(u.id);
@@ -280,6 +286,7 @@ function viewUnit(id) {
         <span class="step-num">${s.steps[st.k] ? "✓" : k + 1}</span><span class="step-icon">${st.icon}</span>
         <span><b>${st.name}</b><small>${st.desc}${st.k === "test" && s.best ? ` · Cao nhất: ${s.best}%` : ""}</small></span><span class="go">›</span></a>`).join("")}
     </div>
+    ${videoCard(u.id)}
     <div id="unitAudio" class="mt"></div>
     <div class="row between mt"><h2>Từ vựng</h2><span class="muted">Chạm để nghe</span></div>
     <div class="word-grid">${u.words.map((w) => `<button class="word-tile" data-say="${esc(w.en)}"><span class="pic">${w.pic}</span><b>${esc(w.en)}</b><small>${esc(w.vi)}</small></button>`).join("")}</div>`;
