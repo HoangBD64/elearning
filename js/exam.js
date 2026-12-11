@@ -1051,61 +1051,51 @@ function explainItem(it, p) {
 function showResult(meta, ex, ans, res, used) {
   const nav = meta.onDone ? meta.onDone(res) : {};
   if (res.score >= 9) { confetti(); fanfare(); } else if (res.score >= 5) fanfare();
-  let num = 0;
-  const dlg = (say) => (Array.isArray(say) ? say.map((s) => esc(s)).join(" <span class='muted'>→</span> ") : esc(say));
-  const showAns = (it, p) => {
+  const why = (it, p) => { let e = ""; try { e = explainItem(it, p); } catch (err) { e = ""; } return e ? `<div class="why">💡 ${e}</div>` : ""; };
+  // Đáp án + giải thích hiện ngay dưới từng câu
+  const feedback = (it, p) => {
     const val = ans[it.idx]; const ok = earned(it, val) === 1;
-    if (scored(it)) return `<tr class="${ok ? "r-ok" : "r-bad"}"><td>${++num}</td><td>${ok ? "✅" : "📝"}</td><td>${it.t === "talk" ? "🗣️ " + esc(it.q) : "✍️ Đoạn văn"}<br><span class="muted">Mẫu: ${esc(it.model)}</span></td>
-      <td><b>${+val || 0}/${it.max} điểm</b></td></tr>`;
+    if (scored(it)) return { ok, html: `${ok ? "✅" : "📝"} <b>${+val || 0}/${it.max} điểm</b><br><span class="muted">Mẫu: ${esc(it.model)}</span>` };
     const given = it.t === "speak" ? (val === true ? "Đạt" : val === false ? "Chưa đạt" : "—") : val ? String(val) : "— (bỏ trống)";
     let right = it.ans;
     if (it.t === "pron") right = it.ans.replace(/[\[\]]/g, "");
     if (it.t === "gap") right = it.alts.join(" / ");
     if (it.t === "fix") right = `${it.ans}. ${it.wrong} → ${it.alts.join(" / ")}`;
-    const shown = it.t === "fix" && val ? String(val).replace("|", ". → ") : it.t === "pron" ? given.replace(/[\[\]]/g, "") : given;
     if (it.t === "speak") right = "Đạt";
     if (it.t === "match") right = `${it.ans}. ${it.ansText}`;
     if (it.t === "letterIn") right = `${it.ans} (${it.full})`;
-    let q = "";
-    if (it.t === "pic") q = `🔊 ${dlg(it.say)} ${it.opts.find((o) => o.val === it.ans).pic}`;
-    else if (it.t === "word") q = `🔊 ${it.say.map((x) => `"${esc(x)}"`).join(", ")}`;
-    else if (it.t === "complete") q = `🔊 ${dlg(it.say)}`;
-    else if (it.t === "tf") q = `${it.say ? `🔊 ${dlg(it.say)}<br>` : ""}${it.pic ? it.pic + " " : ""}<i>${esc(it.q)}</i>`;
-    else if (it.t === "odd") q = it.opts.map(esc).join(" · ");
-    else if (it.t === "choice") q = it.pic || (it.richQ ? fmtError(it.q) : it.q ? esc(it.q) : it.opts.map((o) => (it.richOpts ? fmtUnder(o) : esc(o))).join(" · "));
-    else if (it.t === "match") q = it.say ? `🔊 ${dlg(it.say)}` : it.pic || esc(it.q);
-    else if (it.t === "letterIn") q = `${it.pic} ${esc(it.masked)}`;
-    else if (it.t === "cloze") q = `(${it.n})`;
-    else if (it.t === "order") q = esc(it.ord.map((k) => it.toks[k]).join(" / "));
-    else if (it.t === "clue") q = esc(it.q);
-    else if (it.t === "pron") q = it.opts.map(underl).join(" · ");
-    else if (it.t === "fix") q = fixHtml(it);
-    else if (it.t === "gap") q = `(${it.n})`;
-    else if (it.t === "openq") q = esc(it.q);
-    else if (it.t === "write") q = `${it.pic} ${esc(it.dashes)}`;
-    else if (it.t === "speak") q = `👩‍🏫 ${esc(it.q)}${it.pic ? " " + it.pic : ""}<br><span class="muted">Mẫu: ${esc(it.model)}</span>`;
+    const shown = it.t === "fix" && val ? String(val).replace("|", ". → ") : it.t === "pron" ? given.replace(/[\[\]]/g, "") : given;
     const showVal = (v) => (it.richOpts ? fmtUnder(v) : esc(v));
-    return `<tr class="${ok ? "r-ok" : "r-bad"}"><td>${++num}</td><td>${ok ? "✅" : "❌"}</td><td>${q}</td>
-      <td>${ok ? showVal(shown) : `<s>${showVal(shown)}</s><br><b>${showVal(right)}</b>`}${why(it, p)}</td></tr>`;
+    // câu chọn tranh: đáp án được tô xanh trên chính ô tranh
+    const rightTxt = it.t === "pic" ? `ô ${ABC[it.opts.findIndex((o) => o.val === it.ans)]}` : showVal(right);
+    return { ok, html: `${ok ? "✅ Đúng" : `❌ Bạn trả lời: <s>${it.t === "pic" ? esc(val ? `ô ${ABC[it.opts.findIndex((o) => o.val === val)]}` : given) : showVal(shown)}</s> → Đáp án: <b>${rightTxt}</b>`}${why(it, p)}` };
   };
-  function why(it, p) { let e = ""; try { e = explainItem(it, p); } catch (err) { e = ""; } return e ? `<div class="why">💡 ${e}</div>` : ""; }
+  ex.sections.forEach((s) => s.parts.forEach((p) => p.items.forEach((it) => {
+    const box = $("#it" + it.idx); if (!box) return;
+    const f = feedback(it, p);
+    box.insertAdjacentHTML("beforeend", `<div class="ex-fb ${f.ok ? "r-ok" : "r-bad"}">${f.html}</div>`);
+    $$(`[data-i="${it.idx}"]`).forEach((b) => { if (isCorrect(it, b.dataset.v)) b.classList.add("right"); else if (b.classList.contains("sel")) b.classList.add("wrong"); });
+    const q = $(`[data-goto="${it.idx}"]`); if (q) q.className = f.ok ? "ok" : "bad";
+  })));
+  // khoá bài làm
+  $$(".exam input, .exam select, .exam textarea, .exam .ex-opt, .exam .ex-tile, .exam .chipw, .exam [data-score], .exam [data-sp], .exam [data-mic], .exam [data-talk]").forEach((x) => (x.disabled = true));
+  $(".exam").classList.add("locked");
+  $$("#submitTop, #submitBottom, #timer").forEach((b) => (b.style.display = "none"));
+  // Kết quả ở thanh bên phải
   const sc = res.score;
-  app.innerHTML = `<div class="act">
-    <div class="card finish">
-      <div class="eyebrow">${esc(meta.title)}${nav.label ? " · " + esc(nav.label) : ""}</div>
+  $(".exam-panel").classList.add("done");
+  const tab = $('[data-ptab="st"]'); tab.textContent = "Kết quả"; tab.click();
+  $('[data-pane="qs"] .muted').textContent = "Xanh: đúng · Đỏ: sai. Bấm số để xem đáp án câu đó.";
+  $('[data-pane="st"]').innerHTML = `<div class="res-side">
       <div class="score-big s${sc >= 9 ? 3 : sc >= 5 ? 2 : 1}">${sc}<small>/10</small></div>
-      <h2>${ratingOf(sc)}</h2>
-      <p class="muted" style="font-weight:700">Điểm chi tiết: ${fmtPts(res.raw)} · Làm trong ${used} phút</p>
-      ${meta.practice ? "" : `<table class="mt" style="max-width:460px;margin:0 auto">${res.secs.map((s) => `<tr><td><b>${s.vi}</b></td><td>${s.ok}/${s.total} câu</td><td>${fmtPts(s.pts)} / ${fmtPts(s.max)} điểm</td></tr>`).join("")}</table>`}
-      <p class="muted mt" style="font-size:.85rem">Mức đánh giá chỉ để tham khảo. Theo Thông tư 27, điểm bài kiểm tra là số nguyên và không cho điểm 0.</p>
-      <div class="row center mt"><a class="btn primary big" href="${meta.back}">${meta.practice ? "Chọn dạng khác" : "Danh sách đề"}</a>
-        <button class="btn big" id="again">↻ ${meta.practice ? "Làm bộ mới" : "Làm lại đề này"}</button>
-        ${nav.next ? `<a class="btn big" href="${nav.next}">${esc(nav.nextLabel || "Tiếp")} ➜</a>` : ""}</div>
-    </div>
-    <div class="card mt"><h2>📋 Xem lại bài làm</h2>
-      ${ex.sections.map((s) => `<h3 class="mt">${esc(s.vi)} (${esc(s.skill)})</h3><table class="review">${s.parts.map((p) => p.items.map((it) => showAns(it, p)).join("")).join("")}</table>`).join("")}
-      <p class="muted">💡 Mỗi câu có giải thích vì sao đúng / sai. Các từ làm sai đã được thêm vào mục Ôn tập.</p>
-    </div></div>`;
+      <h3>${ratingOf(sc)}</h3>
+      <p class="muted">Điểm chi tiết: ${fmtPts(res.raw)} · ${used} phút</p>
+      ${meta.practice ? "" : `<table class="struct">${res.secs.map((s) => `<tr><td>${esc(s.vi)}</td><td>${s.ok}/${s.total}</td><td>${fmtPts(s.pts)}/${fmtPts(s.max)}</td></tr>`).join("")}</table>`}
+      <p class="muted" style="font-size:.78rem">Đáp án và giải thích hiện ngay dưới mỗi câu. Mở "Bảng câu hỏi" để thấy câu đúng (xanh) / sai (đỏ). Từ làm sai đã được thêm vào Ôn tập.</p>
+    </div>`;
+  $("#submitSide").outerHTML = `<button class="btn primary block mt" id="again">↻ ${meta.practice ? "Làm bộ mới" : "Làm lại đề này"}</button>
+    ${nav.next ? `<a class="btn block mt" href="${nav.next}">${esc(nav.nextLabel || "Tiếp")} ➜</a>` : ""}
+    <a class="btn block mt" href="${meta.back}">${meta.practice ? "Chọn dạng khác" : "Danh sách đề"}</a>`;
   $("#again").onclick = nav.again || (() => render());
   window.scrollTo(0, 0);
 }
