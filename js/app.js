@@ -206,6 +206,10 @@ function toggleNotes(open = $("#notePanel").hidden) {
 }
 $("#noteBtn").onclick = () => toggleNotes();
 $("#noteClose").onclick = () => toggleNotes(false);
+$("#noteDl").onclick = () => {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([P().notes || ""], { type: "text/plain;charset=utf-8" }));
+  a.download = `ghi-chu-${store.current}-${dayKey()}.txt`; a.click(); URL.revokeObjectURL(a.href);
+};
 $("#noteText").oninput = (e) => { P().notes = e.target.value; save(); $("#noteSaved").textContent = "Đã lưu ✓"; };
 $("#noteText").onkeydown = (e) => { if (e.key === "Escape") { toggleNotes(false); $("#noteBtn").focus(); } };
 
