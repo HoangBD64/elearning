@@ -583,3 +583,13 @@ details.embed iframe { width: 100%; height: 520px; border: 1px solid var(--line)
 .res-side h3 { margin: .2rem 0; }
 .res-side table.struct { text-align: left; margin: .6rem 0; }
 @media (max-width: 1000px) { .exam-panel.done { display: block; position: static; order: -1; } }
+
+/* Sổ ghi chú nổi, mở được ở mọi màn */
+.note-fab { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 40; width: 52px; height: 52px; border-radius: 50%; border: none; background: var(--orange); color: #fff; font-size: 1.5rem; box-shadow: var(--shadow); cursor: pointer; }
+.note-fab[aria-expanded="true"] { background: var(--primary); }
+.note-panel { position: fixed; right: 1.2rem; bottom: 5rem; z-index: 40; width: min(380px, calc(100vw - 2rem)); height: min(460px, calc(100vh - 8rem)); display: flex; flex-direction: column; gap: .5rem; padding: .8rem; }
+.note-panel[hidden], .note-fab[hidden] { display: none; }
+.note-head { display: flex; align-items: center; gap: .5rem; }
+.note-head .muted { flex: 1; font-size: .8rem; }
+.note-panel textarea { flex: 1; resize: none; width: 100%; font: 500 .95rem/1.5 "Inter", sans-serif; padding: .6rem; border: 1px solid var(--line); border-radius: 6px; }
+@media (max-width: 720px) { .note-fab { bottom: 5rem; right: .8rem; } .note-panel { bottom: 9rem; right: .8rem; } }

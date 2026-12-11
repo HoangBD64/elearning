@@ -195,7 +195,19 @@ function renderTopbar(page) {
   // Trang làm bài / làm đề: ẩn sidebar và dải chọn lớp để tập trung
   document.body.classList.toggle("focus", !p || ["do", "exam", "practice-run", "mytest", "who", "new"].includes(page));
   renderBand(); renderSide(page, location.hash.split("/")[2]);
+  $("#noteBtn").hidden = !p;
+  if (!p) toggleNotes(false); else if (!$("#notePanel").hidden && $("#noteText").value !== (p.notes || "")) $("#noteText").value = p.notes || "";
 }
+
+// ================= Sổ ghi chú: mở được ở mọi màn, lưu riêng cho từng người học =================
+function toggleNotes(open = $("#notePanel").hidden) {
+  $("#notePanel").hidden = !open; $("#noteBtn").setAttribute("aria-expanded", open);
+  if (open) { $("#noteText").value = P().notes || ""; $("#noteSaved").textContent = ""; $("#noteText").focus(); }
+}
+$("#noteBtn").onclick = () => toggleNotes();
+$("#noteClose").onclick = () => toggleNotes(false);
+$("#noteText").oninput = (e) => { P().notes = e.target.value; save(); $("#noteSaved").textContent = "Đã lưu ✓"; };
+$("#noteText").onkeydown = (e) => { if (e.key === "Escape") { toggleNotes(false); $("#noteBtn").focus(); } };
 
 function renderBand() {
   const p = P(); const band = $("#band");
