@@ -944,7 +944,7 @@ window.GRADES = {
   }
 };
 
-// Video YouTube giọng bản xứ cho từng Unit: [videoId, kênh]. Đã kiểm tra cho phép nhúng (oEmbed) ngày 2026-12-10.
+// Video YouTube giọng bản xứ cho từng Unit: [videoId, kênh]. Đã kiểm tra cho phép nhúng (oEmbed) và chấm độ khớp từ vựng/độ dài ngày 2026-12-10.
 // Video bị gỡ hoặc tắt nhúng thì chỉ cần thay id ở đây.
 window.UNIT_VIDEOS = {
   "gs1-u01": ["f1bcER1Zzak", "Jack Hartmann"],
@@ -964,13 +964,13 @@ window.UNIT_VIDEOS = {
   "gs1-u15": ["LWMED_3Nvig", "Jack Hartmann"],
   "gs1-u16": ["mQZ-c3_EDj4", "Jack Hartmann"],
   "gs5-u01": ["I_tRSrPru94", "BBC Learning English"],
-  "gs5-u02": ["IjnlkdZvYTE", "Dream English Kids"],
+  "gs5-u02": ["aEM9d_8_i0k", "English Singsing"],
   "gs5-u03": ["l6A2EFkjXq4", "Maple Leaf Learning"],
   "gs5-u04": ["nddRGDEKxA0", "Super Simple Songs"],
-  "gs5-u05": ["ckKQclquAXU", "Fun Kids English"],
+  "gs5-u05": ["2nesqKP9-5c", "Dream English Kids"],
   "gs5-u06": ["2i4CbCINjWA", "English Singsing"],
   "gs5-u07": ["JoDm0RC5gk8", "Fun Kids English"],
-  "gs5-u08": ["hjFaqDNUVFo", "Fun Kids English"],
+  "gs5-u08": ["dbklZrO5H78", "Super Simple Songs"],
   "gs5-u09": ["9PAQzsYmCKU", "Super Simple Songs"],
   "gs5-u10": ["wtX9hMdLuew", "Super Simple Songs"],
   "gs5-u11": ["yDua9ms9_eg", "Super Simple Songs"],
@@ -978,21 +978,21 @@ window.UNIT_VIDEOS = {
   "gs5-u13": ["CXb9llX_LoU", "Super Simple Songs"],
   "gs5-u14": ["qJXBlzzXqnw", "SiSi Kids TV"],
   "gs5-u15": ["5xZYFPJ0fps", "English Singsing"],
-  "gs5-u16": ["rD6FRDd9Hew", "Super Simple Songs"],
+  "gs5-u16": ["owppK-GHPTU", "English Singsing"],
   "gs5-u17": ["QzoQcIYhnqo", "Pinkfong"],
   "gs5-u18": ["Ut-HbauKzDw", "The Singing Walrus"],
   "gs5-u19": ["FxRGkjkVTGA", "Fun Kids English"],
   "gs5-u20": ["sK8T8gbYIfA", "Super Simple Songs"],
-  "gs8-u01": ["AFer9rgkvPs", "Easy English"],
+  "gs8-u01": ["kTf0V4HyFtM", "BBC Learning English"],
   "gs8-u02": ["Z6pHAPhiQqM", "BBC Learning English"],
-  "gs8-u03": ["g8q-Nq-ajx8", "BBC Learning English"],
+  "gs8-u03": ["4YHtcINPkjM", "BBC Learning English"],
   "gs8-u04": ["u_F28_CJaU8", "CNA"],
-  "gs8-u05": ["hGeQsn2QlJg", "Easy English"],
-  "gs8-u06": ["H4yeMxZ07zY", "BBC Learning English"],
-  "gs8-u07": ["mpxwlItsDA8", "BBC Learning English"],
-  "gs8-u08": ["b7WcAmzNZ88", "Easy English"],
-  "gs8-u09": ["_oPb_9gOdn4", "National Geographic"],
-  "gs8-u10": ["StEB_wntlZ0", "BBC Learning English"],
+  "gs8-u05": ["z5H_dK2b7K0", "BBC Learning English"],
+  "gs8-u06": ["8yzy7ucYcII", "BBC Learning English"],
+  "gs8-u07": ["iOao1dfGP2s", "BBC Learning English"],
+  "gs8-u08": ["fUGRyWAyAPA", "BBC Learning English"],
+  "gs8-u09": ["UEH3oRSgVXQ", "BBC Learning English"],
+  "gs8-u10": ["jdu6GCU42zU", "BBC Learning English"],
   "gs8-u11": ["MXCrPmVuXjs", "BBC Learning English"],
-  "gs8-u12": ["T3-3RHYGjX4", "NASA"]
+  "gs8-u12": ["hhmNNs47PMo", "BBC Learning English"]
 };
