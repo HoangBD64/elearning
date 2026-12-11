@@ -40,6 +40,13 @@ window.EXAMS = {
     { id: "g9-gk2", name: "Kiểm tra giữa học kì II", from: 7, to: 9, time: 60, versions: 20 },
     { id: "g9-ck2", name: "Kiểm tra cuối học kì II", from: 7, to: 12, time: 60, versions: 20 },
     { id: "g9-cn", name: "Ôn tập cả năm", from: 1, to: 12, time: 60, versions: 20, texts: ["g9-ck1", "g9-ck2"] }
+  ],
+  6: [
+    { id: "g6-gk1", name: "Kiểm tra giữa học kì I", from: 1, to: 3, time: 60, versions: 20 },
+    { id: "g6-ck1", name: "Kiểm tra cuối học kì I", from: 1, to: 6, time: 60, versions: 20 },
+    { id: "g6-gk2", name: "Kiểm tra giữa học kì II", from: 7, to: 9, time: 60, versions: 20 },
+    { id: "g6-ck2", name: "Kiểm tra cuối học kì II", from: 7, to: 12, time: 60, versions: 20 },
+    { id: "g6-cn", name: "Ôn tập cả năm", from: 1, to: 12, time: 60, versions: 20, texts: ["g6-ck1", "g6-ck2"] }
   ]
 };
 
@@ -337,6 +344,14 @@ window.INTERVIEW = {
     { q: "Which place in Viet Nam would you recommend to foreign tourists?", a: "I would recommend Hoi An because of its ancient town." },
     { q: "How do you use electronic devices for studying?", a: "I use my laptop to attend online lessons and look up information." },
     { q: "What job would you like to do in the future?", a: "I would like to be an architect because I love drawing buildings." }
+  ],
+  6: [
+    { q: "What is the name of your school?", a: "My school is Le Quy Don Secondary School." },
+    { q: "What is your favourite subject? Why?", a: "My favourite subject is English because it is interesting." },
+    { q: "Who is your best friend? What is he or she like?", a: "My best friend is Mai. She is kind and funny." },
+    { q: "What do you usually do at Tet?", a: "I visit my relatives and get lucky money." },
+    { q: "What sports or games do you like?", a: "I like badminton and chess." },
+    { q: "What can you do to protect the environment?", a: "I can reuse bottles and use cloth bags." }
   ]
 };
 
@@ -383,6 +398,10 @@ window.REF_LINKS = {
   9: [
     { t: "⭐ Ngân hàng đề kiểm tra chính thức – hoclieu.vn (NXB Giáo dục, cần đăng nhập)", u: "https://hoclieu.vn/test-bank?grade=9&subject=english" },
     { t: "Hành trang số – Sách giáo khoa & tài liệu Tiếng Anh 9 Global Success", u: "https://hanhtrangso.nxbgd.vn/" }
+  ],
+  6: [
+    { t: "⭐ Ngân hàng đề kiểm tra chính thức – hoclieu.vn (NXB Giáo dục, cần đăng nhập)", u: "https://hoclieu.vn/test-bank?grade=6&subject=english" },
+    { t: "Hành trang số – Sách giáo khoa & tài liệu Tiếng Anh 6 Global Success", u: "https://hanhtrangso.nxbgd.vn/" }
   ]
 };
 
