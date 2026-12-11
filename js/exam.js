@@ -300,8 +300,8 @@ const GEN = {
       }) };
   },
   clues: (c, n) => ({ title: "Make sentences using the words given.", vi: "Dùng các từ gợi ý viết thành câu hoàn chỉnh (chia động từ đúng thì).",
-    items: sshuf(window.CLUES.filter((x) => (x.g || 5) === c.g && x.u >= c.from && x.u <= Math.max(c.to, c.g === 8 ? 3 : 5)), c.r).slice(0, n).map((x) => ({ t: "clue", q: x.c, alts: x.a, ans: x.a[0] })) }),
-  paragraph: (c) => ({ title: c.wt.topic, vi: c.g === 8 ? "Viết đoạn văn khoảng 60–80 từ theo các gợi ý." : "Viết đoạn văn khoảng 30–40 từ theo các gợi ý.", ideas: c.wt.ideas,
+    items: sshuf(window.CLUES.filter((x) => (x.g || 5) === c.g && x.u >= c.from && x.u <= Math.max(c.to, c.g >= 8 ? 3 : 5)), c.r).slice(0, n).map((x) => ({ t: "clue", q: x.c, alts: x.a, ans: x.a[0] })) }),
+  paragraph: (c) => ({ title: c.wt.topic, vi: c.g >= 8 ? "Viết đoạn văn khoảng 60–80 từ theo các gợi ý." : "Viết đoạn văn khoảng 30–40 từ theo các gợi ý.", ideas: c.wt.ideas,
     items: [{ t: "paragraph", pts: 4, max: 4, model: c.wt.model }] }),
   s_answer: (c, n) => ({ title: "Answer the questions.", vi: "Giáo viên hỏi, em trả lời.",
     items: sshuf(c.lines.filter((l) => l.length === 2 && l[0].trim().endsWith("?")), c.r).slice(0, n).map((l) => ({ t: "speak", q: l[0], mode: "answer", min: 3, model: l[1], pts: 0.6 })) }),
@@ -345,7 +345,7 @@ const GEN = {
   g1ask: (c, n) => ({ title: "Answer the questions.", vi: "Giáo viên hỏi, em trả lời.",
     items: sshuf(window.INTERVIEW[1], c.r).slice(0, n).map((p) => ({ t: "speak", q: p.q, mode: "answer", min: 2, model: p.a })) }),
 
-  // ----- Lớp 8 – Chuẩn THCS (60 phút, 40 câu) -----
+  // ----- Lớp 8, 9 – Chuẩn THCS (60 phút, 40 câu); câu hỏi lấy từ G8_BANK / G9_BANK theo lớp -----
   g8_ltf: (c) => {
     const p = g8Passage(c, "listen_tf", 0);
     return { title: "Listen to the recording and decide whether the statements are True (T) or False (F).", vi: "Nghe đoạn ghi âm (2 lần) và chọn Đúng (True) hoặc Sai (False).",
@@ -390,13 +390,14 @@ const GEN = {
 
 const fmtUnder = (s) => esc(s).replace(/\[([^\]]+)\]/g, "<u>$1</u>");
 const fmtError = (s) => esc(s).replace(/\{([A-D]):([^}]+)\}/g, "<u>$2</u> <b>($1)</b>");
+const bankOf = (c) => window[`G${c.g}_BANK`] || {};
 function g8Pool(c, key) {
-  const all = (window.G8_BANK && window.G8_BANK[key]) || [];
+  const all = bankOf(c)[key] || [];
   const inRange = all.filter((x) => x.u >= c.from && x.u <= c.to);
   return inRange.length ? inRange : all;
 }
 function g8Passage(c, key, salt) {
-  const all = (window.G8_BANK && window.G8_BANK[key]) || [];
+  const all = bankOf(c)[key] || [];
   const exact = all.filter((x) => Array.isArray(x.u) && x.u.every((u) => u >= c.from && u <= c.to));
   const loose = exact.length ? exact : all.filter((x) => Array.isArray(x.u) && x.u.some((u) => u >= c.from && u <= c.to));
   const pool = loose.length ? loose : all;
@@ -429,18 +430,19 @@ const SPEAK_BLUEPRINT = {
   5: [{ skill: "Speaking", vi: "Nói", points: 10, parts: [["s_answer", 5], ["s_look", 3], ["s_talk", 1]] }],
   8: [{ skill: "Speaking", vi: "Nói", points: 10, parts: [["s_know", 3], ["s_topic", 3], ["s_talk", 1]] }]
 };
+BLUEPRINT[9] = BLUEPRINT[8]; SPEAK_BLUEPRINT[9] = SPEAK_BLUEPRINT[8]; // Lớp 9 dùng cùng ma trận THCS
 
 function pickTexts(c, e, v) {
   if (c.g === 1) return;
   c.v = e ? v : 0;
-  const ids = e ? (e.texts || [e.base || e.id]) : Object.keys(window.EXAM_TEXTS).filter((k) => { const x = examConf(k); return x && x.g === c.g && x.e.to <= Math.max(c.to, c.g === 8 ? 3 : 5); });
-  const readings = ids.flatMap((t) => window.EXAM_TEXTS[t].reading);
-  const clozes = ids.flatMap((t) => window.EXAM_TEXTS[t].cloze);
+  const ids = e ? (e.texts || [e.base || e.id]) : Object.keys({ ...window.EXAM_TEXTS, ...bankOf(c).talk }).filter((k) => { const x = examConf(k); return x && x.g === c.g && x.e.to <= Math.max(c.to, c.g >= 8 ? 3 : 5); });
+  const readings = ids.flatMap((t) => window.EXAM_TEXTS[t]?.reading || []);
+  const clozes = ids.flatMap((t) => window.EXAM_TEXTS[t]?.cloze || []);
   const n0 = e ? v - 1 : Math.floor(c.r() * 1000);
   c.rd = readings[n0 % readings.length];
   c.cz = clozes[(n0 + Math.floor(n0 / readings.length)) % clozes.length];
   const wts = ids.flatMap((t) => window.WRITE_TASKS[t] || []);
-  const g8Talk = c.g === 8 && window.G8_BANK?.talk ? ids.flatMap((t) => window.G8_BANK.talk[t] || []) : [];
+  const g8Talk = c.g >= 8 && bankOf(c).talk ? ids.flatMap((t) => bankOf(c).talk[t] || []) : [];
   const tts = g8Talk.length ? g8Talk : ids.flatMap((t) => window.TALK_TOPICS[t] || []);
   c.wt = wts[n0 % wts.length]; c.tt = tts[n0 % tts.length];
 }
@@ -528,6 +530,7 @@ const PRACTICE = {
     { k: "s_talk", n: 1, name: "Speaking – Talk about a topic", vi: "Nói theo chủ đề" }
   ]
 };
+PRACTICE[9] = PRACTICE[8];
 function buildPractice(g, k, to) {
   const t = PRACTICE[g].find((x) => x.k === k);
   const c = makeCtx(g, 1, to, k + Date.now());
@@ -564,7 +567,7 @@ function gradeExam(ex, ans, g) {
     secs.push({ skill: s.skill, vi: s.vi, ok: items.filter((it) => earned(it, ans[it.idx]) === 1).length, total: items.length, pts, max: s.points });
   });
   const raw10 = maxAll ? (raw * 10) / maxAll : 0;
-  const score = g === 8 ? Math.round(raw10 * 100) / 100 : Math.min(10, Math.max(1, Math.round(raw10))); // THCS giữ điểm lẻ; Tiểu học (TT27) làm tròn nguyên, không 0
+  const score = g >= 8 ? Math.round(raw10 * 100) / 100 : Math.min(10, Math.max(1, Math.round(raw10))); // THCS giữ điểm lẻ; Tiểu học (TT27) làm tròn nguyên, không 0
   return { raw: raw10, score, secs };
 }
 const ratingOf = (score) => (score >= 9 ? "Hoàn thành tốt" : score >= 5 ? "Hoàn thành" : "Chưa hoàn thành");
@@ -596,11 +599,11 @@ function viewExams() {
   app.innerHTML = `${gradeSwitch(g)}
     <h1>📝 Kiểm tra – ${G[g].name}</h1>
     <div class="card info-card">
-      <div class="row between"><b>${g === 8 ? "Cấu trúc đề chuẩn THCS (60 phút, 40 câu × 0,25đ – Nghe, Ngôn ngữ, Đọc, Viết)" : "Cấu trúc đề theo ma trận chính thức của NXB Giáo dục (Ngân hàng đề trên hoclieu.vn)"}</b>
+      <div class="row between"><b>${g >= 8 ? "Cấu trúc đề chuẩn THCS (60 phút, 40 câu × 0,25đ – Nghe, Ngôn ngữ, Đọc, Viết)" : "Cấu trúc đề theo ma trận chính thức của NXB Giáo dục (Ngân hàng đề trên hoclieu.vn)"}</b>
         <div class="row"><a class="btn primary" href="#/practice">🎯 Luyện từng dạng bài</a><a class="btn" href="#/mytests">📂 Đề của tôi (đề thật + file nghe)</a></div></div>
       ${wEx ? `<div style="font-size:.95rem">✍️ <b>Bài viết – ${list[0].time} phút, ${wEx.total} câu:</b><br>${blueprintText(wEx)}</div>
       <div style="font-size:.95rem">🗣️ <b>Bài nói – 10 phút, ${sEx.total} câu:</b><br>${blueprintText(sEx)}</div>` : ""}
-      <div class="muted">${g === 8 ? `Hướng dẫn trong đề bằng tiếng Anh. Phần nghe: mỗi bài có 1 nút 🔊 đọc toàn bộ đoạn ghi âm 2 lần (tối đa ${MAX_PLAYS} lần bấm). Thang điểm 10 (mỗi câu 0,25 điểm).` : `Hướng dẫn trong đề bằng tiếng Anh, không gợi ý thêm. Phần nghe: mỗi lần bấm 🔊, máy đọc "Number…" rồi đọc 2 lần như file nghe thật (tối đa ${MAX_PLAYS} lần bấm). Bài nói: bấm "Teacher" để máy hỏi, bé trả lời qua micro; người lớn có thể chấm lại. Điểm theo Thông tư 27: thang 10, số nguyên, không cho điểm 0.`}</div>
+      <div class="muted">${g >= 8 ? `Hướng dẫn trong đề bằng tiếng Anh. Phần nghe: mỗi bài có 1 nút 🔊 đọc toàn bộ đoạn ghi âm 2 lần (tối đa ${MAX_PLAYS} lần bấm). Thang điểm 10 (mỗi câu 0,25 điểm).` : `Hướng dẫn trong đề bằng tiếng Anh, không gợi ý thêm. Phần nghe: mỗi lần bấm 🔊, máy đọc "Number…" rồi đọc 2 lần như file nghe thật (tối đa ${MAX_PLAYS} lần bấm). Bài nói: bấm "Teacher" để máy hỏi, bé trả lời qua micro; người lớn có thể chấm lại. Điểm theo Thông tư 27: thang 10, số nguyên, không cho điểm 0.`}</div>
     </div>
     <div class="exam-list">
       ${list.map((e) => {
@@ -681,7 +684,7 @@ function runExam(meta, ex) {
   let submitted = false;
   const rate = g === 1 ? 0.75 : 0.85;
 
-  const optBtns = (it, opts, cls = "") => `<div class="ex-opts ${cls}">${opts.map((o, k) => `<button class="ex-opt" data-i="${it.idx}" data-v="${esc(o)}"><span class="ltr">${ABC[k]}</span>${it.richOpts ? fmtUnder(o) : esc(o)}</button>`).join("")}</div>`;
+  const optBtns = (it, opts, cls = "") => `<div class="ex-opts ${cls}">${opts.map((o, k) => `<button class="ex-opt" data-i="${it.idx}" data-v="${esc(o)}"><span class="ltr">${ABC[k]}</span>${it.richOpts ? `<span>${fmtUnder(o)}</span>` : esc(o)}</button>`).join("")}</div>`;
   const letterBtns = (it) => `<div class="ex-opts inline letters">${it.opts.map((o) => `<button class="ex-opt" data-i="${it.idx}" data-v="${esc(o)}"><span class="ltr">${esc(o)}</span></button>`).join("")}</div>`;
   const graderScore = (it, label) => `<details class="grader"><summary>Người chấm (0–${it.max} điểm)</summary>
     <div class="muted">${label}: <b>${esc(it.model)}</b><br>Máy chỉ chấm sơ bộ theo độ dài (tối đa 3 điểm). Người lớn đọc/nghe rồi chọn điểm:</div>

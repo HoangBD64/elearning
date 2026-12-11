@@ -1,6 +1,6 @@
 // =====================================================================
 // DỮ LIỆU BÀI HỌC — theo bộ sách Tiếng Anh Global Success (Kết nối tri thức)
-//   Lớp 1: 16 Unit, mỗi Unit một chữ cái / âm.  Lớp 5: 20 Unit.
+//   Lớp 1: 16 Unit, mỗi Unit một chữ cái / âm.  Lớp 5: 20 Unit.  Lớp 8, 9: 12 Unit.
 // Danh sách Unit và từ vựng lấy theo sách. Câu mẫu, câu ví dụ và câu hỏi
 // ngữ pháp được soạn mới theo chủ đề từng Unit (không chép nguyên văn sách).
 //
@@ -939,6 +939,278 @@ window.GRADES = {
           { q: "She asked him where he ___ the telescope.", options: ["buys", "bought", "buying", "buy"], answer: 1, explain: "Tường thuật câu hỏi Wh-: lùi thì (bought) và giữ trật tự S + V." },
           { q: "The student asked the teacher how many planets ___ in the solar system.", options: ["were there", "there were", "are there", "there are"], answer: 1, explain: "Câu hỏi tường thuật không đảo ngữ → 'there were'." },
           { q: "Tom asked me what I ___ do if I saw a spaceship.", options: ["will", "would", "can", "am"], answer: 1, explain: "Trong câu tường thuật, 'will' lùi thành 'would'." }
+        ] }
+    ]
+  },
+  9: {
+    name: "Lớp 9",
+    book: "Tiếng Anh 9 – Global Success",
+    desc: "12 Unit · từ vựng, mẫu câu và ngữ pháp ôn thi vào 10",
+    icon: "🏅",
+    units: [
+      { id: "gs9-u01", title: "Local community", vi: "Cộng đồng địa phương", icon: "🏘️",
+        words: [
+          { en: "handicraft", ipa: "/ˈhændikrɑːft/", vi: "đồ thủ công", pic: "🧺" },
+          { en: "craftsman", ipa: "/ˈkrɑːftsmən/", vi: "thợ thủ công", pic: "🧑‍🔧" },
+          { en: "artisan", ipa: "/ˌɑːtɪˈzæn/", vi: "nghệ nhân", pic: "🎨" },
+          { en: "pottery", ipa: "/ˈpɒtəri/", vi: "đồ gốm", pic: "🏺" },
+          { en: "facility", ipa: "/fəˈsɪləti/", vi: "cơ sở vật chất, tiện ích", pic: "🏟️" },
+          { en: "firefighter", ipa: "/ˈfaɪəfaɪtə/", vi: "lính cứu hoả", pic: "🧑‍🚒" },
+          { en: "delivery person", ipa: "/dɪˈlɪvəri ˌpɜːsn/", vi: "người giao hàng", pic: "🛵" },
+          { en: "suburb", ipa: "/ˈsʌbɜːb/", vi: "vùng ngoại ô", pic: "🏡" }
+        ],
+        sentences: [
+          { en: "What is your neighbourhood famous for? – It is famous for its pottery and handicrafts.", vi: "Khu bạn ở nổi tiếng về gì? – Nó nổi tiếng về đồ gốm và đồ thủ công." },
+          { en: "Who looks after the old people in your community? – Volunteers visit them every week.", vi: "Ai chăm sóc người già trong cộng đồng bạn? – Các tình nguyện viên đến thăm họ mỗi tuần." },
+          { en: "Do you know where to buy handmade baskets? – Yes, the craft village sells them.", vi: "Bạn có biết mua giỏ đan tay ở đâu không? – Có, làng nghề có bán." }
+        ],
+        grammar: [
+          { q: "I don't know ___ to make a clay pot. Can you show me?", options: ["how", "what", "who", "which"], answer: 0, explain: "Từ để hỏi + to V: how to make = cách làm." },
+          { q: "Could you tell me where ___ the bus to the craft village?", options: ["catch", "to catch", "catching", "caught"], answer: 1, explain: "Sau từ để hỏi (where, how, what...) dùng to V: where to catch." },
+          { q: "The artisans pass their skills ___ to the next generation.", options: ["down", "up", "off", "over"], answer: 0, explain: "Cụm động từ: pass down = truyền lại (cho thế hệ sau)." },
+          { q: "My aunt set ___ a small pottery workshop in the suburbs.", options: ["up", "down", "off", "in"], answer: 0, explain: "Cụm động từ: set up = thành lập, mở (cơ sở, cửa hàng)." }
+        ] },
+      { id: "gs9-u02", title: "City life", vi: "Cuộc sống thành phố", icon: "🏙️",
+        words: [
+          { en: "skyscraper", ipa: "/ˈskaɪskreɪpə/", vi: "nhà chọc trời", pic: "🏢" },
+          { en: "metro", ipa: "/ˈmetrəʊ/", vi: "tàu điện ngầm", pic: "🚇" },
+          { en: "traffic jam", ipa: "/ˈtræfɪk dʒæm/", vi: "tắc đường", pic: "🚗" },
+          { en: "crowded", ipa: "/ˈkraʊdɪd/", vi: "đông đúc", pic: "👥" },
+          { en: "convenient", ipa: "/kənˈviːniənt/", vi: "tiện lợi", pic: "✅" },
+          { en: "entertainment", ipa: "/ˌentəˈteɪnmənt/", vi: "sự giải trí", pic: "🎡" },
+          { en: "pollution", ipa: "/pəˈluːʃn/", vi: "sự ô nhiễm", pic: "🏭" },
+          { en: "cosmopolitan", ipa: "/ˌkɒzməˈpɒlɪtən/", vi: "mang tính quốc tế, đa văn hoá", pic: "🌍" }
+        ],
+        sentences: [
+          { en: "What do you like about city life? – There are lots of entertainment facilities.", vi: "Bạn thích gì ở cuộc sống thành phố? – Có rất nhiều nơi vui chơi giải trí." },
+          { en: "Why do you take the metro to school? – Because it's faster and more convenient than the bus.", vi: "Sao bạn đi tàu điện đến trường? – Vì nó nhanh và tiện hơn xe buýt." },
+          { en: "Is the city getting more crowded? – Yes, it's getting more and more crowded every year.", vi: "Thành phố có đông hơn không? – Có, năm nào cũng ngày càng đông hơn." }
+        ],
+        grammar: [
+          { q: "The streets are getting ___ during rush hour.", options: ["busier and busier", "busy and busy", "more busy and busy", "the busier"], answer: 0, explain: "So sánh kép (ngày càng...): tính từ ngắn + er and + tính từ ngắn + er → busier and busier." },
+          { q: "Life in the city is becoming ___ expensive.", options: ["more and more", "most and most", "much and much", "the more"], answer: 0, explain: "Tính từ dài dùng more and more + adj: more and more expensive." },
+          { q: "The bigger the city is, ___ the traffic becomes.", options: ["the worse", "worse", "the worst", "the bad"], answer: 0, explain: "Cấu trúc the + so sánh hơn..., the + so sánh hơn...: the bigger..., the worse..." },
+          { q: "The metro is ___ than the bus during rush hour.", options: ["faster", "fast", "fastest", "more fast"], answer: 0, explain: "So sánh hơn với tính từ ngắn: fast → faster than." }
+        ] },
+      { id: "gs9-u03", title: "Healthy living for teens", vi: "Lối sống lành mạnh cho tuổi teen", icon: "🥗",
+        words: [
+          { en: "deadline", ipa: "/ˈdedlaɪn/", vi: "hạn chót", pic: "⏰" },
+          { en: "priority", ipa: "/praɪˈɒrəti/", vi: "việc ưu tiên", pic: "📋" },
+          { en: "stressed", ipa: "/strest/", vi: "căng thẳng", pic: "😫" },
+          { en: "mental health", ipa: "/ˌmentl ˈhelθ/", vi: "sức khoẻ tinh thần", pic: "🧠" },
+          { en: "nutrition", ipa: "/njuˈtrɪʃn/", vi: "dinh dưỡng", pic: "🥦" },
+          { en: "workout", ipa: "/ˈwɜːkaʊt/", vi: "buổi tập thể dục", pic: "🏋️" },
+          { en: "accomplish", ipa: "/əˈkʌmplɪʃ/", vi: "hoàn thành, đạt được", pic: "🏆" },
+          { en: "routine", ipa: "/ruːˈtiːn/", vi: "thói quen hằng ngày", pic: "🔁" }
+        ],
+        sentences: [
+          { en: "How do you deal with stress before exams? – I make a study plan and get enough sleep.", vi: "Bạn đối phó với căng thẳng trước kì thi thế nào? – Mình lập kế hoạch học và ngủ đủ giấc." },
+          { en: "What should I do if I feel stressed? – You should talk to someone you trust.", vi: "Mình nên làm gì nếu thấy căng thẳng? – Bạn nên nói chuyện với người bạn tin tưởng." },
+          { en: "Do you have a daily workout routine? – Yes, I jog for thirty minutes every morning.", vi: "Bạn có thói quen tập thể dục hằng ngày không? – Có, sáng nào mình cũng chạy bộ ba mươi phút." }
+        ],
+        grammar: [
+          { q: "If you eat too much fast food, you ___ put on weight.", options: ["may", "mays", "to may", "maying"], answer: 0, explain: "Câu điều kiện loại 1: If + hiện tại đơn, S + may/can/must/should + V nguyên mẫu." },
+          { q: "If you want to stay healthy, you ___ eat more vegetables.", options: ["should", "would", "did", "had"], answer: 0, explain: "Khuyên trong câu điều kiện loại 1: If..., you should + V." },
+          { q: "If you finish your homework early, you ___ go out with your friends.", options: ["can", "could have", "will can", "cans"], answer: 0, explain: "can + V diễn tả sự cho phép/khả năng trong câu điều kiện loại 1. Không dùng 'will can'." },
+          { q: "If she ___ to bed late, she will feel tired tomorrow.", options: ["goes", "will go", "went", "going"], answer: 0, explain: "Mệnh đề If của câu điều kiện loại 1 dùng thì hiện tại đơn: she goes." }
+        ] },
+      { id: "gs9-u04", title: "Remembering the past", vi: "Nhớ về quá khứ", icon: "🏯",
+        words: [
+          { en: "heritage", ipa: "/ˈherɪtɪdʒ/", vi: "di sản", pic: "🏯" },
+          { en: "monument", ipa: "/ˈmɒnjumənt/", vi: "đài tưởng niệm, di tích", pic: "🗿" },
+          { en: "ancestor", ipa: "/ˈænsestə/", vi: "tổ tiên", pic: "👴" },
+          { en: "preserve", ipa: "/prɪˈzɜːv/", vi: "bảo tồn", pic: "🛡️" },
+          { en: "generation", ipa: "/ˌdʒenəˈreɪʃn/", vi: "thế hệ", pic: "👨‍👩‍👧" },
+          { en: "historical", ipa: "/hɪˈstɒrɪkl/", vi: "thuộc về lịch sử", pic: "📜" },
+          { en: "folk tale", ipa: "/ˈfəʊk teɪl/", vi: "truyện dân gian", pic: "📖" },
+          { en: "worship", ipa: "/ˈwɜːʃɪp/", vi: "thờ cúng", pic: "🙏" }
+        ],
+        sentences: [
+          { en: "What were you doing at eight last night? – I was reading a folk tale with my grandma.", vi: "Tám giờ tối qua bạn đang làm gì? – Mình đang đọc truyện dân gian với bà." },
+          { en: "Why should we preserve historical sites? – Because they are part of our heritage.", vi: "Tại sao ta nên bảo tồn di tích lịch sử? – Vì chúng là một phần di sản của chúng ta." },
+          { en: "Do you wish you lived in the past? – Yes, I wish I could see how my ancestors lived.", vi: "Bạn có ước được sống thời xưa không? – Có, mình ước có thể thấy tổ tiên đã sống thế nào." }
+        ],
+        grammar: [
+          { q: "At 9 a.m. yesterday, we ___ the Temple of Literature.", options: ["were visiting", "visit", "are visiting", "have visited"], answer: 0, explain: "Hành động đang diễn ra tại một thời điểm xác định trong quá khứ → quá khứ tiếp diễn: were visiting." },
+          { q: "While my grandfather ___ the story, we listened carefully.", options: ["was telling", "tells", "is telling", "has told"], answer: 0, explain: "While + quá khứ tiếp diễn diễn tả hành động đang kéo dài: was telling." },
+          { q: "I was walking around the old town when it ___ to rain.", options: ["started", "was starting", "starts", "has started"], answer: 0, explain: "Hành động xen vào hành động đang diễn ra → quá khứ đơn: started." },
+          { q: "I wish I ___ more about the history of my village.", options: ["knew", "know", "will know", "knowing"], answer: 0, explain: "Câu ước ở hiện tại: S + wish + S + V quá khứ đơn → knew." }
+        ] },
+      { id: "gs9-u05", title: "Our experiences", vi: "Những trải nghiệm của chúng ta", icon: "🧗",
+        words: [
+          { en: "adventure", ipa: "/ədˈventʃə/", vi: "cuộc phiêu lưu", pic: "🧗" },
+          { en: "embarrassing", ipa: "/ɪmˈbærəsɪŋ/", vi: "ngượng ngùng, xấu hổ", pic: "😳" },
+          { en: "memorable", ipa: "/ˈmemərəbl/", vi: "đáng nhớ", pic: "📸" },
+          { en: "explore", ipa: "/ɪkˈsplɔː/", vi: "khám phá", pic: "🧭" },
+          { en: "challenging", ipa: "/ˈtʃælɪndʒɪŋ/", vi: "đầy thử thách", pic: "💪" },
+          { en: "exhausted", ipa: "/ɪɡˈzɔːstɪd/", vi: "kiệt sức", pic: "😩" },
+          { en: "rewarding", ipa: "/rɪˈwɔːdɪŋ/", vi: "bổ ích, đáng làm", pic: "🎁" },
+          { en: "overcome", ipa: "/ˌəʊvəˈkʌm/", vi: "vượt qua", pic: "🚧" }
+        ],
+        sentences: [
+          { en: "Have you ever gone camping? – Yes, I have. It was a memorable adventure.", vi: "Bạn đã bao giờ đi cắm trại chưa? – Rồi. Đó là một chuyến phiêu lưu đáng nhớ." },
+          { en: "What is the most embarrassing thing that has happened to you? – I once fell over on stage.", vi: "Chuyện xấu hổ nhất từng xảy ra với bạn là gì? – Có lần mình bị ngã trên sân khấu." },
+          { en: "How did you feel after the volunteer trip? – I was exhausted, but it was really rewarding.", vi: "Bạn thấy thế nào sau chuyến tình nguyện? – Mình kiệt sức nhưng nó thật sự bổ ích." }
+        ],
+        grammar: [
+          { q: "I ___ to Phong Nha Cave twice.", options: ["have been", "was", "am", "have went"], answer: 0, explain: "Trải nghiệm tính đến hiện tại, có số lần (twice) → hiện tại hoàn thành: have been." },
+          { q: "She ___ a hot-air balloon last summer.", options: ["rode", "has ridden", "rides", "has rode"], answer: 0, explain: "Có thời gian xác định trong quá khứ (last summer) → quá khứ đơn: rode." },
+          { q: "Have you ever ___ sushi?", options: ["eaten", "ate", "eat", "eating"], answer: 0, explain: "Have you ever + V3 (quá khứ phân từ): eat → eaten." },
+          { q: "We have known each other ___ we were in grade 6.", options: ["since", "for", "ago", "already"], answer: 0, explain: "since + mốc thời gian / mệnh đề; for + khoảng thời gian." }
+        ] },
+      { id: "gs9-u06", title: "Vietnamese lifestyle: then and now", vi: "Lối sống Việt Nam: xưa và nay", icon: "🛖",
+        words: [
+          { en: "extended family", ipa: "/ɪkˌstendɪd ˈfæməli/", vi: "đại gia đình (nhiều thế hệ)", pic: "👨‍👩‍👧‍👦" },
+          { en: "nuclear family", ipa: "/ˌnjuːkliə ˈfæməli/", vi: "gia đình hạt nhân (bố mẹ và con)", pic: "👪" },
+          { en: "thatched house", ipa: "/ˌθætʃt ˈhaʊs/", vi: "nhà mái tranh", pic: "🛖" },
+          { en: "tram", ipa: "/træm/", vi: "tàu điện (chạy trên phố)", pic: "🚋" },
+          { en: "street vendor", ipa: "/ˈstriːt vendə/", vi: "người bán hàng rong", pic: "🛒" },
+          { en: "generation gap", ipa: "/ˌdʒenəˈreɪʃn ɡæp/", vi: "khoảng cách thế hệ", pic: "👵" },
+          { en: "fashionable", ipa: "/ˈfæʃnəbl/", vi: "hợp thời trang", pic: "👗" },
+          { en: "modernise", ipa: "/ˈmɒdənaɪz/", vi: "hiện đại hoá", pic: "🏗️" }
+        ],
+        sentences: [
+          { en: "How did people travel in Ha Noi in the past? – They used to travel by tram.", vi: "Ngày xưa người Hà Nội đi lại bằng gì? – Họ từng đi tàu điện." },
+          { en: "Did your grandparents live in an extended family? – Yes, three generations lived under one roof.", vi: "Ông bà bạn có sống trong đại gia đình không? – Có, ba thế hệ sống chung một nhà." },
+          { en: "What has changed in your hometown? – Many thatched houses have been replaced by modern ones.", vi: "Quê bạn đã thay đổi gì? – Nhiều nhà tranh đã được thay bằng nhà hiện đại." }
+        ],
+        grammar: [
+          { q: "My grandmother enjoys ___ about her childhood.", options: ["talking", "to talk", "talk", "talked"], answer: 0, explain: "enjoy + V-ing." },
+          { q: "Many young people decide ___ in nuclear families.", options: ["to live", "living", "live", "lived"], answer: 0, explain: "decide + to V." },
+          { q: "People in the past ___ water from village wells.", options: ["used to get", "use to get", "used to getting", "were used get"], answer: 0, explain: "used to + V: thói quen trong quá khứ nay không còn." },
+          { q: "Many families now avoid ___ meals separately; they try to eat together at weekends.", options: ["having", "to have", "have", "had"], answer: 0, explain: "avoid + V-ing." }
+        ] },
+      { id: "gs9-u07", title: "Natural wonders of the world", vi: "Kỳ quan thiên nhiên thế giới", icon: "🏞️",
+        words: [
+          { en: "cave", ipa: "/keɪv/", vi: "hang động", pic: "🦇" },
+          { en: "waterfall", ipa: "/ˈwɔːtəfɔːl/", vi: "thác nước", pic: "🏞️" },
+          { en: "volcano", ipa: "/vɒlˈkeɪnəʊ/", vi: "núi lửa", pic: "🌋" },
+          { en: "desert", ipa: "/ˈdezət/", vi: "sa mạc", pic: "🏜️" },
+          { en: "glacier", ipa: "/ˈɡlæsiə/", vi: "sông băng", pic: "🧊" },
+          { en: "island", ipa: "/ˈaɪlənd/", vi: "hòn đảo", pic: "🏝️" },
+          { en: "breathtaking", ipa: "/ˈbreθteɪkɪŋ/", vi: "đẹp ngoạn mục", pic: "😮" },
+          { en: "landscape", ipa: "/ˈlændskeɪp/", vi: "phong cảnh", pic: "🖼️" }
+        ],
+        sentences: [
+          { en: "What did the tour guide say about Son Doong? – She said it was the largest cave in the world.", vi: "Hướng dẫn viên nói gì về Sơn Đoòng? – Cô ấy nói đó là hang động lớn nhất thế giới." },
+          { en: "Have you ever seen a volcano? – No, but I'd love to visit one in Indonesia.", vi: "Bạn đã bao giờ nhìn thấy núi lửa chưa? – Chưa, nhưng mình rất muốn đến một ngọn ở Indonesia." },
+          { en: "Why is Ha Long Bay a natural wonder? – Because its landscape is breathtaking.", vi: "Vì sao vịnh Hạ Long là kỳ quan thiên nhiên? – Vì phong cảnh ở đó đẹp ngoạn mục." }
+        ],
+        grammar: [
+          { q: "Minh said that he ___ the waterfall the day before.", options: ["had visited", "visits", "has visited", "will visit"], answer: 0, explain: "Câu tường thuật: quá khứ đơn (visited) lùi thành quá khứ hoàn thành (had visited); yesterday → the day before." },
+          { q: "She said she ___ to climb the volcano the next week.", options: ["was going", "is going", "goes", "will go"], answer: 0, explain: "Tường thuật lùi thì: am/is going → was going; next week → the next week." },
+          { q: "The guide told us that the island ___ very beautiful.", options: ["was", "is being", "be", "were"], answer: 0, explain: "Tường thuật lùi thì: is → was (chủ ngữ số ít)." },
+          { q: "Lan said, \"I can see the glacier.\" → Lan said that she ___ see the glacier.", options: ["could", "can", "may", "will"], answer: 0, explain: "Tường thuật: can → could." }
+        ] },
+      { id: "gs9-u08", title: "Tourism", vi: "Du lịch", icon: "✈️",
+        words: [
+          { en: "package tour", ipa: "/ˈpækɪdʒ tʊə/", vi: "chuyến du lịch trọn gói", pic: "📦" },
+          { en: "tour guide", ipa: "/ˈtʊə ɡaɪd/", vi: "hướng dẫn viên du lịch", pic: "🚩" },
+          { en: "itinerary", ipa: "/aɪˈtɪnərəri/", vi: "lịch trình chuyến đi", pic: "🗺️" },
+          { en: "accommodation", ipa: "/əˌkɒməˈdeɪʃn/", vi: "chỗ ở", pic: "🏨" },
+          { en: "souvenir", ipa: "/ˌsuːvəˈnɪə/", vi: "quà lưu niệm", pic: "🎁" },
+          { en: "destination", ipa: "/ˌdestɪˈneɪʃn/", vi: "điểm đến", pic: "📍" },
+          { en: "sightseeing", ipa: "/ˈsaɪtsiːɪŋ/", vi: "việc ngắm cảnh, tham quan", pic: "📸" },
+          { en: "ecotourism", ipa: "/ˈiːkəʊtʊərɪzəm/", vi: "du lịch sinh thái", pic: "🌿" }
+        ],
+        sentences: [
+          { en: "Do you prefer a package tour or a self-guided tour? – I prefer a self-guided tour because it's more flexible.", vi: "Bạn thích tour trọn gói hay tự túc? – Mình thích tự túc vì linh hoạt hơn." },
+          { en: "What did the tourist ask you? – She asked me where she could buy souvenirs.", vi: "Vị khách hỏi bạn gì? – Cô ấy hỏi mình có thể mua quà lưu niệm ở đâu." },
+          { en: "Which destination would you recommend? – I'd recommend Hoi An for its old town.", vi: "Bạn gợi ý điểm đến nào? – Mình gợi ý Hội An vì có phố cổ." }
+        ],
+        grammar: [
+          { q: "The tourist asked me where the bus station ___.", options: ["was", "is it", "was it", "were"], answer: 0, explain: "Câu hỏi tường thuật không đảo ngữ và lùi thì: where the bus station was." },
+          { q: "She asked us ___ we had booked our accommodation.", options: ["if", "that", "what", "do"], answer: 0, explain: "Tường thuật câu hỏi Yes/No dùng if/whether." },
+          { q: "He asked me how long I ___ in Da Nang.", options: ["would stay", "will I stay", "would I stay", "stay"], answer: 0, explain: "Câu hỏi tường thuật: will → would, trật tự S + V (I would stay)." },
+          { q: "The guide asked us ___ we wanted to go sightseeing in the afternoon.", options: ["whether", "that", "which", "what"], answer: 0, explain: "whether = if, dùng khi tường thuật câu hỏi Yes/No." }
+        ] },
+      { id: "gs9-u09", title: "World Englishes", vi: "Các biến thể tiếng Anh trên thế giới", icon: "🌐",
+        words: [
+          { en: "native speaker", ipa: "/ˌneɪtɪv ˈspiːkə/", vi: "người bản ngữ", pic: "🗣️" },
+          { en: "official language", ipa: "/əˌfɪʃl ˈlæŋɡwɪdʒ/", vi: "ngôn ngữ chính thức", pic: "📜" },
+          { en: "accent", ipa: "/ˈæksənt/", vi: "giọng, ngữ điệu vùng miền", pic: "🎙️" },
+          { en: "fluent", ipa: "/ˈfluːənt/", vi: "trôi chảy, lưu loát", pic: "💬" },
+          { en: "bilingual", ipa: "/ˌbaɪˈlɪŋɡwəl/", vi: "song ngữ", pic: "🔤" },
+          { en: "dictionary", ipa: "/ˈdɪkʃənri/", vi: "từ điển", pic: "📕" },
+          { en: "pronunciation", ipa: "/prəˌnʌnsiˈeɪʃn/", vi: "cách phát âm", pic: "👄" },
+          { en: "translate", ipa: "/trænsˈleɪt/", vi: "dịch", pic: "🔁" }
+        ],
+        sentences: [
+          { en: "In which countries is English an official language? – In Singapore, India and the Philippines, for example.", vi: "Tiếng Anh là ngôn ngữ chính thức ở nước nào? – Ví dụ như Singapore, Ấn Độ và Philippines." },
+          { en: "How can I become a fluent English speaker? – Practise speaking every day and don't be afraid of mistakes.", vi: "Làm sao để nói tiếng Anh trôi chảy? – Luyện nói mỗi ngày và đừng sợ mắc lỗi." },
+          { en: "Who is the girl that speaks with an Australian accent? – She's an exchange student who came last month.", vi: "Cô gái nói giọng Úc là ai vậy? – Đó là học sinh trao đổi đến từ tháng trước." }
+        ],
+        grammar: [
+          { q: "The teacher ___ teaches us English comes from Canada.", options: ["who", "which", "whom", "whose"], answer: 0, explain: "who thay cho người, làm chủ ngữ trong mệnh đề quan hệ." },
+          { q: "This is the dictionary ___ I bought in London.", options: ["which", "who", "whose", "where"], answer: 0, explain: "which/that thay cho vật. Ở đây có thể lược bỏ vì làm tân ngữ." },
+          { q: "English is a language ___ is spoken all over the world.", options: ["that", "who", "whom", "where"], answer: 0, explain: "that thay cho vật (a language), làm chủ ngữ." },
+          { q: "Do you know the boy ___ mother teaches French at our school?", options: ["whose", "who", "which", "that"], answer: 0, explain: "whose + danh từ chỉ sự sở hữu: whose mother = mẹ của cậu ấy." }
+        ] },
+      { id: "gs9-u10", title: "Planet Earth", vi: "Hành tinh Trái Đất", icon: "🌍",
+        words: [
+          { en: "habitat", ipa: "/ˈhæbɪtæt/", vi: "môi trường sống", pic: "🌳" },
+          { en: "species", ipa: "/ˈspiːʃiːz/", vi: "loài", pic: "🐾" },
+          { en: "endangered", ipa: "/ɪnˈdeɪndʒəd/", vi: "có nguy cơ tuyệt chủng", pic: "🐼" },
+          { en: "ecosystem", ipa: "/ˈiːkəʊsɪstəm/", vi: "hệ sinh thái", pic: "🌿" },
+          { en: "climate change", ipa: "/ˈklaɪmət tʃeɪndʒ/", vi: "biến đổi khí hậu", pic: "🌡️" },
+          { en: "rainforest", ipa: "/ˈreɪnfɒrɪst/", vi: "rừng mưa nhiệt đới", pic: "🌴" },
+          { en: "extinct", ipa: "/ɪkˈstɪŋkt/", vi: "tuyệt chủng", pic: "🦖" },
+          { en: "atmosphere", ipa: "/ˈætməsfɪə/", vi: "bầu khí quyển", pic: "☁️" }
+        ],
+        sentences: [
+          { en: "Why are many species endangered? – Because their habitats are being destroyed.", vi: "Vì sao nhiều loài có nguy cơ tuyệt chủng? – Vì môi trường sống của chúng đang bị phá huỷ." },
+          { en: "What can we do to fight climate change? – We can plant trees and save energy.", vi: "Ta có thể làm gì để chống biến đổi khí hậu? – Ta có thể trồng cây và tiết kiệm năng lượng." },
+          { en: "Where do orangutans live? – They live in the rainforests of Borneo, which are disappearing fast.", vi: "Đười ươi sống ở đâu? – Chúng sống trong rừng mưa ở Borneo, nơi đang biến mất nhanh chóng." }
+        ],
+        grammar: [
+          { q: "The Amazon, ___ is the largest rainforest, is home to millions of species.", options: ["which", "that", "who", "where"], answer: 0, explain: "Mệnh đề quan hệ không xác định (có dấu phẩy) thay cho vật dùng which, không dùng that." },
+          { q: "David Attenborough, ___ has made many nature films, loves wildlife.", options: ["who", "that", "which", "whose"], answer: 0, explain: "Mệnh đề không xác định thay cho người dùng who, không dùng that." },
+          { q: "Mount Everest, ___ is the highest mountain on Earth, attracts many climbers.", options: ["which", "who", "whom", "that"], answer: 0, explain: "Thay cho vật trong mệnh đề có dấu phẩy → which." },
+          { q: "Ha Long Bay, ___ we visited last year, is a natural wonder.", options: ["which", "where", "who", "that"], answer: 0, explain: "Làm tân ngữ của 'visited' → which (mệnh đề không xác định không được lược bỏ đại từ)." }
+        ] },
+      { id: "gs9-u11", title: "Electronic devices", vi: "Thiết bị điện tử", icon: "📱",
+        words: [
+          { en: "smartphone", ipa: "/ˈsmɑːtfəʊn/", vi: "điện thoại thông minh", pic: "📱" },
+          { en: "laptop", ipa: "/ˈlæptɒp/", vi: "máy tính xách tay", pic: "💻" },
+          { en: "tablet", ipa: "/ˈtæblət/", vi: "máy tính bảng", pic: "📲" },
+          { en: "smartwatch", ipa: "/ˈsmɑːtwɒtʃ/", vi: "đồng hồ thông minh", pic: "⌚" },
+          { en: "headphones", ipa: "/ˈhedfəʊnz/", vi: "tai nghe", pic: "🎧" },
+          { en: "charger", ipa: "/ˈtʃɑːdʒə/", vi: "bộ sạc", pic: "🔌" },
+          { en: "digital camera", ipa: "/ˌdɪdʒɪtl ˈkæmərə/", vi: "máy ảnh kỹ thuật số", pic: "📷" },
+          { en: "printer", ipa: "/ˈprɪntə/", vi: "máy in", pic: "🖨️" }
+        ],
+        sentences: [
+          { en: "What do you use your tablet for? – I use it to read e-books and watch online lessons.", vi: "Bạn dùng máy tính bảng để làm gì? – Mình dùng để đọc sách điện tử và xem bài giảng trực tuyến." },
+          { en: "What did your mum tell you? – She told me to turn off my phone before bedtime.", vi: "Mẹ bạn dặn gì? – Mẹ bảo mình tắt điện thoại trước giờ ngủ." },
+          { en: "Can a smartwatch help you stay healthy? – Yes, it counts my steps and checks my heart rate.", vi: "Đồng hồ thông minh có giúp bạn khoẻ hơn không? – Có, nó đếm bước chân và đo nhịp tim của mình." }
+        ],
+        grammar: [
+          { q: "The teacher told us ___ our phones during the test.", options: ["not to use", "don't use", "not using", "to not using"], answer: 0, explain: "Tường thuật mệnh lệnh phủ định: tell sb not to V." },
+          { q: "My dad asked me ___ the printer for him.", options: ["to fix", "fix", "fixing", "fixed"], answer: 0, explain: "Tường thuật lời yêu cầu: ask sb to V." },
+          { q: "She advised me ___ a new charger.", options: ["to buy", "buying", "buy", "bought"], answer: 0, explain: "advise sb to V = khuyên ai làm gì." },
+          { q: "\"Please turn down the volume,\" Mum said to me. → Mum ___ me to turn down the volume.", options: ["asked", "said", "talked", "spoke"], answer: 0, explain: "Tường thuật lời đề nghị: ask sb to V. 'said' không đi trực tiếp với tân ngữ chỉ người + to V." }
+        ] },
+      { id: "gs9-u12", title: "Career choices", vi: "Lựa chọn nghề nghiệp", icon: "💼",
+        words: [
+          { en: "career", ipa: "/kəˈrɪə/", vi: "sự nghiệp, nghề nghiệp", pic: "💼" },
+          { en: "mechanic", ipa: "/məˈkænɪk/", vi: "thợ cơ khí", pic: "🔧" },
+          { en: "surgeon", ipa: "/ˈsɜːdʒən/", vi: "bác sĩ phẫu thuật", pic: "🩺" },
+          { en: "architect", ipa: "/ˈɑːkɪtekt/", vi: "kiến trúc sư", pic: "📐" },
+          { en: "tailor", ipa: "/ˈteɪlə/", vi: "thợ may", pic: "🧵" },
+          { en: "vocational school", ipa: "/vəʊˈkeɪʃənl skuːl/", vi: "trường dạy nghề", pic: "🏫" },
+          { en: "salary", ipa: "/ˈsæləri/", vi: "tiền lương", pic: "💰" },
+          { en: "qualification", ipa: "/ˌkwɒlɪfɪˈkeɪʃn/", vi: "bằng cấp, trình độ", pic: "🎓" }
+        ],
+        sentences: [
+          { en: "What do you want to be in the future? – I want to be an architect because I love drawing buildings.", vi: "Sau này bạn muốn làm nghề gì? – Mình muốn làm kiến trúc sư vì thích vẽ các toà nhà." },
+          { en: "Why did your brother choose a vocational school? – Because he wanted to become a mechanic quickly.", vi: "Sao anh bạn chọn trường nghề? – Vì anh ấy muốn sớm trở thành thợ cơ khí." },
+          { en: "Is a high salary the most important thing? – No, although it matters, I care more about my passion.", vi: "Lương cao có phải điều quan trọng nhất không? – Không, dù nó quan trọng, mình quan tâm đến đam mê hơn." }
+        ],
+        grammar: [
+          { q: "___ the job is tiring, she loves being a nurse.", options: ["Although", "Despite", "Because", "In spite of"], answer: 0, explain: "Although + mệnh đề (S + V); despite / in spite of + danh từ / V-ing." },
+          { q: "___ his low salary, he enjoys working as a tailor.", options: ["Despite", "Although", "Even though", "Because"], answer: 0, explain: "Despite + cụm danh từ (his low salary)." },
+          { q: "In spite of ___ hard, he didn't pass the exam to the medical school.", options: ["studying", "he studied", "study", "to study"], answer: 0, explain: "In spite of + V-ing / danh từ." },
+          { q: "She became an architect ___ her parents wanted her to be a doctor.", options: ["even though", "despite", "in spite of", "so"], answer: 0, explain: "even though + mệnh đề, diễn tả sự tương phản." }
         ] }
     ]
   }

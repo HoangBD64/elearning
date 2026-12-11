@@ -33,6 +33,13 @@ window.EXAMS = {
     { id: "g8-gk2", name: "Kiểm tra giữa học kì II", from: 7, to: 9, time: 60, versions: 20 },
     { id: "g8-ck2", name: "Kiểm tra cuối học kì II", from: 7, to: 12, time: 60, versions: 20 },
     { id: "g8-cn", name: "Ôn tập cả năm", from: 1, to: 12, time: 60, versions: 20, texts: ["g8-ck1", "g8-ck2"] }
+  ],
+  9: [
+    { id: "g9-gk1", name: "Kiểm tra giữa học kì I", from: 1, to: 3, time: 60, versions: 20 },
+    { id: "g9-ck1", name: "Kiểm tra cuối học kì I", from: 1, to: 6, time: 60, versions: 20 },
+    { id: "g9-gk2", name: "Kiểm tra giữa học kì II", from: 7, to: 9, time: 60, versions: 20 },
+    { id: "g9-ck2", name: "Kiểm tra cuối học kì II", from: 7, to: 12, time: 60, versions: 20 },
+    { id: "g9-cn", name: "Ôn tập cả năm", from: 1, to: 12, time: 60, versions: 20, texts: ["g9-ck1", "g9-ck2"] }
   ]
 };
 
@@ -322,6 +329,14 @@ window.INTERVIEW = {
     { q: "What do you do to protect the environment?", a: "I recycle plastic bottles and turn off unused lights." },
     { q: "How do you usually communicate with your friends?", a: "I usually send instant messages or make video calls." },
     { q: "Would you like to travel into space one day?", a: "Yes, I would love to see other planets from a spaceship." }
+  ],
+  9: [
+    { q: "What is your neighbourhood famous for?", a: "It is famous for its traditional handicrafts and friendly people." },
+    { q: "What do you do to stay healthy?", a: "I eat a balanced diet, exercise every day and get enough sleep." },
+    { q: "What is the most memorable experience you have had?", a: "It was a volunteer trip to Ha Giang last summer." },
+    { q: "Which place in Viet Nam would you recommend to foreign tourists?", a: "I would recommend Hoi An because of its ancient town." },
+    { q: "How do you use electronic devices for studying?", a: "I use my laptop to attend online lessons and look up information." },
+    { q: "What job would you like to do in the future?", a: "I would like to be an architect because I love drawing buildings." }
   ]
 };
 
@@ -364,6 +379,10 @@ window.REF_LINKS = {
   8: [
     { t: "⭐ Ngân hàng đề kiểm tra chính thức – hoclieu.vn (NXB Giáo dục, cần đăng nhập)", u: "https://hoclieu.vn/test-bank?grade=8&subject=english" },
     { t: "Hành trang số – Sách giáo khoa & tài liệu Tiếng Anh 8 Global Success", u: "https://hanhtrangso.nxbgd.vn/" }
+  ],
+  9: [
+    { t: "⭐ Ngân hàng đề kiểm tra chính thức – hoclieu.vn (NXB Giáo dục, cần đăng nhập)", u: "https://hoclieu.vn/test-bank?grade=9&subject=english" },
+    { t: "Hành trang số – Sách giáo khoa & tài liệu Tiếng Anh 9 Global Success", u: "https://hanhtrangso.nxbgd.vn/" }
   ]
 };
 

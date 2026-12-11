@@ -126,6 +126,7 @@ const STEPS = {
   ]
 };
 STEPS[8] = STEPS[5];
+STEPS[9] = STEPS[5];
 function nextStepOf(g, k) { const s = STEPS[g]; const i = s.findIndex((x) => x.k === k); return s[i + 1] || null; }
 
 // ================= Lặp lại ngắt quãng =================
