@@ -1,6 +1,6 @@
 // =====================================================================
 // DỮ LIỆU BÀI HỌC — theo bộ sách Tiếng Anh Global Success (Kết nối tri thức)
-//   Lớp 1: 16 Unit, mỗi Unit một chữ cái / âm.  Lớp 5: 20 Unit.  Lớp 6, 8, 9: 12 Unit.  Lớp 8, 9: 12 Unit.
+//   Lớp 1: 16 Unit, mỗi Unit một chữ cái / âm.  Lớp 4, Lớp 5: 20 Unit.  Lớp 6, 8, 9: 12 Unit.  Lớp 8, 9: 12 Unit.
 // Danh sách Unit và từ vựng lấy theo sách. Câu mẫu, câu ví dụ và câu hỏi
 // ngữ pháp được soạn mới theo chủ đề từng Unit (không chép nguyên văn sách).
 //
@@ -235,6 +235,442 @@ window.GRADES = {
     ]
   },
 
+  4: {
+    name: "Lớp 4",
+    book: "Tiếng Anh 4 – Global Success",
+    desc: "20 Unit · từ vựng, mẫu câu và ngữ pháp",
+    icon: "🎒",
+    units: [
+      { id: "gs4-u01", title: "My friends", vi: "Bạn bè của em", icon: "👫",
+        words: [
+          { en: "America", ipa: "/əˈmerɪkə/", vi: "nước Mỹ", pic: "🇺🇸" },
+          { en: "Australia", ipa: "/ɒˈstreɪliə/", vi: "nước Úc", pic: "🇦🇺" },
+          { en: "Britain", ipa: "/ˈbrɪtn/", vi: "nước Anh", pic: "🇬🇧" },
+          { en: "Japan", ipa: "/dʒəˈpæn/", vi: "nước Nhật", pic: "🇯🇵" },
+          { en: "Malaysia", ipa: "/məˈleɪziə/", vi: "nước Ma-lai-xi-a", pic: "🇲🇾" },
+          { en: "Singapore", ipa: "/ˌsɪŋəˈpɔː/", vi: "nước Xin-ga-po", pic: "🇸🇬" },
+          { en: "Thailand", ipa: "/ˈtaɪlænd/", vi: "nước Thái Lan", pic: "🇹🇭" },
+          { en: "Viet Nam", ipa: "/ˌviːetˈnɑːm/", vi: "nước Việt Nam", pic: "🇻🇳" },
+          { en: "morning", ipa: "/ˈmɔːnɪŋ/", vi: "buổi sáng", pic: "🌅" },
+          { en: "night", ipa: "/naɪt/", vi: "ban đêm", pic: "🌙" }
+        ],
+        sentences: [
+          { en: "Good morning, Mr Long. – Good morning, class.", vi: "Chào buổi sáng thầy Long. – Chào buổi sáng cả lớp." },
+          { en: "Where are you from? – I'm from Australia.", vi: "Bạn đến từ đâu? – Mình đến từ nước Úc." },
+          { en: "Goodbye, Mary. See you tomorrow. – Goodbye, Nam.", vi: "Tạm biệt Mary. Hẹn gặp lại ngày mai. – Tạm biệt Nam." }
+        ],
+        grammar: [
+          { q: "Where ___ you from? – I'm from Japan.", options: ["are", "is", "am", "do"], answer: 0, explain: "Chủ ngữ 'you' đi với 'are': Where are you from?" },
+          { q: "I'm ___ Malaysia.", options: ["from", "in", "at", "on"], answer: 0, explain: "Nói mình đến từ đâu: I'm from + tên nước." },
+          { q: "It's 9 p.m. I go to bed. Good ___, Mum.", options: ["night", "morning", "afternoon", "evening"], answer: 0, explain: "Chào trước khi đi ngủ: Good night." }
+        ] },
+      { id: "gs4-u02", title: "Time and daily routines", vi: "Thời gian và thói quen hằng ngày", icon: "⏰",
+        words: [
+          { en: "o'clock", ipa: "/əˈklɒk/", vi: "giờ (giờ chẵn)", pic: "🕗" },
+          { en: "fifteen", ipa: "/ˌfɪfˈtiːn/", vi: "số 15", pic: "15" },
+          { en: "thirty", ipa: "/ˈθɜːti/", vi: "số 30", pic: "30" },
+          { en: "forty-five", ipa: "/ˌfɔːti ˈfaɪv/", vi: "số 45", pic: "45" },
+          { en: "get up", ipa: "/ɡet ˈʌp/", vi: "thức dậy", pic: "⏰" },
+          { en: "go to bed", ipa: "/ɡəʊ tə ˈbed/", vi: "đi ngủ", pic: "🛌" },
+          { en: "go to school", ipa: "/ɡəʊ tə ˈskuːl/", vi: "đi học", pic: "🏫" },
+          { en: "have breakfast", ipa: "/hæv ˈbrekfəst/", vi: "ăn sáng", pic: "🍳" }
+        ],
+        sentences: [
+          { en: "What time is it? – It's seven fifteen.", vi: "Mấy giờ rồi? – Bảy giờ mười lăm." },
+          { en: "What time do you get up? – I get up at six o'clock.", vi: "Bạn thức dậy lúc mấy giờ? – Mình thức dậy lúc sáu giờ." },
+          { en: "What time do you go to school? – I go to school at six forty-five.", vi: "Bạn đi học lúc mấy giờ? – Mình đi học lúc sáu giờ bốn mươi lăm." }
+        ],
+        grammar: [
+          { q: "What time ___ it? – It's eight o'clock.", options: ["is", "are", "do", "does"], answer: 0, explain: "Hỏi giờ: What time is it?" },
+          { q: "I have breakfast ___ six thirty.", options: ["at", "in", "on", "from"], answer: 0, explain: "Trước giờ cụ thể dùng 'at': at six thirty." },
+          { q: "What time do you ___ to bed? – At nine o'clock.", options: ["go", "goes", "going", "get"], answer: 0, explain: "Sau 'do you' dùng động từ nguyên thể: go to bed." }
+        ] },
+      { id: "gs4-u03", title: "My week", vi: "Tuần của em", icon: "📅",
+        words: [
+          { en: "Monday", ipa: "/ˈmʌndeɪ/", vi: "thứ Hai", pic: "Mon" },
+          { en: "Tuesday", ipa: "/ˈtjuːzdeɪ/", vi: "thứ Ba", pic: "Tue" },
+          { en: "Wednesday", ipa: "/ˈwenzdeɪ/", vi: "thứ Tư", pic: "Wed" },
+          { en: "Thursday", ipa: "/ˈθɜːzdeɪ/", vi: "thứ Năm", pic: "Thu" },
+          { en: "Friday", ipa: "/ˈfraɪdeɪ/", vi: "thứ Sáu", pic: "Fri" },
+          { en: "Saturday", ipa: "/ˈsætədeɪ/", vi: "thứ Bảy", pic: "Sat" },
+          { en: "Sunday", ipa: "/ˈsʌndeɪ/", vi: "Chủ nhật", pic: "Sun" },
+          { en: "listen to music", ipa: "/ˈlɪsn tə ˈmjuːzɪk/", vi: "nghe nhạc", pic: "🎧" },
+          { en: "study at school", ipa: "/ˈstʌdi ət skuːl/", vi: "học ở trường", pic: "📚" }
+        ],
+        sentences: [
+          { en: "What day is it today? – It's Monday.", vi: "Hôm nay là thứ mấy? – Hôm nay là thứ Hai." },
+          { en: "What do you do on Saturdays? – I listen to music.", vi: "Bạn làm gì vào các ngày thứ Bảy? – Mình nghe nhạc." },
+          { en: "Do you study at school on Sundays? – No, I don't.", vi: "Bạn có học ở trường vào Chủ nhật không? – Không, mình không học." }
+        ],
+        grammar: [
+          { q: "What ___ is it today? – It's Tuesday.", options: ["day", "time", "month", "colour"], answer: 0, explain: "Hỏi thứ: What day is it today?" },
+          { q: "I study at school ___ Mondays.", options: ["on", "in", "at", "to"], answer: 0, explain: "Trước thứ trong tuần dùng 'on': on Mondays." },
+          { q: "My sister ___ to music on Fridays.", options: ["listens", "listen", "listening", "is listen"], answer: 0, explain: "Chủ ngữ số ít (my sister), việc lặp lại → động từ thêm -s: listens." }
+        ] },
+      { id: "gs4-u04", title: "My birthday party", vi: "Tiệc sinh nhật của em", icon: "🎂",
+        words: [
+          { en: "January", ipa: "/ˈdʒænjuəri/", vi: "tháng Một", pic: "Jan" },
+          { en: "February", ipa: "/ˈfebruəri/", vi: "tháng Hai", pic: "Feb" },
+          { en: "March", ipa: "/mɑːtʃ/", vi: "tháng Ba", pic: "Mar" },
+          { en: "April", ipa: "/ˈeɪprəl/", vi: "tháng Tư", pic: "Apr" },
+          { en: "May", ipa: "/meɪ/", vi: "tháng Năm", pic: "May" },
+          { en: "birthday", ipa: "/ˈbɜːθdeɪ/", vi: "sinh nhật", pic: "🎂" },
+          { en: "party", ipa: "/ˈpɑːti/", vi: "bữa tiệc", pic: "🎉" },
+          { en: "chips", ipa: "/tʃɪps/", vi: "khoai tây chiên", pic: "🍟" },
+          { en: "grapes", ipa: "/ɡreɪps/", vi: "quả nho", pic: "🍇" },
+          { en: "jam", ipa: "/dʒæm/", vi: "mứt", pic: "🍓" },
+          { en: "juice", ipa: "/dʒuːs/", vi: "nước ép", pic: "🧃" },
+          { en: "lemonade", ipa: "/ˌleməˈneɪd/", vi: "nước chanh", pic: "🍋" },
+          { en: "water", ipa: "/ˈwɔːtə/", vi: "nước", pic: "💧" }
+        ],
+        sentences: [
+          { en: "When's your birthday? – It's in May.", vi: "Sinh nhật bạn vào khi nào? – Vào tháng Năm." },
+          { en: "What would you like to eat? – I'd like some chips, please.", vi: "Bạn muốn ăn gì? – Mình muốn ăn khoai tây chiên." },
+          { en: "What would you like to drink? – I'd like some lemonade.", vi: "Bạn muốn uống gì? – Mình muốn uống nước chanh." }
+        ],
+        grammar: [
+          { q: "When's your birthday? – It's ___ March.", options: ["in", "on", "at", "to"], answer: 0, explain: "Trước tên tháng dùng 'in': in March." },
+          { q: "What would you like to ___? – Some juice, please.", options: ["drink", "eat", "play", "go"], answer: 0, explain: "Juice (nước ép) là đồ uống → drink." },
+          { q: "I'd like ___ grapes, please.", options: ["some", "a", "an", "one"], answer: 0, explain: "Danh từ số nhiều (grapes) trong lời mời/yêu cầu → some." }
+        ] },
+      { id: "gs4-u05", title: "Things we can do", vi: "Những việc chúng mình có thể làm", icon: "🎹",
+        words: [
+          { en: "cook", ipa: "/kʊk/", vi: "nấu ăn", pic: "🍳" },
+          { en: "play the piano", ipa: "/pleɪ ðə piˈænəʊ/", vi: "chơi đàn piano", pic: "🎹" },
+          { en: "play the guitar", ipa: "/pleɪ ðə ɡɪˈtɑː/", vi: "chơi đàn ghi-ta", pic: "🎸" },
+          { en: "ride a bike", ipa: "/raɪd ə baɪk/", vi: "đi xe đạp", pic: "🚲" },
+          { en: "ride a horse", ipa: "/raɪd ə hɔːs/", vi: "cưỡi ngựa", pic: "🐎" },
+          { en: "roller skate", ipa: "/ˈrəʊlə skeɪt/", vi: "trượt pa-tanh", pic: "🛼" },
+          { en: "swim", ipa: "/swɪm/", vi: "bơi", pic: "🏊" }
+        ],
+        sentences: [
+          { en: "What can you do? – I can play the piano.", vi: "Bạn có thể làm gì? – Mình biết chơi đàn piano." },
+          { en: "Can you ride a horse? – No, I can't, but I can ride a bike.", vi: "Bạn có biết cưỡi ngựa không? – Không, mình không biết, nhưng mình biết đi xe đạp." },
+          { en: "Can she swim? – Yes, she can.", vi: "Bạn ấy có biết bơi không? – Có, bạn ấy biết." }
+        ],
+        grammar: [
+          { q: "___ you roller skate? – Yes, I can.", options: ["Can", "Do", "Are", "Is"], answer: 0, explain: "Câu trả lời 'Yes, I can' → câu hỏi bắt đầu bằng Can." },
+          { q: "He can ___ the guitar.", options: ["play", "plays", "playing", "to play"], answer: 0, explain: "Sau 'can' dùng động từ nguyên thể không 'to': can play." },
+          { q: "I can't swim, ___ I can cook.", options: ["but", "and", "or", "because"], answer: 0, explain: "Hai ý trái ngược (không biết bơi / biết nấu ăn) → but." }
+        ] },
+      { id: "gs4-u06", title: "Our school facilities", vi: "Cơ sở vật chất trường em", icon: "🏫",
+        words: [
+          { en: "city", ipa: "/ˈsɪti/", vi: "thành phố", pic: "🏙️" },
+          { en: "mountains", ipa: "/ˈmaʊntənz/", vi: "vùng núi", pic: "⛰️" },
+          { en: "town", ipa: "/taʊn/", vi: "thị trấn", pic: "🏘️" },
+          { en: "village", ipa: "/ˈvɪlɪdʒ/", vi: "ngôi làng", pic: "🛖" },
+          { en: "computer room", ipa: "/kəmˈpjuːtə ruːm/", vi: "phòng máy tính", pic: "💻" },
+          { en: "garden", ipa: "/ˈɡɑːdn/", vi: "khu vườn", pic: "🌳" },
+          { en: "playground", ipa: "/ˈpleɪɡraʊnd/", vi: "sân chơi", pic: "🛝" }
+        ],
+        sentences: [
+          { en: "Where's your school? – It's in the village.", vi: "Trường bạn ở đâu? – Trường mình ở trong làng." },
+          { en: "Is there a computer room at your school? – Yes, there is.", vi: "Trường bạn có phòng máy tính không? – Có." },
+          { en: "Is there a garden? – No, there isn't.", vi: "Có khu vườn không? – Không có." }
+        ],
+        grammar: [
+          { q: "Where's your school? – It's ___ the mountains.", options: ["in", "on", "at", "to"], answer: 0, explain: "Ở vùng núi, làng, thị trấn, thành phố → in: in the mountains." },
+          { q: "___ there a playground at your school? – Yes, there is.", options: ["Is", "Are", "Do", "Does"], answer: 0, explain: "Danh từ số ít (a playground) → Is there...?" },
+          { q: "Is there a garden? – No, there ___.", options: ["isn't", "aren't", "is", "not"], answer: 0, explain: "Trả lời phủ định cho 'Is there...?' → No, there isn't." }
+        ] },
+      { id: "gs4-u07", title: "Our timetables", vi: "Thời khoá biểu của chúng mình", icon: "🗓️",
+        words: [
+          { en: "art", ipa: "/ɑːt/", vi: "môn Mĩ thuật", pic: "🎨" },
+          { en: "English", ipa: "/ˈɪŋɡlɪʃ/", vi: "môn Tiếng Anh", pic: "🔤" },
+          { en: "history and geography", ipa: "/ˈhɪstri ənd dʒiˈɒɡrəfi/", vi: "môn Lịch sử và Địa lí", pic: "🌏" },
+          { en: "maths", ipa: "/mæθs/", vi: "môn Toán", pic: "➗" },
+          { en: "music", ipa: "/ˈmjuːzɪk/", vi: "môn Âm nhạc", pic: "🎵" },
+          { en: "science", ipa: "/ˈsaɪəns/", vi: "môn Khoa học", pic: "🔬" },
+          { en: "Vietnamese", ipa: "/ˌviːetnəˈmiːz/", vi: "môn Tiếng Việt", pic: "📖" }
+        ],
+        sentences: [
+          { en: "What subjects do you have today? – I have maths and art.", vi: "Hôm nay bạn có những môn gì? – Mình có môn Toán và Mĩ thuật." },
+          { en: "When do you have science? – I have it on Tuesdays and Thursdays.", vi: "Khi nào bạn có môn Khoa học? – Mình có vào thứ Ba và thứ Năm." },
+          { en: "Do you have music today? – Yes, I do.", vi: "Hôm nay bạn có môn Âm nhạc không? – Có." }
+        ],
+        grammar: [
+          { q: "What subjects ___ you have today? – I have English and music.", options: ["do", "does", "are", "is"], answer: 0, explain: "Chủ ngữ 'you' trong câu hỏi hiện tại đơn → do." },
+          { q: "I have science ___ Wednesdays.", options: ["on", "in", "at", "to"], answer: 0, explain: "Trước thứ trong tuần dùng 'on'." },
+          { q: "When do you have Vietnamese? – I have ___ every day.", options: ["it", "them", "its", "they"], answer: 0, explain: "Thay cho một môn học (Vietnamese) → it." }
+        ] },
+      { id: "gs4-u08", title: "My favourite subjects", vi: "Môn học yêu thích của em", icon: "💖",
+        words: [
+          { en: "IT", ipa: "/ˌaɪ ˈtiː/", vi: "môn Tin học", pic: "💻" },
+          { en: "PE", ipa: "/ˌpiː ˈiː/", vi: "môn Giáo dục thể chất", pic: "🏃" },
+          { en: "subject", ipa: "/ˈsʌbdʒɪkt/", vi: "môn học", pic: "📚" },
+          { en: "English teacher", ipa: "/ˈɪŋɡlɪʃ ˈtiːtʃə/", vi: "giáo viên Tiếng Anh", pic: "👩‍🏫" },
+          { en: "maths teacher", ipa: "/mæθs ˈtiːtʃə/", vi: "giáo viên Toán", pic: "👨‍🏫" },
+          { en: "because", ipa: "/bɪˈkɒz/", vi: "bởi vì", pic: "💡" },
+          { en: "why", ipa: "/waɪ/", vi: "tại sao", pic: "❓" }
+        ],
+        sentences: [
+          { en: "What's your favourite subject? – It's IT.", vi: "Môn học yêu thích của bạn là gì? – Là môn Tin học." },
+          { en: "Why do you like PE? – Because I like sports.", vi: "Tại sao bạn thích môn Thể dục? – Vì mình thích thể thao." },
+          { en: "Who's your English teacher? – It's Miss Hien.", vi: "Giáo viên Tiếng Anh của bạn là ai? – Là cô Hiền." }
+        ],
+        grammar: [
+          { q: "___ do you like maths? – Because I like numbers.", options: ["Why", "What", "When", "Where"], answer: 0, explain: "Câu trả lời bắt đầu bằng 'Because' → câu hỏi Why." },
+          { q: "My favourite subject ___ science.", options: ["is", "are", "am", "be"], answer: 0, explain: "Chủ ngữ số ít (my favourite subject) → is." },
+          { q: "I like art ___ I can draw pictures.", options: ["because", "but", "or", "when"], answer: 0, explain: "Nêu lí do → because." }
+        ] },
+      { id: "gs4-u09", title: "Our sports day", vi: "Ngày hội thể thao", icon: "🏅",
+        words: [
+          { en: "June", ipa: "/dʒuːn/", vi: "tháng Sáu", pic: "Jun" },
+          { en: "July", ipa: "/dʒuˈlaɪ/", vi: "tháng Bảy", pic: "Jul" },
+          { en: "August", ipa: "/ɔːˈɡʌst/", vi: "tháng Tám", pic: "Aug" },
+          { en: "September", ipa: "/sepˈtembə/", vi: "tháng Chín", pic: "Sep" },
+          { en: "October", ipa: "/ɒkˈtəʊbə/", vi: "tháng Mười", pic: "Oct" },
+          { en: "November", ipa: "/nəʊˈvembə/", vi: "tháng Mười Một", pic: "Nov" },
+          { en: "December", ipa: "/dɪˈsembə/", vi: "tháng Mười Hai", pic: "Dec" },
+          { en: "sports day", ipa: "/ˈspɔːts deɪ/", vi: "ngày hội thể thao", pic: "🏅" }
+        ],
+        sentences: [
+          { en: "When is your sports day? – It's in October.", vi: "Ngày hội thể thao của bạn vào khi nào? – Vào tháng Mười." },
+          { en: "What do you do on sports day? – I play football with my friends.", vi: "Bạn làm gì vào ngày hội thể thao? – Mình chơi bóng đá với các bạn." },
+          { en: "Is your sports day in September? – No, it isn't. It's in November.", vi: "Ngày hội thể thao của bạn vào tháng Chín phải không? – Không phải. Vào tháng Mười Một." }
+        ],
+        grammar: [
+          { q: "When is your sports day? – It's ___ November.", options: ["in", "on", "at", "for"], answer: 0, explain: "Trước tên tháng dùng 'in'." },
+          { q: "Our sports day ___ in December.", options: ["is", "are", "am", "be"], answer: 0, explain: "Chủ ngữ số ít (our sports day) → is." },
+          { q: "The month after August is ___.", options: ["September", "July", "October", "June"], answer: 0, explain: "Sau tháng Tám (August) là tháng Chín (September)." }
+        ] },
+      { id: "gs4-u10", title: "Our summer holidays", vi: "Kỳ nghỉ hè của chúng mình", icon: "🏖️",
+        words: [
+          { en: "beach", ipa: "/biːtʃ/", vi: "bãi biển", pic: "🏖️" },
+          { en: "campsite", ipa: "/ˈkæmpsaɪt/", vi: "khu cắm trại", pic: "⛺" },
+          { en: "countryside", ipa: "/ˈkʌntrisaɪd/", vi: "vùng quê", pic: "🌾" },
+          { en: "Bangkok", ipa: "/bæŋˈkɒk/", vi: "Băng Cốc (Thái Lan)", pic: "🛕" },
+          { en: "Sydney", ipa: "/ˈsɪdni/", vi: "Xít-ni (Úc)", pic: "🌉" },
+          { en: "Tokyo", ipa: "/ˈtəʊkiəʊ/", vi: "Tô-ki-ô (Nhật Bản)", pic: "🗼" },
+          { en: "last summer", ipa: "/lɑːst ˈsʌmə/", vi: "mùa hè năm ngoái", pic: "☀️" },
+          { en: "yesterday", ipa: "/ˈjestədeɪ/", vi: "hôm qua", pic: "📆" }
+        ],
+        sentences: [
+          { en: "Where were you last summer? – I was at the beach.", vi: "Hè năm ngoái bạn ở đâu? – Mình ở bãi biển." },
+          { en: "Were you in Tokyo last summer? – Yes, I was.", vi: "Hè năm ngoái bạn ở Tô-ki-ô phải không? – Đúng vậy." },
+          { en: "Where was your family yesterday? – We were in the countryside.", vi: "Hôm qua gia đình bạn ở đâu? – Nhà mình ở dưới quê." }
+        ],
+        grammar: [
+          { q: "Where ___ you last summer? – I was in Sydney.", options: ["were", "was", "are", "is"], answer: 0, explain: "Quá khứ (last summer), chủ ngữ 'you' → were." },
+          { q: "I ___ at the campsite yesterday.", options: ["was", "were", "am", "is"], answer: 0, explain: "Quá khứ (yesterday), chủ ngữ 'I' → was." },
+          { q: "My family was ___ the beach last week.", options: ["at", "on", "to", "from"], answer: 0, explain: "Ở bãi biển: at the beach." }
+        ] },
+      { id: "gs4-u11", title: "My home", vi: "Ngôi nhà của em", icon: "🏠",
+        words: [
+          { en: "road", ipa: "/rəʊd/", vi: "con đường", pic: "🛣️" },
+          { en: "street", ipa: "/striːt/", vi: "đường phố", pic: "🏙️" },
+          { en: "big", ipa: "/bɪɡ/", vi: "to, lớn", pic: "🐘" },
+          { en: "busy", ipa: "/ˈbɪzi/", vi: "đông đúc, nhộn nhịp", pic: "🚦" },
+          { en: "live", ipa: "/lɪv/", vi: "sống", pic: "🏡" },
+          { en: "noisy", ipa: "/ˈnɔɪzi/", vi: "ồn ào", pic: "📢" },
+          { en: "quiet", ipa: "/ˈkwaɪət/", vi: "yên tĩnh", pic: "🤫" }
+        ],
+        sentences: [
+          { en: "Where do you live? – I live at 15 Tran Hung Dao Street.", vi: "Bạn sống ở đâu? – Mình sống ở số 15 phố Trần Hưng Đạo." },
+          { en: "What's the street like? – It's busy and noisy.", vi: "Con phố đó thế nào? – Nó đông đúc và ồn ào." },
+          { en: "Do you live in a big house? – Yes, I do. It's big and quiet.", vi: "Bạn sống trong một ngôi nhà to phải không? – Đúng vậy. Nhà to và yên tĩnh." }
+        ],
+        grammar: [
+          { q: "Where do you ___? – I live in Ly Thuong Kiet Street.", options: ["live", "lives", "living", "lived"], answer: 0, explain: "Sau 'do you' dùng động từ nguyên thể: live." },
+          { q: "What's the road ___? – It's quiet.", options: ["like", "likes", "look", "is"], answer: 0, explain: "Hỏi một nơi thế nào: What's + nơi chốn + like?" },
+          { q: "My street is busy and ___.", options: ["noisy", "quietly", "slim", "round"], answer: 0, explain: "Phố đông đúc thường ồn ào → noisy (tính từ)." }
+        ] },
+      { id: "gs4-u12", title: "Jobs", vi: "Nghề nghiệp", icon: "👩‍⚕️",
+        words: [
+          { en: "actor", ipa: "/ˈæktə/", vi: "diễn viên", pic: "🎭" },
+          { en: "farmer", ipa: "/ˈfɑːmə/", vi: "nông dân", pic: "👨‍🌾" },
+          { en: "nurse", ipa: "/nɜːs/", vi: "y tá", pic: "👩‍⚕️" },
+          { en: "office worker", ipa: "/ˈɒfɪs wɜːkə/", vi: "nhân viên văn phòng", pic: "👩‍💼" },
+          { en: "policeman", ipa: "/pəˈliːsmən/", vi: "cảnh sát", pic: "👮" },
+          { en: "factory", ipa: "/ˈfæktri/", vi: "nhà máy", pic: "🏭" },
+          { en: "farm", ipa: "/fɑːm/", vi: "trang trại", pic: "🚜" },
+          { en: "hospital", ipa: "/ˈhɒspɪtl/", vi: "bệnh viện", pic: "🏥" },
+          { en: "nursing home", ipa: "/ˈnɜːsɪŋ həʊm/", vi: "viện dưỡng lão", pic: "👵" }
+        ],
+        sentences: [
+          { en: "What does your father do? – He's a farmer.", vi: "Bố bạn làm nghề gì? – Bố mình là nông dân." },
+          { en: "Where does he work? – He works on a farm.", vi: "Bố bạn làm việc ở đâu? – Bố mình làm việc ở trang trại." },
+          { en: "What does your mother do? – She's a nurse. She works in a hospital.", vi: "Mẹ bạn làm nghề gì? – Mẹ mình là y tá. Mẹ làm việc ở bệnh viện." }
+        ],
+        grammar: [
+          { q: "What ___ your mother do? – She's an office worker.", options: ["does", "do", "is", "are"], answer: 0, explain: "Chủ ngữ số ít (your mother) → What does ... do?" },
+          { q: "My uncle works ___ a factory.", options: ["in", "on", "to", "from"], answer: 0, explain: "Làm việc trong nhà máy: in a factory." },
+          { q: "My aunt is ___ nurse.", options: ["a", "an", "some", "any"], answer: 0, explain: "'nurse' bắt đầu bằng phụ âm → a nurse." }
+        ] },
+      { id: "gs4-u13", title: "Appearance", vi: "Ngoại hình", icon: "🧍",
+        words: [
+          { en: "tall", ipa: "/tɔːl/", vi: "cao", pic: "🦒" },
+          { en: "short", ipa: "/ʃɔːt/", vi: "thấp", pic: "🐁" },
+          { en: "slim", ipa: "/slɪm/", vi: "mảnh mai", pic: "🧍" },
+          { en: "big", ipa: "/bɪɡ/", vi: "to", pic: "🐘" },
+          { en: "eyes", ipa: "/aɪz/", vi: "đôi mắt", pic: "👀" },
+          { en: "face", ipa: "/feɪs/", vi: "khuôn mặt", pic: "🙂" },
+          { en: "hair", ipa: "/heə/", vi: "tóc", pic: "💇" },
+          { en: "long", ipa: "/lɒŋ/", vi: "dài", pic: "📏" },
+          { en: "round", ipa: "/raʊnd/", vi: "tròn", pic: "⭕" }
+        ],
+        sentences: [
+          { en: "What does he look like? – He's tall and slim.", vi: "Bạn ấy trông thế nào? – Bạn ấy cao và mảnh khảnh." },
+          { en: "What does your sister look like? – She has long hair and big eyes.", vi: "Chị bạn trông thế nào? – Chị ấy có tóc dài và đôi mắt to." },
+          { en: "Does she have a round face? – Yes, she does.", vi: "Bạn ấy có khuôn mặt tròn phải không? – Đúng vậy." }
+        ],
+        grammar: [
+          { q: "What does she look ___? – She's short.", options: ["like", "at", "for", "after"], answer: 0, explain: "Hỏi ngoại hình: What does + người + look like?" },
+          { q: "My brother ___ big eyes.", options: ["has", "have", "is", "are"], answer: 0, explain: "Chủ ngữ số ít (my brother) → has." },
+          { q: "He's tall ___ slim.", options: ["and", "but", "or", "so"], answer: 0, explain: "Nối hai đặc điểm cùng chiều → and." }
+        ] },
+      { id: "gs4-u14", title: "Daily activities", vi: "Hoạt động hằng ngày", icon: "🧹",
+        words: [
+          { en: "morning", ipa: "/ˈmɔːnɪŋ/", vi: "buổi sáng", pic: "🌅" },
+          { en: "noon", ipa: "/nuːn/", vi: "buổi trưa", pic: "🕛" },
+          { en: "afternoon", ipa: "/ˌɑːftəˈnuːn/", vi: "buổi chiều", pic: "🌇" },
+          { en: "evening", ipa: "/ˈiːvnɪŋ/", vi: "buổi tối", pic: "🌆" },
+          { en: "clean the floor", ipa: "/kliːn ðə flɔː/", vi: "lau sàn nhà", pic: "🧹" },
+          { en: "help with the cooking", ipa: "/help wɪð ðə ˈkʊkɪŋ/", vi: "giúp nấu ăn", pic: "🍲" },
+          { en: "wash the clothes", ipa: "/wɒʃ ðə kləʊðz/", vi: "giặt quần áo", pic: "👕" },
+          { en: "wash the dishes", ipa: "/wɒʃ ðə ˈdɪʃɪz/", vi: "rửa bát đĩa", pic: "🍽️" }
+        ],
+        sentences: [
+          { en: "What do you do in the morning? – I clean the floor.", vi: "Bạn làm gì vào buổi sáng? – Mình lau sàn nhà." },
+          { en: "What does your mother do in the evening? – She washes the dishes.", vi: "Mẹ bạn làm gì vào buổi tối? – Mẹ mình rửa bát đĩa." },
+          { en: "Do you help with the cooking? – Yes, I do.", vi: "Bạn có giúp nấu ăn không? – Có." }
+        ],
+        grammar: [
+          { q: "What do you do ___ the afternoon? – I wash the clothes.", options: ["in", "on", "at", "to"], answer: 0, explain: "in the morning / in the afternoon / in the evening." },
+          { q: "My father ___ the floor every morning.", options: ["cleans", "clean", "cleaning", "is clean"], answer: 0, explain: "Chủ ngữ số ít, việc làm hằng ngày → cleans." },
+          { q: "I have lunch at ___.", options: ["noon", "morning", "evening", "afternoon"], answer: 0, explain: "Dùng 'at noon' (buổi trưa); các buổi khác đi với 'in the'." }
+        ] },
+      { id: "gs4-u15", title: "My family's weekends", vi: "Cuối tuần của gia đình em", icon: "👨‍👩‍👧",
+        words: [
+          { en: "cinema", ipa: "/ˈsɪnəmə/", vi: "rạp chiếu phim", pic: "🎬" },
+          { en: "shopping centre", ipa: "/ˈʃɒpɪŋ sentə/", vi: "trung tâm mua sắm", pic: "🛍️" },
+          { en: "sports centre", ipa: "/ˈspɔːts sentə/", vi: "trung tâm thể thao", pic: "🏟️" },
+          { en: "swimming pool", ipa: "/ˈswɪmɪŋ puːl/", vi: "bể bơi", pic: "🏊" },
+          { en: "cook meals", ipa: "/kʊk miːlz/", vi: "nấu các bữa ăn", pic: "🍲" },
+          { en: "do yoga", ipa: "/duː ˈjəʊɡə/", vi: "tập yoga", pic: "🧘" },
+          { en: "play tennis", ipa: "/pleɪ ˈtenɪs/", vi: "chơi quần vợt", pic: "🎾" },
+          { en: "watch films", ipa: "/wɒtʃ fɪlmz/", vi: "xem phim", pic: "🍿" }
+        ],
+        sentences: [
+          { en: "Where's your father on Saturdays? – He's at the sports centre.", vi: "Bố bạn ở đâu vào các ngày thứ Bảy? – Bố mình ở trung tâm thể thao." },
+          { en: "What does he do there? – He plays tennis.", vi: "Bố bạn làm gì ở đó? – Bố mình chơi quần vợt." },
+          { en: "What do you do at the weekend? – I watch films with my family.", vi: "Bạn làm gì vào cuối tuần? – Mình xem phim cùng gia đình." }
+        ],
+        grammar: [
+          { q: "Where's your mother on Sundays? – She's ___ the shopping centre.", options: ["at", "on", "to", "under"], answer: 0, explain: "Ở một địa điểm: at the shopping centre." },
+          { q: "What does your brother do there? – He ___ yoga.", options: ["does", "do", "doing", "is do"], answer: 0, explain: "Chủ ngữ số ít (he) → does yoga." },
+          { q: "We ___ films at the cinema on Saturdays.", options: ["watch", "watches", "watching", "to watch"], answer: 0, explain: "Chủ ngữ số nhiều (we) → động từ nguyên thể: watch." }
+        ] },
+      { id: "gs4-u16", title: "Weather", vi: "Thời tiết", icon: "🌦️",
+        words: [
+          { en: "weather", ipa: "/ˈweðə/", vi: "thời tiết", pic: "🌦️" },
+          { en: "cloudy", ipa: "/ˈklaʊdi/", vi: "nhiều mây", pic: "☁️" },
+          { en: "rainy", ipa: "/ˈreɪni/", vi: "có mưa", pic: "🌧️" },
+          { en: "sunny", ipa: "/ˈsʌni/", vi: "có nắng", pic: "☀️" },
+          { en: "windy", ipa: "/ˈwɪndi/", vi: "có gió", pic: "🌬️" },
+          { en: "bakery", ipa: "/ˈbeɪkəri/", vi: "tiệm bánh mì", pic: "🥐" },
+          { en: "bookshop", ipa: "/ˈbʊkʃɒp/", vi: "hiệu sách", pic: "📚" },
+          { en: "food stall", ipa: "/fuːd stɔːl/", vi: "quầy đồ ăn", pic: "🍢" },
+          { en: "supermarket", ipa: "/ˈsuːpəmɑːkɪt/", vi: "siêu thị", pic: "🛒" },
+          { en: "water park", ipa: "/ˈwɔːtə pɑːk/", vi: "công viên nước", pic: "🌊" }
+        ],
+        sentences: [
+          { en: "What's the weather like today? – It's sunny.", vi: "Hôm nay thời tiết thế nào? – Trời nắng." },
+          { en: "Where do you want to go? – I want to go to the water park.", vi: "Bạn muốn đi đâu? – Mình muốn đến công viên nước." },
+          { en: "Is it windy? – No, it isn't. It's rainy.", vi: "Trời có gió không? – Không. Trời mưa." }
+        ],
+        grammar: [
+          { q: "What's the ___ like? – It's cloudy.", options: ["weather", "water", "week", "way"], answer: 0, explain: "Hỏi thời tiết: What's the weather like?" },
+          { q: "I want to go ___ the bookshop.", options: ["to", "at", "in", "on"], answer: 0, explain: "go to + nơi chốn." },
+          { q: "Take your umbrella. It's ___.", options: ["rainy", "sunny", "hot", "windy"], answer: 0, explain: "Mang ô vì trời mưa → rainy." }
+        ] },
+      { id: "gs4-u17", title: "In the city", vi: "Ở thành phố", icon: "🏙️",
+        words: [
+          { en: "get to", ipa: "/ɡet tə/", vi: "đến (nơi nào đó)", pic: "📍" },
+          { en: "go straight", ipa: "/ɡəʊ streɪt/", vi: "đi thẳng", pic: "⬆️" },
+          { en: "turn left", ipa: "/tɜːn left/", vi: "rẽ trái", pic: "⬅️" },
+          { en: "turn right", ipa: "/tɜːn raɪt/", vi: "rẽ phải", pic: "➡️" },
+          { en: "turn round", ipa: "/tɜːn raʊnd/", vi: "quay lại", pic: "🔄" },
+          { en: "stop", ipa: "/stɒp/", vi: "dừng lại", pic: "🛑" }
+        ],
+        sentences: [
+          { en: "How can I get to the bookshop? – Go straight. Then turn left.", vi: "Làm sao để mình đến hiệu sách? – Đi thẳng. Rồi rẽ trái." },
+          { en: "Excuse me, where's the supermarket? – Turn right. It's on your left.", vi: "Xin lỗi, siêu thị ở đâu ạ? – Rẽ phải. Nó ở bên tay trái bạn." },
+          { en: "Is the bakery near here? – Yes. Turn round and go straight.", vi: "Tiệm bánh có gần đây không? – Có. Quay lại rồi đi thẳng." }
+        ],
+        grammar: [
+          { q: "How can I ___ to the bakery? – Go straight.", options: ["get", "gets", "getting", "got"], answer: 0, explain: "Sau 'can' dùng động từ nguyên thể: can I get to...?" },
+          { q: "___ left at the corner.", options: ["Turn", "Turns", "Turning", "To turn"], answer: 0, explain: "Câu chỉ đường (mệnh lệnh) bắt đầu bằng động từ nguyên thể: Turn left." },
+          { q: "Red light! You must ___.", options: ["stop", "go straight", "turn right", "turn left"], answer: 0, explain: "Đèn đỏ thì phải dừng lại → stop." }
+        ] },
+      { id: "gs4-u18", title: "At the shopping centre", vi: "Ở trung tâm mua sắm", icon: "🛍️",
+        words: [
+          { en: "behind", ipa: "/bɪˈhaɪnd/", vi: "đằng sau", pic: "🔙" },
+          { en: "between", ipa: "/bɪˈtwiːn/", vi: "ở giữa", pic: "↔️" },
+          { en: "near", ipa: "/nɪə/", vi: "ở gần", pic: "📍" },
+          { en: "opposite", ipa: "/ˈɒpəzɪt/", vi: "đối diện", pic: "🔁" },
+          { en: "gift shop", ipa: "/ˈɡɪft ʃɒp/", vi: "cửa hàng quà tặng", pic: "🎁" },
+          { en: "skirt", ipa: "/skɜːt/", vi: "chân váy", pic: "👗" },
+          { en: "T-shirt", ipa: "/ˈtiː ʃɜːt/", vi: "áo phông", pic: "👕" },
+          { en: "thousand", ipa: "/ˈθaʊznd/", vi: "nghìn", pic: "1000" },
+          { en: "dong", ipa: "/dɒŋ/", vi: "đồng (tiền Việt Nam)", pic: "💵" }
+        ],
+        sentences: [
+          { en: "Where's the gift shop? – It's between the bookshop and the bakery.", vi: "Cửa hàng quà tặng ở đâu? – Nó ở giữa hiệu sách và tiệm bánh." },
+          { en: "How much is the T-shirt? – It's ninety thousand dong.", vi: "Cái áo phông giá bao nhiêu? – Chín mươi nghìn đồng." },
+          { en: "Is the cinema near here? – Yes. It's opposite the supermarket.", vi: "Rạp chiếu phim có gần đây không? – Có. Nó ở đối diện siêu thị." }
+        ],
+        grammar: [
+          { q: "How ___ is the skirt? – It's eighty thousand dong.", options: ["much", "many", "old", "far"], answer: 0, explain: "Hỏi giá: How much is + món đồ?" },
+          { q: "The gift shop is ___ the bakery and the bookshop.", options: ["between", "opposite", "near", "behind"], answer: 0, explain: "between A and B = ở giữa A và B." },
+          { q: "It's two hundred ___ dong.", options: ["thousand", "thousands", "a thousand", "thousand's"], answer: 0, explain: "Sau số đếm, 'thousand' không thêm -s: two hundred thousand." }
+        ] },
+      { id: "gs4-u19", title: "The animal world", vi: "Thế giới động vật", icon: "🦁",
+        words: [
+          { en: "crocodile", ipa: "/ˈkrɒkədaɪl/", vi: "cá sấu", pic: "🐊" },
+          { en: "giraffe", ipa: "/dʒəˈrɑːf/", vi: "hươu cao cổ", pic: "🦒" },
+          { en: "hippo", ipa: "/ˈhɪpəʊ/", vi: "hà mã", pic: "🦛" },
+          { en: "lion", ipa: "/ˈlaɪən/", vi: "sư tử", pic: "🦁" },
+          { en: "roar", ipa: "/rɔː/", vi: "gầm", pic: "📣" },
+          { en: "run", ipa: "/rʌn/", vi: "chạy", pic: "🏃" },
+          { en: "sing", ipa: "/sɪŋ/", vi: "hát", pic: "🎤" },
+          { en: "dance", ipa: "/dɑːns/", vi: "nhảy múa", pic: "💃" },
+          { en: "beautifully", ipa: "/ˈbjuːtɪfli/", vi: "một cách đẹp đẽ", pic: "🌸" },
+          { en: "loudly", ipa: "/ˈlaʊdli/", vi: "to, ầm ĩ", pic: "🔊" },
+          { en: "merrily", ipa: "/ˈmerəli/", vi: "vui vẻ", pic: "😄" },
+          { en: "quickly", ipa: "/ˈkwɪkli/", vi: "nhanh", pic: "⚡" }
+        ],
+        sentences: [
+          { en: "What animal do you want to see? – I want to see the giraffes.", vi: "Bạn muốn xem con vật nào? – Mình muốn xem hươu cao cổ." },
+          { en: "Why do you like lions? – Because they roar loudly.", vi: "Tại sao bạn thích sư tử? – Vì chúng gầm rất to." },
+          { en: "Can crocodiles run quickly? – Yes, they can.", vi: "Cá sấu có chạy nhanh được không? – Có." }
+        ],
+        grammar: [
+          { q: "The lion roars ___.", options: ["loudly", "beautiful", "merry", "quick"], answer: 0, explain: "Bổ nghĩa cho động từ (roars) dùng trạng từ đuôi -ly: loudly." },
+          { q: "The birds sing ___.", options: ["beautifully", "beautiful", "beauty", "beautify"], answer: 0, explain: "Sau động từ 'sing' dùng trạng từ: beautifully." },
+          { q: "What animal ___ you want to see?", options: ["do", "does", "are", "is"], answer: 0, explain: "Chủ ngữ 'you' → do." }
+        ] },
+      { id: "gs4-u20", title: "At summer camp", vi: "Ở trại hè", icon: "⛺",
+        words: [
+          { en: "build a campfire", ipa: "/bɪld ə ˈkæmpfaɪə/", vi: "đốt lửa trại", pic: "🔥" },
+          { en: "play card games", ipa: "/pleɪ kɑːd ɡeɪmz/", vi: "chơi bài", pic: "🃏" },
+          { en: "put up a tent", ipa: "/pʊt ʌp ə tent/", vi: "dựng lều", pic: "⛺" },
+          { en: "sing songs", ipa: "/sɪŋ sɒŋz/", vi: "hát", pic: "🎤" },
+          { en: "take a photo", ipa: "/teɪk ə ˈfəʊtəʊ/", vi: "chụp ảnh", pic: "📸" },
+          { en: "tell a story", ipa: "/tel ə ˈstɔːri/", vi: "kể chuyện", pic: "📖" }
+        ],
+        sentences: [
+          { en: "What are you doing? – I'm putting up a tent.", vi: "Bạn đang làm gì vậy? – Mình đang dựng lều." },
+          { en: "What is he doing? – He's building a campfire.", vi: "Bạn ấy đang làm gì? – Bạn ấy đang đốt lửa trại." },
+          { en: "What are they doing? – They're singing songs.", vi: "Các bạn ấy đang làm gì? – Các bạn ấy đang hát." }
+        ],
+        grammar: [
+          { q: "What ___ she doing? – She's taking a photo.", options: ["is", "are", "do", "does"], answer: 0, explain: "Hiện tại tiếp diễn, chủ ngữ 'she' → is ... doing?" },
+          { q: "They are ___ card games.", options: ["playing", "play", "plays", "played"], answer: 0, explain: "are + V-ing (hiện tại tiếp diễn): are playing." },
+          { q: "Look! My brother is ___ a story.", options: ["telling", "tell", "tells", "told"], answer: 0, explain: "'Look!' → việc đang xảy ra → is telling." }
+        ] }
+    ]
+  },
   5: {
     name: "Lớp 5",
     book: "Tiếng Anh 5 – Global Success",
@@ -1508,6 +1944,24 @@ window.UNIT_VIDEOS = {
   "gs1-u14": ["1yl9p--gElU", "Jack Hartmann"],
   "gs1-u15": ["LWMED_3Nvig", "Jack Hartmann"],
   "gs1-u16": ["mQZ-c3_EDj4", "Jack Hartmann"],
+  "gs4-u01": ["l6A2EFkjXq4", "Maple Leaf Learning"],
+  "gs4-u02": ["0Yq_rztquuU", "Dream English Kids"],
+  "gs4-u03": ["36n93jvjkDs", "Dream English Kids"],
+  "gs4-u04": ["v608v42dKeI", "Dream English Kids"],
+  "gs4-u05": ["e6J63bCyuwU", "English Tree"],
+  "gs4-u06": ["2i4CbCINjWA", "English Singsing"],
+  "gs4-u07": ["JoDm0RC5gk8", "Fun Kids English"],
+  "gs4-u08": ["AnZxeX_8mVk", "English Singsing"],
+  "gs4-u09": ["Fe9bnYRzFvk", "The Singing Walrus"],
+  "gs4-u10": ["B9Pl9wPOaN8", "Little Fox"],
+  "gs4-u11": ["ZSQA-V9ybpo", "Planet Pop"],
+  "gs4-u12": ["mHwz6ceMNCg", "Fun Kids English"],
+  "gs4-u13": ["7zCNjzTEOeI", "English Tree"],
+  "gs4-u16": ["KBL5aXSJTlE", "Super Simple Songs"],
+  "gs4-u17": ["KhLDO5wH4Yc", "Little Songs"],
+  "gs4-u18": ["xERTESWbqhU", "Maple Leaf Learning"],
+  "gs4-u19": ["H0xZ9DThon0", "English Singsing"],
+  "gs4-u20": ["g5T5lRwehnk", "English Singsing"],
   "gs5-u01": ["I_tRSrPru94", "BBC Learning English"],
   "gs5-u02": ["PcM8a24R7ns", "Planet Pop"],
   "gs5-u03": ["l6A2EFkjXq4", "Maple Leaf Learning"],

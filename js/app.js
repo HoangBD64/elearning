@@ -125,6 +125,7 @@ const STEPS = {
     { k: "test", icon: "🏆", name: "Kiểm tra", desc: "Từ vựng + ngữ pháp, nhận sao ⭐" }
   ]
 };
+STEPS[4] = STEPS[5];
 STEPS[8] = STEPS[5];
 STEPS[9] = STEPS[5];
 STEPS[6] = STEPS[5];

@@ -218,7 +218,7 @@ const GEN = {
 
   // Lớp 5 – Đọc / ngôn ngữ
   odd: (c, n) => {
-    const cats = window.ODD_CATS.filter((x) => x.u <= Math.max(c.to, 5)); // cần ít nhất vài nhóm từ
+    const cats = window.ODD_CATS.filter((x) => (x.g || 5) === c.g && x.u <= Math.max(c.to, 5)); // cần ít nhất vài nhóm từ
     const items = []; const usedA = new Set();
     for (const A of sshuf(cats, c.r)) {
       if (items.length === n) break; if (usedA.has(A)) continue;
@@ -266,7 +266,7 @@ const GEN = {
   // ----- Các dạng theo ma trận đề chính thức (Ngân hàng đề – hoclieu.vn) -----
   lnumber: (c, n) => {
     const ws = [];
-    if (c.g >= 5) for (const x of lineCands(c)) { if (ws.length === n) break; if (!ws.some((y) => y.en === x.w.en || y.pic === x.w.pic)) ws.push({ ...x.w, ln: x.ln }); }
+    if (c.g >= 4) for (const x of lineCands(c)) { if (ws.length === n) break; if (!ws.some((y) => y.en === x.w.en || y.pic === x.w.pic)) ws.push({ ...x.w, ln: x.ln }); }
     for (const w of pickDistinct(c, n * 2)) { if (ws.length === n) break; if (!ws.some((y) => y.en === w.en || y.pic === w.pic)) ws.push(w); }
     const box = sshuf(ws, c.r).map((w, i) => ({ k: ABC[i], pic: w.pic, text: w.en }));
     return { title: "Listen and number.", vi: "Nghe từng câu và chọn tranh đúng (A, B, C...).", box, boxPics: true,
@@ -431,6 +431,7 @@ const SPEAK_BLUEPRINT = {
   8: [{ skill: "Speaking", vi: "Nói", points: 10, parts: [["s_know", 3], ["s_topic", 3], ["s_talk", 1]] }]
 };
 BLUEPRINT[6] = BLUEPRINT[9] = BLUEPRINT[8]; SPEAK_BLUEPRINT[6] = SPEAK_BLUEPRINT[9] = SPEAK_BLUEPRINT[8]; // Lớp 6, 9 dùng cùng ma trận THCS
+BLUEPRINT[4] = BLUEPRINT[5]; SPEAK_BLUEPRINT[4] = SPEAK_BLUEPRINT[5]; // Lớp 4, 5 cùng ma trận đề tiểu học
 
 function pickTexts(c, e, v) {
   if (c.g === 1) return;
@@ -531,6 +532,7 @@ const PRACTICE = {
   ]
 };
 PRACTICE[6] = PRACTICE[9] = PRACTICE[8];
+PRACTICE[4] = PRACTICE[5].filter((t) => !t.adv); // Lớp 4 chưa có bộ luyện nâng cao
 function buildPractice(g, k, to) {
   const t = PRACTICE[g].find((x) => x.k === k);
   const c = makeCtx(g, 1, to, k + Date.now());

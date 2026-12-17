@@ -9,6 +9,7 @@ Bản trực tuyến: https://hoangbd64.github.io/elearning/
 | Lớp | Unit | Từ vựng | Các bước trong mỗi Unit |
 |---|---|---|---|
 | **Lớp 1** | 16 Unit (In the school playground → At home), mỗi Unit một chữ cái: B, C, A, D, I, E, G, H, O, M, U, L, N, T, F, W | 87 từ, mỗi từ có hình | 👀 Xem & nghe → 👂 Nghe chọn hình → 🗣️ Nói theo → 💬 Mẫu câu → 🏆 Thử thách |
+| **Lớp 4** | 20 Unit (My friends → At summer camp) | 168 từ/cụm từ có phiên âm, 60 mẫu câu, 60 câu ngữ pháp | 📖 Học từ → 💬 Mẫu câu → 🧩 Sắp xếp câu → 🗣️ Luyện nói → 🏆 Kiểm tra |
 | **Lớp 5** | 20 Unit (All about me → Our summer holiday) | 167 từ/cụm từ có phiên âm, 60 mẫu câu, 60 câu ngữ pháp | 📖 Học từ → 💬 Mẫu câu → 🧩 Sắp xếp câu → 🗣️ Luyện nói → 🏆 Kiểm tra |
 
 Tên Unit và từ vựng lấy theo sách. **Mẫu câu đi theo đúng khung câu của sách**: Lớp 1 theo phần *Let's talk* của từng Unit (vd "I have a ___.", "Touch your ___."), Lớp 5 theo cấu trúc ngữ pháp của từng Unit (vd Unit 16 "How's the weather in ___?", Unit 20 "be going to"). Câu ví dụ và câu hỏi ngữ pháp là tự đặt bằng từ vựng của Unit, không chép hội thoại của sách. Chữ cái của mỗi Unit Lớp 1 được suy ra từ từ vựng của Unit đó.
@@ -19,6 +20,7 @@ Mỗi lớp có 5 kì (Giữa HK I, Cuối HK I, Giữa HK II, Cuối HK II, Ôn
 | Lớp | Bài viết (35 phút) | Bài nói (10 phút) |
 |---|---|---|
 | **Lớp 1** | 25 câu. **Listening** (64%): Listen and number · Listen and choose the correct answers · Listen and decide True/False · Listen and choose the correct answers (4 câu mỗi phần). **Reading and Writing** (36%): Read and match · Read and choose the correct answers · Read and rewrite the words (3 câu mỗi phần) | 5 câu: Look at the pictures and answer the questions (3) · Answer the questions (2) |
+| **Lớp 4** | Cùng ma trận và số câu với Lớp 5 (đề tiểu học). Bài đọc, bài điền từ, đề viết và chủ đề nói soạn riêng cho Lớp 4 trong `js/exams4.js`. Chưa có phần 🔥 Luyện nâng cao | Như Lớp 5 |
 | **Lớp 5** | 27 câu, 30 điểm quy về thang 10. **Word stress** 3đ: Listen and choose the odd one out. **Listening** 9đ: Listen and number (4) · Listen and choose the correct pictures (3) · Listen and complete (2). **Reading** 9đ: Read and choose True/False (4) · Read and choose the best answers (5). **Writing** 9đ: Rearrange the words (5) · Write a paragraph 30–40 words (4đ) | 9 câu: Answer the questions (5 × 0,6đ) · Look and answer the questions (3 × 1đ) · Talk about a topic (4đ) |
 
 - **Nghe**: hội thoại hai người, mỗi người một giọng (giọng nữ hỏi, giọng nam trả lời). Mỗi lần bấm nghe được đọc 2 lần, tối đa 2 lần bấm.
